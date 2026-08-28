@@ -19,8 +19,18 @@ const THREAD: Record<string, string> = {
  * Extracted so each card can own its transforms — hooks cannot be called from
  * a loop body in the parent, and each card needs its own slice of the pinned
  * section's progress. Card i starts stacked under the one before it and deals
- * out over the window [i * 0.2, i * 0.2 + 0.5].
+ * out over the window [i * DEAL_STEP, that + DEAL_SPAN].
+ *
+ * The whole deal is packed into the first half of the pin. The last card used
+ * to land at 0.9, which left almost no scroll between the row completing and
+ * the section releasing — the payoff appeared and was gone. Finishing early
+ * leaves the remainder as a hold, with the completed row sitting still on
+ * screen long enough to actually be read. With three cards the last one lands
+ * at 0.54, so 46% of the pin is dwell.
  */
+const DEAL_STEP = 0.13;
+const DEAL_SPAN = 0.28;
+
 function ShiftCard({
   card,
   index,
@@ -31,14 +41,14 @@ function ShiftCard({
   progress: MotionValue<number>;
 }) {
   const pinned = usePinnedMotion();
-  const start = index * 0.2;
-  const end = start + 0.5;
+  const start = index * DEAL_STEP;
+  const end = start + DEAL_SPAN;
 
   // stacked: pushed down and back, slightly rotated, like a held hand of cards
   const y = useTransform(progress, [start, end], [index * 26 + 90, 0]);
   const rotate = useTransform(progress, [start, end], [index === 1 ? 0 : index === 0 ? -3 : 3, 0]);
   const scale = useTransform(progress, [start, end], [0.9, 1]);
-  const opacity = useTransform(progress, [start, start + 0.18], [0, 1]);
+  const opacity = useTransform(progress, [start, start + DEAL_SPAN * 0.55], [0, 1]);
 
   const accent = THREAD[card.thread] ?? THREAD.neutral;
 
@@ -86,8 +96,8 @@ function ShiftCard({
  */
 function ShiftStage({ progress }: { progress: MotionValue<number> }) {
   const pinned = usePinnedMotion();
-  const y = useTransform(progress, [0, 0.35], [40, 0]);
-  const opacity = useTransform(progress, [0, 0.2], [0.4, 1]);
+  const y = useTransform(progress, [0, 0.22], [40, 0]);
+  const opacity = useTransform(progress, [0, 0.14], [0.4, 1]);
 
   return (
     <Shell className="w-full py-20">
