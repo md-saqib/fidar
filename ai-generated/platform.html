@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Platform — Fidar</title>
+<meta name="description" content="One cryptographic core. Two platforms. See how Fidar's trust fabric connects human identity and AI agent governance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header>
+  <nav class="nav">
+    <a href="index.html" class="logo" aria-label="Fidar home">
+      <svg class="mark" viewBox="0 0 24 24" fill="none"><path d="M4 6 Q12 2 20 6 Q22 12 20 18 Q12 22 4 18 Q2 12 4 6Z" stroke="url(#lg)" stroke-width="1.6"/><circle cx="12" cy="12" r="2.4" fill="url(#lg)"/><defs><linearGradient id="lg" x1="0" y1="0" x2="24" y2="24"><stop offset="0" stop-color="#7274F4"/><stop offset="1" stop-color="#FF9257"/></linearGradient></defs></svg>
+      FIDAR
+    </a>
+    <input type="checkbox" id="nav-toggle">
+    <ul class="nav-links">
+      <li class="has-dropdown open">
+        <a href="platform.html" class="navlink has-caret active">Platform <svg class="caret" viewBox="0 0 8 8"><path d="M1 2l3 4 3-4" stroke="currentColor" fill="none" stroke-width="1.2"/></svg></a>
+        <div class="dropdown">
+          <a href="platform.html">Overview<small>The cryptographic trust fabric</small></a>
+          <a href="identi5.html">Identi5<small>Human identity &amp; governance</small></a>
+          <a href="agenti5.html">Agenti5<small>Agentic identity &amp; governance</small></a>
+          <a href="authi5.html">Authi5<small>Phishing-resistant authentication</small></a>
+        </div>
+      </li>
+      <li class="has-dropdown">
+        <a href="solutions-industry.html" class="navlink has-caret">Solutions <svg class="caret" viewBox="0 0 8 8"><path d="M1 2l3 4 3-4" stroke="currentColor" fill="none" stroke-width="1.2"/></svg></a>
+        <div class="dropdown">
+          <a href="solutions-industry.html">By Industry<small>Banking, healthcare, government &amp; more</small></a>
+          <a href="solutions-usecase.html">By Use Case<small>Auth, governance, agent security</small></a>
+          <a href="solutions-role.html">By Role<small>CISO, IAM, compliance, platform teams</small></a>
+        </div>
+      </li>
+      <li><a href="why-fidar.html" class="navlink">Why Fidar</a></li>
+      <li><a href="trust-center.html" class="navlink">Trust Center</a></li>
+      <li><a href="company.html" class="navlink">Company</a></li>
+      <li class="nav-cta"><a class="btn btn-primary" href="contact.html">Book a Demo</a></li>
+      <li class="mobile-only"><a class="btn btn-primary" href="contact.html" style="width:100%; justify-content:center;">Book a Demo</a></li>
+    </ul>
+    <label for="nav-toggle" class="burger" aria-label="Open menu"><span></span><span></span><span></span></label>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> / Platform</div>
+      <span class="eyebrow" style="margin-top:14px;">The Fidar Platform</span>
+      <h1>One cryptographic core.<br>Two platforms.</h1>
+      <p class="sub">Fidar is built from a single cryptographic identity core — algorithm-agile, non-forgeable, and equally at home issuing an identity to a person or an AI agent. Identi5 and Agenti5 are two applications of that same core.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="contact.html">Book a Demo</a>
+        <a class="btn btn-ghost" href="trust-center.html">Visit the Trust Center</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="platform-grid reveal">
+        <div class="plat-card human">
+          <span class="plat-tag">Human Identity</span>
+          <h3>Identi5</h3>
+          <div class="plat-sub">IAM + IGA, without the passwords</div>
+          <p class="desc">Passwordless, phishing-resistant authentication paired with continuous identity governance — for employees, customers and partners.</p>
+          <a class="btn btn-ghost" href="identi5.html">Explore Identi5 →</a>
+        </div>
+        <div class="plat-card agent">
+          <span class="plat-tag">Agent Identity</span>
+          <h3>Agenti5</h3>
+          <div class="plat-sub">Discover, identify, govern, audit</div>
+          <p class="desc">A cryptographic identity for every AI agent — with runtime policy enforcement and a signed, attributable audit trail.</p>
+          <a class="btn btn-ghost" href="agenti5.html">Explore Agenti5 →</a>
+        </div>
+      </div>
+      <div class="reveal" style="margin-top:20px;">
+        <div class="plat-card neutral" style="min-height:auto;">
+          <span class="plat-tag" style="color:var(--verify); border-color:rgba(49,214,166,.4);">Inside Identi5</span>
+          <h3 style="font-size:24px;">Authi5</h3>
+          <div class="plat-sub">Phishing-resistant authentication for banking, wallets &amp; regulated journeys</div>
+          <p class="desc">Fidar's original authentication engine, purpose-built for the transaction — not just the login.</p>
+          <a class="btn btn-ghost" href="authi5.html">Explore Authi5 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">The Architecture</span>
+        <h2>From identity to action, in six links.</h2>
+        <p>Every interaction on Fidar — human or agent — passes through the same chain, so nothing acts without being identified, verified and, ultimately, provable.</p>
+      </div>
+      <div class="chain reveal">
+        <div class="chain-step"><div class="num">01 · Identity</div><h4>Human, machine or agent</h4><p>Every actor starts with a cryptographic identity — not a username.</p></div>
+        <div class="chain-arrow">›</div>
+        <div class="chain-step"><div class="num">02 · Trust</div><h4>Device &amp; credential trust</h4><p>Attestation confirms the identity is genuine, not just claimed.</p></div>
+        <div class="chain-arrow">›</div>
+        <div class="chain-step"><div class="num">03 · Auth</div><h4>Passwordless / agent auth</h4><p>Phishing-resistant for people, cryptographic for agents.</p></div>
+        <div class="chain-arrow">›</div>
+        <div class="chain-step"><div class="num">04 · Policy</div><h4>Least privilege, context</h4><p>Access and action are scoped to exactly what's needed, now.</p></div>
+        <div class="chain-arrow">›</div>
+        <div class="chain-step"><div class="num">05 · Action</div><h4>Login, transaction, tool call</h4><p>The actual event — signed at the moment it happens.</p></div>
+        <div class="chain-arrow">›</div>
+        <div class="chain-step"><div class="num">06 · Audit</div><h4>Immutable evidence</h4><p>A record that's attributable, forensic and compliance-ready.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">The Core</span>
+        <h2>Algorithm-agile by design.</h2>
+        <p>Cryptographic standards evolve. Fidar's core was built to evolve with them — so as post-quantum and next-generation algorithms mature, your trust fabric updates rather than requiring a rebuild.</p>
+      </div>
+      <div class="grid-3 reveal">
+        <div class="card"><h4 style="font-size:17px;">Cryptographic identity</h4><p style="color:var(--text-dim); font-size:14px; margin-top:12px; line-height:1.6;">Non-forgeable identity primitives replace usernames, static credentials and shared secrets as the root of trust.</p></div>
+        <div class="card"><h4 style="font-size:17px;">Algorithm agility</h4><p style="color:var(--text-dim); font-size:14px; margin-top:12px; line-height:1.6;">Swap or add cryptographic algorithms as standards evolve, without re-architecting the platform.</p></div>
+        <div class="card"><h4 style="font-size:17px;">One shared fabric</h4><p style="color:var(--text-dim); font-size:14px; margin-top:12px; line-height:1.6;">Human and agent identity run on the same core — one audit trail, one policy language, one place to look.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="closing reveal">
+        <span class="eyebrow" style="justify-content:center;">Book a Demo</span>
+        <h2 style="margin-top:18px;">See the fabric connect a login and an agent action in the same trace.</h2>
+        <a class="btn btn-primary" href="contact.html">Book a Demo →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="logo" style="margin-bottom:14px;">
+          <svg class="mark" viewBox="0 0 24 24" fill="none"><path d="M4 6 Q12 2 20 6 Q22 12 20 18 Q12 22 4 18 Q2 12 4 6Z" stroke="url(#lg2)" stroke-width="1.6"/><circle cx="12" cy="12" r="2.4" fill="url(#lg2)"/><defs><linearGradient id="lg2" x1="0" y1="0" x2="24" y2="24"><stop offset="0" stop-color="#7274F4"/><stop offset="1" stop-color="#FF9257"/></linearGradient></defs></svg>
+          FIDAR
+        </div>
+        <p style="max-width:260px;">The cryptographic trust fabric for the agentic enterprise.</p>
+        <p style="margin-top:16px; font-family:var(--mono); font-size:12px; color:var(--text-faint);">ABU DHABI · STOCKHOLM · TORONTO · BANGALORE</p>
+      </div>
+      <div class="foot-col"><h5>Platform</h5><a href="platform.html">Overview</a><a href="identi5.html">Identi5</a><a href="agenti5.html">Agenti5</a><a href="authi5.html">Authi5</a></div>
+      <div class="foot-col"><h5>Solutions</h5><a href="solutions-industry.html">By Industry</a><a href="solutions-usecase.html">By Use Case</a><a href="solutions-role.html">By Role</a></div>
+      <div class="foot-col"><h5>Company</h5><a href="why-fidar.html">Why Fidar</a><a href="trust-center.html">Trust Center</a><a href="company.html">About &amp; Careers</a></div>
+      <div class="foot-col"><h5>Contact</h5><a href="mailto:connect@fidar.ai">connect@fidar.ai</a><a href="contact.html">Book a Demo</a></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Fidar Limited. All rights reserved.</span>
+      <div class="socials"><a href="https://www.linkedin.com/company/fidar.io" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/fidar.ai" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@Fidar-ai" target="_blank" rel="noopener">YouTube</a></div>
+    </div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
