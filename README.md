@@ -35,7 +35,11 @@ deep-linkable chapters, and the three Solutions pages become one filterable view
 | `/company` | `company.html` |
 | `/book-a-demo` | `contact.html` |
 
-Only `/` is built so far.
+All seven routes are built. `/platform` carries the three products as deep-linkable chapters
+(`#identi5`, `#agenti5`, `#authi5`); `/solutions` carries all three original pages as tab panels
+that stay in the DOM — see the note in
+[components/solutions/SolutionsBrowser.tsx](components/solutions/SolutionsBrowser.tsx) about why they
+are hidden rather than unmounted.
 
 ## Design system
 

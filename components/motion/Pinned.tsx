@@ -19,6 +19,15 @@ import { usePinnedMotion } from "@/lib/useMediaQuery";
  *
  * The ref stays attached on every path so useScroll always has its target and
  * never warns; progress simply stops being interesting once nothing is pinned.
+ *
+ * `className` MUST NOT introduce a scroll container — no `overflow-hidden`,
+ * `overflow-auto` or `overflow-scroll`. Anything but `visible`/`clip` makes
+ * this section itself the sticky child's scrollport, so the child sticks to a
+ * box that never scrolls: the pin silently stops working and the section
+ * renders one screen of content followed by `length` minus one screen of blank
+ * page. Computed style still reports `position: sticky`, so it does not look
+ * broken from the outside. The stage below already clips its own overflow,
+ * which is where a background layer should be clipped instead.
  */
 export default function Pinned({
   children,
@@ -48,6 +57,7 @@ export default function Pinned({
       style={pinned ? { height: length } : undefined}
       className={`relative ${className}`}
     >
+      {/* the stage clips here, so callers never need overflow on the section */}
       <div
         className={
           pinned

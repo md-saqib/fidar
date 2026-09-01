@@ -215,6 +215,73 @@ html.lenis body {
   animation: float-slow 8s ease-in-out infinite;
 }
 
+/* ---------- 3D card depth ----------
+   See components/motion/DepthCard.tsx. The card itself owns the perspective
+   and the tilt; this pushes anything marked `data-depth` further along Z than
+   the surface it sits on, so the content parallaxes against its own card
+   instead of riding it flat. Kept as plain CSS because the equivalent stacked
+   arbitrary variant (group-hover + descendant) compiles to a selector whose
+   order Tailwind does not guarantee. */
+.depth-layer {
+  transform-style: preserve-3d;
+}
+.depth-layer [data-depth] {
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateZ(0);
+}
+.group:hover .depth-layer [data-depth] {
+  transform: translateZ(26px);
+}
+.group:hover .depth-layer [data-depth="far"] {
+  transform: translateZ(46px);
+}
+
+/* ---------- scanning sweep ----------
+   A single band of light travelling down a panel. Used by the trust centre,
+   where the point is that the architecture is being *checked*, not decorated. */
+@keyframes scan-down {
+  0% {
+    transform: translateY(-110%);
+  }
+  100% {
+    transform: translateY(820%);
+  }
+}
+.animate-scan {
+  animation: scan-down 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Slow rotation for the orbital rings on the platform core. Two speeds and a
+   reverse give the rings enough differential to read as separate orbits
+   rather than one rigid object. */
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-orbit {
+  animation: spin-slow 26s linear infinite;
+}
+.animate-orbit-rev {
+  animation: spin-slow 34s linear infinite reverse;
+}
+
+/* the pulse under a live status dot */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+.animate-ping-soft {
+  animation: pulse-ring 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
 /* ---------- reduced motion ----------
    Every JS primitive checks useReducedMotion() as well; this is the backstop
    for anything driven purely by CSS. */
@@ -226,6 +293,12 @@ html.lenis body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+
+  /* the depth lift is a transform, not an animation, so the blanket rule
+     above would leave it snapping instead of removing it */
+  .group:hover .depth-layer [data-depth] {
+    transform: none;
   }
 }
 

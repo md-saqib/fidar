@@ -35,7 +35,15 @@ const STAGE_W = 1440;
 const STAGE_H = Math.round((CARD_H * STAGE_W) / CARD_W); // 756
 
 /** Only shipped routes. Add each new page here as it lands. */
-const PAGES = [{ key: "home", route: "/" }];
+const PAGES = [
+  { key: "home", route: "/" },
+  { key: "platform", route: "/platform/" },
+  { key: "solutions", route: "/solutions/" },
+  { key: "why-fidar", route: "/why-fidar/" },
+  { key: "trust-center", route: "/trust-center/" },
+  { key: "company", route: "/company/" },
+  { key: "book-a-demo", route: "/book-a-demo/" },
+];
 
 const CHROME_CANDIDATES = [
   process.env.CHROME_PATH,
@@ -143,7 +151,11 @@ document.getElementById('f').onload = () => {
     header { display: none !important; }
     /* the scroll-progress hairline would sit on the card's top edge */
     div[class*="z-[70]"] { display: none !important; }
-    main > section:first-of-type ~ section, footer { display: none !important; }
+    /* The home hero is exactly one viewport, so nothing follows it inside
+       the card anyway. On the interior pages the hero is shorter, and
+       letting the next section show fills the frame instead of leaving a
+       band of empty canvas along the bottom. */
+    footer { display: none !important; }
     body { overflow: hidden !important; }
   \`;
   d.head.appendChild(css);
