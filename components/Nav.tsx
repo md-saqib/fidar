@@ -302,7 +302,7 @@ export default function Nav() {
               {/* `min-h-0` is load-bearing: without it a flex child refuses to
                   shrink below its content and the panel pushes the contact
                   strip off the bottom of the screen. */}
-              <div className="grid min-h-0 flex-1 items-center gap-6 py-4 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16 lg:py-8">
+              <div className="grid min-h-0 flex-1 items-center gap-6 py-6 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16 lg:py-8">
                 {/* ---------- routes ---------- */}
                 <ul className="flex flex-col">
                   {groups.map((group, i) => {
@@ -313,7 +313,14 @@ export default function Nav() {
                         initial={{ opacity: 0, y: 22 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.16 + i * 0.055, duration: 0.55, ease: EASE }}
-                        onPointerEnter={() => setActive(group.label)}
+                        // `pointerenter` fires on touch too, so on a phone
+                        // merely tapping a row — on the way to its link — threw
+                        // open a different group's children underneath your
+                        // finger. Hover is a mouse gesture; touch has the
+                        // chevron.
+                        onPointerEnter={(e) => {
+                          if (e.pointerType === "mouse") setActive(group.label);
+                        }}
                         className="border-b border-line last:border-b-0"
                       >
                         <div className="flex items-center justify-between gap-4">
@@ -322,12 +329,12 @@ export default function Nav() {
                             onClick={() => setOpen(false)}
                             onFocus={() => setActive(group.label)}
                             aria-current={isActive(group.href) ? "page" : undefined}
-                            className="group flex flex-1 items-baseline gap-4 py-3 lg:py-4"
+                            className="group flex flex-1 items-baseline gap-3.5 py-3.5 lg:gap-4 lg:py-4"
                           >
                             <span className="font-mono text-[11px] text-faint">0{i + 1}</span>
                             <span className="relative">
                               <span
-                                className={`block font-display text-[clamp(1.5rem,4vw,2.6rem)] font-bold leading-none tracking-[-0.035em] transition-colors duration-300 ${
+                                className={`block font-display text-[clamp(1.75rem,7vw,2.6rem)] font-bold leading-none tracking-[-0.035em] transition-colors duration-300 ${
                                   selected || isActive(group.href) ? "text-ink" : "text-mute"
                                 }`}
                               >
@@ -376,10 +383,16 @@ export default function Nav() {
                           )}
                         </div>
 
-                        {/* ---- phone: the children as pills ----
-                            Labels only. The notes that sit beside them on
-                            desktop are what would push this menu past one
-                            screen, which is the one thing it may not do. */}
+                        {/* ---- phone: the children ----
+                            Labels only, in two columns. Pills read as tags —
+                            metadata about the row above them — and these are
+                            destinations, so they are set as a list with the
+                            ramp as each row's marker, matching how the detail
+                            panel presents the same links on desktop.
+
+                            Two columns because the notes are what would push
+                            this menu past one screen, and a single column of
+                            five rows nearly does it on its own. */}
                         <AnimatePresence initial={false}>
                           {group.children && selected && (
                             <motion.ul
@@ -387,17 +400,30 @@ export default function Nav() {
                               animate={{ height: "auto", opacity: 1 }}
                               exit={{ height: 0, opacity: 0 }}
                               transition={{ duration: 0.4, ease: EASE }}
-                              className="flex flex-wrap gap-1.5 overflow-hidden lg:hidden"
+                              className="grid grid-cols-2 gap-x-4 overflow-hidden pb-3 pl-[1.9rem] lg:hidden"
                             >
                               {group.children.map((child) => (
-                                <li key={child.label} className="mb-2">
+                                <li key={child.label}>
                                   <Link
                                     href={child.href}
                                     onClick={() => setOpen(false)}
                                     aria-current={isActive(child.href) ? "page" : undefined}
-                                    className="block rounded-full border border-line px-3.5 py-1.5 text-xs font-medium text-mute transition-colors hover:border-line-2 hover:text-ink"
+                                    className="group/child flex items-center gap-2.5 py-2"
                                   >
-                                    {child.label}
+                                    <span
+                                      aria-hidden
+                                      className={`h-[3px] w-4 shrink-0 origin-left rounded-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                                        isActive(child.href) ? "scale-x-100" : "scale-x-[0.45]"
+                                      }`}
+                                      style={{ background: "var(--brand-gradient)" }}
+                                    />
+                                    <span
+                                      className={`text-sm font-medium tracking-[-0.01em] ${
+                                        isActive(child.href) ? "text-ink" : "text-mute"
+                                      }`}
+                                    >
+                                      {child.label}
+                                    </span>
                                   </Link>
                                 </li>
                               ))}

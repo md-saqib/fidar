@@ -3,13 +3,15 @@
 import {
   motion,
   useMotionTemplate,
+  useMotionValue,
   useReducedMotion,
   useScroll,
   useTransform,
 } from "motion/react";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { DEMO_HREF } from "@/content/site";
-import { usePinnedMotion } from "@/lib/useMediaQuery";
+import { useCurtainLifted } from "@/lib/curtain";
+import useMediaQuery from "@/lib/useMediaQuery";
 import ScrambleText from "../motion/ScrambleText";
 import SplitText, { LineReveal } from "../motion/SplitText";
 import { Button, Shell } from "../ui";
@@ -18,14 +20,27 @@ import HeroVideo from "./HeroVideo";
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 /**
- * The frame the video starts in, as insets on the pinned screen.
+ * The frame the video starts in, as fractions of the pinned stage. They are the
+ * *from* half of an animation whose *to* half is a flush 0 on all four sides —
+ * a grid cannot be scrubbed to full screen, so the panel is positioned rather
+ * than laid out.
  *
- * Percentages rather than a grid column, because these are the *from* half of
- * an animation whose *to* half is `0% 0% 0% 0%` — full bleed. A grid cannot be
- * scrubbed to full-screen, so the panel is positioned rather than laid out,
- * and the copy column beside it is sized to match by hand.
+ * Two frames, because the copy sits somewhere different at each width: beside
+ * the video on a desktop, above it on a phone. Only the starting box differs.
  */
-const FRAME = { top: "17%", right: "4%", bottom: "13%", left: "52%" };
+const FRAME = {
+  wide: { top: 0.17, right: 0.04, bottom: 0.13, left: 0.52 },
+  narrow: { right: 0.05, bottom: 0.05, left: 0.05 },
+};
+
+/** the copy layer's top padding, per width — it clears the fixed bar */
+const COPY_TOP = { wide: 72, narrow: 88 };
+
+/** breathing room between the bottom of the copy and the top of the frame */
+const COPY_GAP = 18;
+
+/** the frame never gets squeezed below this, however tall the copy runs */
+const MIN_FRAME_H = 190;
 
 /**
  * The opening statement, and the shot it plays.
@@ -49,14 +64,29 @@ const FRAME = { top: "17%", right: "4%", bottom: "13%", left: "52%" };
  *
  * Narrow screens and reduced-motion users get the same content as one static
  * screen: a pin needs both the width and the permission to be worth running.
- * Everything reveals on mount, never on scroll — this is above the fold by
- * definition, so waiting for an intersection risks a headline that never
- * arrives at all.
+ * The reveal is triggered by the curtain lifting rather than by mount. Mount
+ * happens under the loader, so a mount-triggered reveal plays out entirely
+ * behind an opaque panel and the visitor's first sight of the hero is its
+ * finished state — the headline never arrives, it is simply already there. It
+ * is keyed on that signal, so the whole block remounts and plays once the
+ * shutter starts opening. The copy is in the markup either way, which is what
+ * matters for a crawler; only the animation waits.
+ *
+ * It is never triggered on scroll. This is above the fold by definition, so
+ * waiting for an intersection risks a headline that never arrives at all.
  */
 export default function Hero() {
   const trackRef = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
-  const pinned = usePinnedMotion();
+  const wide = useMediaQuery("(min-width: 1024px)");
+  const revealed = useCurtainLifted();
+
+  // The pin runs at every width now. It used to be desktop-only via
+  // usePinnedMotion(), which is the right default for a pinned *stage* full of
+  // laid-out content that will not fit a phone — but this stage holds one
+  // absolutely-positioned video, and the whole point of the section is watching
+  // it take the screen. Reduced motion is still the one opt-out.
+  const pinned = !reduced;
 
   const { scrollYProgress } = useScroll({
     target: trackRef,
@@ -77,10 +107,74 @@ export default function Hero() {
   // its own framing devices out on the way.
   const openness = useTransform(scrollYProgress, [0.1, 0.72], [0, 1]);
 
-  const top = useTransform(openness, [0, 1], [FRAME.top, "0%"]);
-  const right = useTransform(openness, [0, 1], [FRAME.right, "0%"]);
-  const bottom = useTransform(openness, [0, 1], [FRAME.bottom, "0%"]);
-  const left = useTransform(openness, [0, 1], [FRAME.left, "0%"]);
+  // ---- the frame's starting box, in pixels ----
+  //
+  // Measured rather than declared. On a phone the frame starts *below* the
+  // copy, and how far down that is depends on how many lines the headline
+  // wraps to — which varies by device width and by whether the webfont has
+  // landed. A fixed percentage guesses, and when it guesses low the video
+  // covers the paragraph and the buttons, which is exactly what it was doing.
+  //
+  // These are motion values rather than a `useTransform` output range because
+  // an output range is captured once: `wide` flips from its SSR default *after*
+  // first render, so a range built from it would keep the value it was born
+  // with and the desktop frame would silently stay at phone dimensions.
+  const startTop = useMotionValue(0);
+  const startRight = useMotionValue(0);
+  const startBottom = useMotionValue(0);
+  const startLeft = useMotionValue(0);
+
+  const stickyRef = useRef<HTMLDivElement>(null);
+  const copyRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const measure = () => {
+      const stage = stickyRef.current;
+      if (!stage) return;
+      const h = stage.offsetHeight;
+      const w = stage.offsetWidth;
+
+      if (wide) {
+        startTop.set(h * FRAME.wide.top);
+        startRight.set(w * FRAME.wide.right);
+        startBottom.set(h * FRAME.wide.bottom);
+        startLeft.set(w * FRAME.wide.left);
+        return;
+      }
+
+      const copyH = copyRef.current?.offsetHeight ?? 0;
+      const bottom = h * FRAME.narrow.bottom;
+      // `offsetHeight` is layout, not paint, so it ignores the scroll-driven
+      // transforms on the copy and stays correct mid-scroll.
+      startTop.set(
+        Math.min(COPY_TOP.narrow + copyH + COPY_GAP, h - bottom - MIN_FRAME_H),
+      );
+      startRight.set(w * FRAME.narrow.right);
+      startBottom.set(bottom);
+      startLeft.set(w * FRAME.narrow.left);
+    };
+
+    measure();
+    const ro = new ResizeObserver(measure);
+    if (copyRef.current) ro.observe(copyRef.current);
+    if (stickyRef.current) ro.observe(stickyRef.current);
+    // a late webfont reflows the headline after everything else has settled
+    document.fonts?.ready?.then(measure).catch(() => {});
+    return () => ro.disconnect();
+  }, [wide, revealed, startTop, startRight, startBottom, startLeft]);
+
+  // Each inset shrinks to nothing as the frame opens. Two inputs, so the value
+  // recomputes both when you scroll *and* when a measurement changes.
+  const shrink = ([o, s]: number[]) => s * (1 - o);
+  const topPx = useTransform([openness, startTop], shrink);
+  const rightPx = useTransform([openness, startRight], shrink);
+  const bottomPx = useTransform([openness, startBottom], shrink);
+  const leftPx = useTransform([openness, startLeft], shrink);
+
+  const top = useMotionTemplate`${topPx}px`;
+  const right = useMotionTemplate`${rightPx}px`;
+  const bottom = useMotionTemplate`${bottomPx}px`;
+  const left = useMotionTemplate`${leftPx}px`;
 
   // the stage light and grid belong to the framed state; once the video owns
   // the screen they would only sit on top of it
@@ -93,9 +187,10 @@ export default function Hero() {
       // long as it is over this section — see OVER_DARK in components/Nav.tsx
       data-dark-stage
       className="relative bg-stage text-white"
-      style={pinned ? { height: "260svh" } : undefined}
+      style={pinned ? { height: wide ? "260svh" : "230svh" } : undefined}
     >
       <div
+        ref={stickyRef}
         className={
           pinned
             ? "sticky top-0 h-svh overflow-hidden"
@@ -132,31 +227,6 @@ export default function Hero() {
           />
         </motion.div>
 
-        {/* ---------- the video ----------
-            Positioned, not laid out, so its box can be scrubbed from panel to
-            full screen. Below `lg` it goes back into normal flow above the
-            copy, where there is no pin to drive any of this.
-
-            It stacks *above* the copy (z-20 against z-10). At rest the two do
-            not overlap — the frame starts at 52% and the copy stops at 46% —
-            so the order only takes effect once the frame opens, which is
-            exactly when the text should be passing behind the footage rather
-            than riding over it. */}
-        {pinned ? (
-          <motion.div
-            className="z-20"
-            style={{ position: "absolute", top, right, bottom, left }}
-          >
-            <HeroVideo openness={openness} />
-          </motion.div>
-        ) : (
-          <Shell className="mb-10">
-            <div className="mx-auto aspect-[4/5] w-full max-w-[26rem] sm:aspect-[16/10] sm:max-w-none">
-              <HeroVideo openness={openness} />
-            </div>
-          </Shell>
-        )}
-
         {/* ---------- the copy ---------- */}
         <motion.div
           style={
@@ -168,9 +238,13 @@ export default function Hero() {
           // copy vertically, which means it also lies across the video. It has
           // to be transparent to the pointer or the rig never sees a
           // pointermove; the copy block itself takes its events back below.
+          // Centred beside the video on a desktop; parked at the top on a
+          // phone, where the frame occupies the lower half of the screen.
           className={
             pinned
-              ? "pointer-events-none absolute inset-0 z-10 flex flex-col justify-center pt-[72px]"
+              ? `pointer-events-none absolute inset-0 z-10 flex flex-col ${
+                  wide ? "justify-center pt-[72px]" : "justify-start pt-[88px]"
+                }`
               : "relative z-10"
           }
         >
@@ -178,7 +252,11 @@ export default function Hero() {
             {/* In the pin the video is positioned against the viewport rather
                 than laid out in a grid, so the copy's width is set to clear it
                 by hand — 46% of the gutter against a frame starting at 52%. */}
-            <div className={pinned ? "pointer-events-auto max-w-[46%]" : ""}>
+            <div
+              ref={copyRef}
+              key={revealed ? "revealed" : "idle"}
+              className={pinned && wide ? "pointer-events-auto max-w-[46%]" : "pointer-events-auto"}
+            >
               <motion.span
                 initial={reduced ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -235,10 +313,43 @@ export default function Hero() {
           </Shell>
         </motion.div>
 
+        {/* ---------- the video ----------
+            Rendered after the copy, which is what puts the text first on a
+            phone — where this is ordinary flow and DOM order *is* reading
+            order. On desktop the order costs nothing: the frame is absolutely
+            positioned with an explicit z-20, so its place in the markup has no
+            bearing on where it sits or what it stacks over.
+
+            Positioned, not laid out, so its box can be scrubbed from panel to
+            full screen.
+
+            It stacks *above* the copy (z-20 against z-10). At rest the two do
+            not overlap — the frame starts at 52% and the copy stops at 46% —
+            so the order only takes effect once the frame opens, which is
+            exactly when the text should be passing behind the footage rather
+            than riding over it. */}
+        {pinned ? (
+          <motion.div
+            className="z-20"
+            style={{ position: "absolute", top, right, bottom, left }}
+          >
+            <HeroVideo openness={openness} revealed={revealed} />
+          </motion.div>
+        ) : (
+          <Shell className="mt-10">
+            {/* 4:5 was near-square and ate most of a phone screen on its own,
+                pushing the copy above it out of view. */}
+            <div className="mx-auto aspect-[4/3] w-full sm:aspect-[16/9]">
+              <HeroVideo openness={openness} revealed={revealed} />
+            </div>
+          </Shell>
+        )}
+
+
         {/* ---- scroll cue ----
             Only where the pin runs: elsewhere the page is obviously scrollable
             and the cue would just eat vertical space. */}
-        {pinned && (
+        {pinned && wide && (
           <motion.div
             style={{ opacity: cueOpacity }}
             className="pointer-events-none absolute inset-x-0 bottom-7 z-10"

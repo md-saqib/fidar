@@ -9,6 +9,7 @@ import {
   useTransform,
 } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { markCurtainLifted } from "@/lib/curtain";
 import { onHeroVideoReady } from "@/lib/heroVideo";
 import { setScrollLocked } from "@/lib/lenis";
 import ScrambleText from "./ScrambleText";
@@ -54,13 +55,20 @@ const PHASES = [
  *            gate is skipped rather than waiting out the cap on every one
  *
  * It is skipped entirely under reduced motion, where it is pure ceremony.
+ *
+ * It renders **open**, on the server, in the very first HTML. It used to start
+ * hidden and raise itself in an effect, which meant the browser painted the
+ * hero — video frame and all — and only then dropped the curtain over it. The
+ * flash of the thing you are covering is the one thing a curtain must not do,
+ * and no amount of effect-ordering fixes it: an effect is by definition after a
+ * paint. The trade is that the markup must be able to get rid of the curtain
+ * without JavaScript, which `.loader-curtain` in globals.css handles.
  */
 export default function Loader() {
   const reduced = useReducedMotion();
-  // start hidden and decide on the client — reading anything environmental
-  // during render would desync hydration
-  const [show, setShow] = useState(false);
-  const [decided, setDecided] = useState(false);
+  // Starts *open*, and identically so on the server and the first client
+  // render — no environmental reads during render, so nothing to desync.
+  const [show, setShow] = useState(true);
   const [count, setCount] = useState(0);
 
   // the same number as a motion value, so the rings can be driven from it
@@ -73,9 +81,13 @@ export default function Loader() {
   const railScaleX = useTransform(progress, [0, 100], [0, 1]);
 
   useEffect(() => {
-    setDecided(true);
-    if (reduced) return;
-    setShow(true);
+    // Reduced motion gets no curtain. CSS has already hidden it before paint
+    // (see `.loader-curtain`), so this is just tidying the tree up behind that.
+    if (reduced) {
+      setShow(false);
+      markCurtainLifted();
+      return;
+    }
     setScrollLocked(true, "loader");
   }, [reduced]);
 
@@ -113,6 +125,10 @@ export default function Loader() {
           window.setTimeout(() => {
             setShow(false);
             setScrollLocked(false, "loader");
+            // Released as the shutter starts opening, not after: the hero's
+            // reveal then plays *through* the opening slit rather than waiting
+            // for an empty stage.
+            markCurtainLifted();
           }, 420);
         },
       });
@@ -159,10 +175,10 @@ export default function Loader() {
       unsubscribe();
       window.clearTimeout(cap);
       setScrollLocked(false, "loader");
+      // whatever unmounted this, the page below must not stay frozen
+      markCurtainLifted();
     };
   }, [show, progress]);
-
-  if (!decided) return null;
 
   const phase = [...PHASES].reverse().find((p) => count >= p.at) ?? PHASES[0];
 
@@ -178,9 +194,15 @@ export default function Loader() {
           animate={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
           exit={{ clipPath: "inset(50% 0% 50% 0%)", opacity: 0 }}
           transition={{ duration: 0.85, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-[90] overflow-hidden"
+          className="loader-curtain fixed inset-0 z-[90] overflow-hidden"
           style={{ background: "var(--stage)" }}
         >
+          {/* Without scripting nothing will ever take this down, so the markup
+              removes it itself. */}
+          <noscript>
+            <style>{`.loader-curtain{display:none!important}`}</style>
+          </noscript>
+
           {/* ---- the room ---- */}
           <motion.div
             aria-hidden

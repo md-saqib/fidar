@@ -342,6 +342,29 @@ html.lenis body {
   animation: spin-slow 34s linear infinite reverse;
 }
 
+/* ---------- the boot curtain ----------
+   See components/motion/Loader.tsx. It is rendered server-side, open, in the
+   first HTML — otherwise the browser paints the hero and the curtain drops over
+   it a frame later, which is the one thing a curtain must not do. Everything
+   here exists because that decision moves two responsibilities into CSS.
+
+   First: a reduced-motion visitor must never see it at all, and hiding it from
+   an effect would be a frame too late. Second: it must be able to leave without
+   JavaScript. `<noscript>` in the component covers scripting turned off; this
+   covers the nastier case where scripting is on but hydration never completes,
+   which would otherwise leave a readable static page sealed behind a panel. The
+   delay is far longer than the loader's own cap, so on any healthy load the
+   element is long gone before this could fire. */
+@keyframes loader-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.loader-curtain {
+  animation: loader-failsafe 0.5s linear 12s forwards;
+}
+
 /* ---------- glass sheen ----------
    A single band of light crossing the hero's video frame. It runs on the
    frame, not the video, so it reads as a reflection on the glass in front of
@@ -390,6 +413,11 @@ html.lenis body {
    Every JS primitive checks useReducedMotion() as well; this is the backstop
    for anything driven purely by CSS. */
 @media (prefers-reduced-motion: reduce) {
+  /* before paint, rather than from the effect that also removes it */
+  .loader-curtain {
+    display: none !important;
+  }
+
   *,
   *::before,
   *::after {

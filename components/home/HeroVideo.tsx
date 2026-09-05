@@ -53,10 +53,17 @@ type NetworkInfo = { saveData?: boolean };
  */
 export default function HeroVideo({
   openness,
+  revealed,
   className = "",
 }: {
   /** 0 → 1 as the frame opens to full screen */
   openness: MotionValue<number>;
+  /**
+   * Whether the boot curtain has gone. The readouts arrive on this rather than
+   * on mount — mount happens under the loader, so they would otherwise be
+   * sitting there already finished when the shutter opens.
+   */
+  revealed: boolean;
   className?: string;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -420,8 +427,8 @@ export default function HeroVideo({
             <motion.div
               key={s.label}
               initial={reduced ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.9 + i * 0.22, duration: 0.7, ease: EASE }}
+              animate={revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+              transition={{ delay: 0.5 + i * 0.22, duration: 0.7, ease: EASE }}
               className={`absolute ${
                 i === 0
                   ? "-left-6 top-[16%] lg:-left-12"
