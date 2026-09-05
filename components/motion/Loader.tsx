@@ -1,46 +1,80 @@
 "use client";
 
-import { AnimatePresence, animate, motion, useReducedMotion } from "motion/react";
-import { useEffect, useState } from "react";
+import {
+  AnimatePresence,
+  animate,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useTransform,
+} from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { onHeroVideoReady } from "@/lib/heroVideo";
 import { setScrollLocked } from "@/lib/lenis";
+import ScrambleText from "./ScrambleText";
 
-const SEEN_KEY = "fidar:loaded";
+/** the counter will not wait on a stalled asset past this */
+const CAP_MS = 9000;
+/** below this the curtain flashes rather than reads, even on a warm cache */
+const MIN_MS = 1400;
 
 /**
- * First-visit curtain: a mono counter running 000 → 100 while two threads
- * draw themselves, then the panel splits and lifts away.
+ * What the status line says, and from what point. The wording is the boot
+ * sequence of the thing the site is selling — a trust fabric coming up — not
+ * generic loading chatter.
+ */
+const PHASES = [
+  { at: 0, label: "Initialising trust fabric" },
+  { at: 26, label: "Loading cryptographic core" },
+  { at: 52, label: "Buffering signal stream" },
+  { at: 78, label: "Establishing session" },
+  { at: 100, label: "Ready" },
+] as const;
+
+/**
+ * The boot curtain.
  *
- * Shown once per session — a visitor moving between pages should not sit
- * through it again — and skipped entirely under reduced motion, where it is
- * pure ceremony with no informational content.
+ * It holds the page until the things that would otherwise arrive *visibly
+ * late* have arrived: the webfonts, and the hero video. Those are the two that
+ * ruin a first impression — text reflowing under the reader, and a black
+ * rectangle where the hero should be — so the curtain outlasts both.
  *
- * The count is theatre, not a real progress reading: everything it would
- * measure is already inlined or streamed by the time it renders. It is timed
- * to feel like a load, and it holds the scroll until it clears so the hero's
- * own reveal is never half-watched behind it.
+ * The counter is honest about that. It climbs to 90 under its own steam and
+ * then stops, and the last ten points are spent by the real signals landing.
+ * The status line reads out which stage it is on, so the wait is legible
+ * rather than a spinner.
+ *
+ * Three guards, because a curtain that gets any of them wrong is worse than no
+ * curtain at all:
+ *
+ *   CAP_MS   a stalled asset must cost a few seconds, not the whole site
+ *   MIN_MS   on a warm cache the whole thing resolves instantly, and a curtain
+ *            that flashes for 200ms reads as a glitch
+ *   no video the interior routes have no hero footage to wait for, so the
+ *            gate is skipped rather than waiting out the cap on every one
+ *
+ * It is skipped entirely under reduced motion, where it is pure ceremony.
  */
 export default function Loader() {
   const reduced = useReducedMotion();
-  // start hidden and decide on the client — reading sessionStorage during
-  // render would desync hydration
+  // start hidden and decide on the client — reading anything environmental
+  // during render would desync hydration
   const [show, setShow] = useState(false);
-  const [count, setCount] = useState(0);
   const [decided, setDecided] = useState(false);
+  const [count, setCount] = useState(0);
+
+  // the same number as a motion value, so the rings can be driven from it
+  // without re-rendering the SVG sixty times a second
+  const progress = useMotionValue(0);
+  const countRef = useRef(0);
+
+  const ringLength = useTransform(progress, [0, 100], [0.001, 1]);
+  const glowOpacity = useTransform(progress, [0, 100], [0.25, 0.75]);
+  const railScaleX = useTransform(progress, [0, 100], [0, 1]);
 
   useEffect(() => {
-    if (reduced) {
-      setDecided(true);
-      return;
-    }
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem(SEEN_KEY) === "1";
-    } catch {
-      // private mode or blocked storage — treat as a first visit
-    }
     setDecided(true);
-    if (seen) return;
-
+    if (reduced) return;
     setShow(true);
     setScrollLocked(true, "loader");
   }, [reduced]);
@@ -48,85 +82,265 @@ export default function Loader() {
   useEffect(() => {
     if (!show) return;
 
-    const controls = animate(0, 100, {
-      duration: 1.9,
+    const started = performance.now();
+    let finished = false;
+
+    const push = (v: number) => {
+      countRef.current = v;
+      progress.set(v);
+      setCount(Math.round(v));
+    };
+
+    // phase one: climb to 90 on its own
+    const climb = animate(0, 90, {
+      duration: 2.1,
       ease: [0.22, 1, 0.36, 1],
-      onUpdate: (v) => setCount(Math.round(v)),
-      onComplete: () => {
-        try {
-          sessionStorage.setItem(SEEN_KEY, "1");
-        } catch {
-          /* nothing to do — it just replays next visit */
-        }
-        // a beat at 100 before the curtain moves
-        window.setTimeout(() => {
-          setShow(false);
-          setScrollLocked(false, "loader");
-        }, 320);
-      },
+      onUpdate: push,
     });
 
+    // phase two: run out the last ten and lift
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      climb.stop();
+
+      animate(countRef.current, 100, {
+        duration: 0.5,
+        ease: "easeOut",
+        onUpdate: push,
+        onComplete: () => {
+          // a beat at 100 so "Ready" is actually read
+          window.setTimeout(() => {
+            setShow(false);
+            setScrollLocked(false, "loader");
+          }, 420);
+        },
+      });
+    };
+
+    // ---- the gates ----
+    let fontsDone = false;
+    let videoDone = false;
+    const settle = () => {
+      if (!fontsDone || !videoDone) return;
+      const waited = performance.now() - started;
+      window.setTimeout(finish, Math.max(0, MIN_MS - waited));
+    };
+
+    // Webfonts are the other thing that arrives visibly late — text reflowing
+    // under the reader is exactly what the curtain is for.
+    if (typeof document.fonts?.ready?.then === "function") {
+      document.fonts.ready.then(() => {
+        fontsDone = true;
+        settle();
+      });
+    } else {
+      fontsDone = true;
+    }
+
+    // Effects run after the DOM is committed for the whole tree, so if this
+    // route has a hero video its element already exists — its absence here is
+    // conclusive, not a race.
+    let unsubscribe = () => {};
+    if (document.querySelector("[data-hero-video]")) {
+      unsubscribe = onHeroVideoReady(() => {
+        videoDone = true;
+        settle();
+      });
+    } else {
+      videoDone = true;
+    }
+    settle();
+
+    const cap = window.setTimeout(finish, CAP_MS);
+
     return () => {
-      controls.stop();
+      climb.stop();
+      unsubscribe();
+      window.clearTimeout(cap);
       setScrollLocked(false, "loader");
     };
-  }, [show]);
+  }, [show, progress]);
 
   if (!decided) return null;
+
+  const phase = [...PHASES].reverse().find((p) => count >= p.at) ?? PHASES[0];
 
   return (
     <AnimatePresence>
       {show && (
         <motion.div
           key="loader"
-          className="fixed inset-0 z-[90] flex items-end justify-between bg-canvas px-6 pb-10 lg:px-10"
-          exit={{ y: "-100%" }}
-          transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
+          // The exit is a viewport closing: the curtain clips to a slit at the
+          // horizon and goes, revealing the hero from top and bottom at once.
+          // A slide would just be a panel leaving; this reads as a shutter.
+          initial={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
+          animate={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
+          exit={{ clipPath: "inset(50% 0% 50% 0%)", opacity: 0 }}
+          transition={{ duration: 0.85, ease: [0.76, 0, 0.24, 1] }}
+          className="fixed inset-0 z-[90] overflow-hidden"
+          style={{ background: "var(--stage)" }}
         >
-          {/* the mark draws itself: two threads crossing, the fabric in
-              miniature. stroke-dashoffset is animated in CSS via .animate
-              keyframes declared inline so the dash length matches the path. */}
-          <svg viewBox="0 0 220 80" className="h-16 w-56 lg:h-20 lg:w-72" aria-hidden>
-            <defs>
-              <linearGradient id="loader-h" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stopColor="var(--human)" stopOpacity="0" />
-                <stop offset="0.5" stopColor="var(--human)" />
-                <stop offset="1" stopColor="var(--human)" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id="loader-a" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stopColor="var(--agent)" stopOpacity="0" />
-                <stop offset="0.5" stopColor="var(--agent)" />
-                <stop offset="1" stopColor="var(--agent)" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            <motion.path
-              d="M4,40 C40,6 70,74 110,40 C150,6 180,74 216,40"
-              fill="none"
-              stroke="url(#loader-h)"
-              strokeWidth="2"
-              strokeLinecap="round"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 1.9, ease: [0.22, 1, 0.36, 1] }}
+          {/* ---- the room ---- */}
+          <motion.div
+            aria-hidden
+            style={{ opacity: glowOpacity }}
+            className="pointer-events-none absolute left-1/2 top-1/2 h-[42rem] w-[42rem] -translate-x-1/2 -translate-y-1/2 blur-[110px]"
+          >
+            <div
+              className="h-full w-full"
+              style={{ background: "var(--brand-gradient)", borderRadius: "45%" }}
             />
-            <motion.path
-              d="M4,40 C40,74 70,6 110,40 C150,74 180,6 216,40"
-              fill="none"
-              stroke="url(#loader-a)"
-              strokeWidth="2"
-              strokeLinecap="round"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 1.9, ease: [0.22, 1, 0.36, 1] }}
-            />
-          </svg>
+          </motion.div>
 
-          <div className="text-right">
-            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-faint">
-              Fidar
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 opacity-[0.14]"
+            style={{
+              backgroundImage:
+                "linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px)",
+              backgroundSize: "64px 64px",
+              maskImage: "radial-gradient(60% 55% at 50% 50%, black, transparent 80%)",
+              WebkitMaskImage:
+                "radial-gradient(60% 55% at 50% 50%, black, transparent 80%)",
+            }}
+          />
+
+          {/* a single band of light crossing the whole curtain, on a loop */}
+          <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+            <motion.div
+              animate={{ y: ["-10%", "110%"] }}
+              transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute inset-x-0 h-24"
+              style={{
+                background:
+                  "linear-gradient(to bottom, transparent, rgba(255,255,255,0.05), transparent)",
+              }}
+            />
+          </div>
+
+          {/* ---- the content ---- */}
+          <div className="relative flex h-full flex-col justify-between px-6 py-7 lg:px-10 lg:py-9">
+            <div className="flex items-start justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-white/45">
+              <span>Fidar</span>
+              <span>
+                <ScrambleText text="Trust fabric // boot" speed={26} />
+              </span>
             </div>
-            <div className="font-display text-[clamp(3rem,12vw,7rem)] leading-[0.85] tracking-[-0.04em] tabular-nums">
-              {String(count).padStart(3, "0")}
+
+            {/* ---- the core ----
+                Concentric rings around a progress arc that is literally the
+                number below it: `pathLength` is driven from the same motion
+                value, so the ring closes as the count fills. */}
+            <div className="grid place-items-center">
+              <svg
+                viewBox="0 0 200 200"
+                className="h-[min(46vw,17rem)] w-[min(46vw,17rem)]"
+                aria-hidden
+              >
+                <defs>
+                  <linearGradient id="loader-ramp" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stopColor="var(--brand-1)" />
+                    <stop offset="27%" stopColor="var(--brand-2)" />
+                    <stop offset="58%" stopColor="var(--brand-3)" />
+                    <stop offset="82%" stopColor="var(--brand-4)" />
+                    <stop offset="100%" stopColor="var(--brand-5)" />
+                  </linearGradient>
+                </defs>
+
+                <g fill="none">
+                  {/* the dial the arc runs in */}
+                  <circle cx="100" cy="100" r="78" stroke="rgba(255,255,255,0.09)" strokeWidth="1" />
+
+                  {/* ticks, as one dashed ring rather than sixty elements */}
+                  <motion.circle
+                    cx="100"
+                    cy="100"
+                    r="92"
+                    stroke="rgba(255,255,255,0.16)"
+                    strokeWidth="4"
+                    strokeDasharray="1 11"
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
+                    style={{ transformOrigin: "100px 100px" }}
+                  />
+
+                  {/* the progress arc, opened from twelve o'clock */}
+                  <motion.circle
+                    cx="100"
+                    cy="100"
+                    r="78"
+                    stroke="url(#loader-ramp)"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    transform="rotate(-90 100 100)"
+                    style={{ pathLength: ringLength }}
+                  />
+
+                  {/* the scanner: one bright arc, always moving, so the dial
+                      never looks frozen while a slow asset lands */}
+                  <motion.circle
+                    cx="100"
+                    cy="100"
+                    r="60"
+                    stroke="url(#loader-ramp)"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeDasharray="34 343"
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 2.4, repeat: Infinity, ease: "linear" }}
+                    style={{ transformOrigin: "100px 100px" }}
+                  />
+                  <motion.circle
+                    cx="100"
+                    cy="100"
+                    r="46"
+                    stroke="rgba(255,255,255,0.1)"
+                    strokeWidth="1"
+                    strokeDasharray="2 8"
+                    animate={{ rotate: -360 }}
+                    transition={{ duration: 9, repeat: Infinity, ease: "linear" }}
+                    style={{ transformOrigin: "100px 100px" }}
+                  />
+                </g>
+
+                {/* the core itself, holding at the centre */}
+                <motion.rect
+                  x="86"
+                  y="86"
+                  width="28"
+                  height="28"
+                  rx="8"
+                  fill="url(#loader-ramp)"
+                  animate={{ scale: [1, 0.88, 1], opacity: [1, 0.75, 1] }}
+                  transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+                  style={{ transformOrigin: "100px 100px" }}
+                />
+              </svg>
+            </div>
+
+            {/* ---- the readout ---- */}
+            <div>
+              <div className="flex items-end justify-between gap-6">
+                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/70">
+                  {/* keyed, so each new phase decodes itself rather than
+                      swapping in as finished text */}
+                  <ScrambleText key={phase.label} text={phase.label} speed={16} />
+                </p>
+                <p className="font-display text-[clamp(2.5rem,9vw,5rem)] leading-[0.82] tracking-[-0.045em] tabular-nums text-white">
+                  {String(count).padStart(3, "0")}
+                </p>
+              </div>
+
+              <div className="mt-4 h-px w-full overflow-hidden bg-white/12">
+                <motion.div
+                  className="h-full w-full origin-left"
+                  style={{
+                    scaleX: railScaleX,
+                    background: "var(--brand-gradient)",
+                  }}
+                />
+              </div>
             </div>
           </div>
         </motion.div>

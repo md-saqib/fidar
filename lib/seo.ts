@@ -15,7 +15,11 @@ export type PageKey =
   | "why-fidar"
   | "trust-center"
   | "company"
-  | "book-a-demo";
+  | "book-a-demo"
+  | "veri5"
+  | "identi5"
+  | "gatei5"
+  | "agenti5";
 
 /**
  * Every page's share card is a 1200x630 capture of its own hero, produced by
@@ -25,8 +29,21 @@ export type PageKey =
  * the deploy basePath on a project-page build, so prefixing here as well would
  * build a doubled `/fidar/fidar/og/*.png` and every card would 404.
  */
+const OG_KEYS = new Set<string>([
+  "home",
+  "platform",
+  "solutions",
+  "why-fidar",
+  "trust-center",
+  "company",
+  "book-a-demo",
+]);
+
 function ogImage(key: PageKey) {
-  return `/og/${key}.png`;
+  // The four product pages do not have captures yet — `npm run og` renders one
+  // per hero and theirs are still being built. Falling back to the platform
+  // card keeps every share preview a real image instead of a 404.
+  return OG_KEYS.has(key) ? `/og/${key}.png` : "/og/platform.png";
 }
 
 /**

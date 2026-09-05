@@ -1,21 +1,53 @@
 /**
- * Site-wide copy and structure. Every string here is the client's own wording
- * from ai-generated/, kept verbatim — this file exists so the layout
- * components stay free of prose and pass 2 can reuse the same source.
+ * Site-wide *structure* — the things more than one component has to agree on:
+ * the route tree, the offices, the socials, the contact address.
+ *
+ * Page prose does not live here. Each section owns the words it renders, so a
+ * copy change happens in the component you are already looking at rather than
+ * in a table three files away.
  */
 
 export const CONTACT_EMAIL = "connect@fidar.ai";
 
-/** 12 client pages consolidated to 7 routes; see the plan for the mapping. */
+/**
+ * Route structure only — the prose that describes each destination lives in
+ * the component that renders it. `children` is what the Platform dropdown and
+ * the menu overlay both read, so the four products are declared once.
+ */
+export const PRODUCTS = [
+  {
+    label: "Veri5",
+    href: "/platform/veri5",
+    plane: "Authentication",
+    note: "High-assurance customer authentication",
+  },
+  {
+    label: "Identi5",
+    href: "/platform/identi5",
+    plane: "Identity",
+    note: "Human identity, IAM and governance",
+  },
+  {
+    label: "Gatei5",
+    href: "/platform/gatei5",
+    plane: "Access",
+    note: "Zero Trust access for every application",
+  },
+  {
+    label: "Agenti5",
+    href: "/platform/agenti5",
+    plane: "Autonomy",
+    note: "Agentic identity and runtime governance",
+  },
+] as const;
+
 export const NAV_LINKS = [
   {
     label: "Platform",
     href: "/platform",
     children: [
-      { label: "Overview", href: "/platform", note: "The cryptographic trust fabric" },
-      { label: "Identi5", href: "/platform#identi5", note: "Human identity & governance" },
-      { label: "Agenti5", href: "/platform#agenti5", note: "Agentic identity & governance" },
-      { label: "Authi5", href: "/platform#authi5", note: "Phishing-resistant authentication" },
+      { label: "Overview", href: "/platform", note: "One core, four security planes" },
+      ...PRODUCTS.map((p) => ({ label: p.label, href: p.href, note: p.note })),
     ],
   },
   {
@@ -53,9 +85,7 @@ export const FOOTER_COLUMNS = [
     title: "Platform",
     links: [
       { label: "Overview", href: "/platform" },
-      { label: "Identi5", href: "/platform#identi5" },
-      { label: "Agenti5", href: "/platform#agenti5" },
-      { label: "Authi5", href: "/platform#authi5" },
+      ...PRODUCTS.map((p) => ({ label: p.label, href: p.href })),
     ],
   },
   {

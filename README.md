@@ -2,61 +2,96 @@
 
 Marketing site for Fidar — the cryptographic trust fabric for the agentic enterprise.
 
-Next.js 15 (App Router) · React 19 · Tailwind CSS 4 · `motion` · Lenis. Fully static: every
-build is an export into `out/`.
+Next.js 15 (App Router) · React 19 · Tailwind CSS 4 · `motion` · Lenis.
 
 ```bash
 npm install
 npm run dev     # http://localhost:3000
-npm run build   # static export into out/
+npm run build
 ```
+
+## Deploy
+
+Vercel, as a normal Next build — `npm run build`, nothing to configure beyond
+the environment below. It deploys from `main`.
+
+GitHub Pages is a secondary preview target, built by
+[.github/workflows/deploy.yml](.github/workflows/deploy.yml). It is the only
+thing that sets `GITHUB_PAGES=true`, which is what switches
+[next.config.mjs](next.config.mjs) over to a static export into `out/` with a
+`/fidar` basePath for project-page hosting. Vercel never sees any of that: it
+gets a plain server build at the root of its own domain.
+
+There is a third mode, `EXPORT=true` — a static export with no basePath, used
+only by the share-card tooling below.
+
+Because the two targets disagree about URL prefixes, every asset in `public/`
+is referenced through [lib/asset.ts](lib/asset.ts) rather than by a
+root-relative path — `basePath` only rewrites Next's own `_next/*` URLs. On
+Vercel that helper is a no-op.
+
+## Environment
+
+Nothing is required; the site builds with all of it unset. See
+[.env.example](.env.example).
+
+- `NEXT_PUBLIC_SITE_URL` — absolute origin for canonicals and share cards.
+  Defaults to `https://fidar.ai`. Worth setting on Vercel Preview so previews
+  point at themselves.
+- `NEXT_PUBLIC_FORM_ENDPOINT` — where the demo form posts. Unset, it falls back
+  to a prefilled mailto rather than dropping the enquiry.
 
 ## Content
 
-All copy is the client's, kept verbatim. It lives in [content/](content/) as typed modules so the
-components stay free of prose — `content/home.ts` for the homepage, `content/site.ts` for
-navigation, offices, socials and the footer.
+All copy is the client's, kept verbatim. **Prose lives in the component that renders it**, so a copy
+change happens in the file you are already looking at. [content/](content/) holds only what more than
+one component has to agree on — `content/site.ts` for the route tree, offices, socials and the
+footer.
 
-The client's original mock pages are preserved untouched in [ai-generated/](ai-generated/) as the
-source of record. They are outside `app/`, so they never enter the build.
+The client's static mock is kept untouched in [client-mock/](client-mock/) as the source of record.
+It is outside `app/`, so it never enters the build; the Pages workflow copies it to `/original/` so
+the two can be compared on one deploy.
 
 ### Site map
 
-Twelve mock pages consolidate to seven routes. Nothing is dropped — the four platform pages become
-deep-linkable chapters, and the three Solutions pages become one filterable view.
+The homepage is being rebuilt section by section against the client's 3 Sep static file; only the
+hero is in place. The four products now have their own routes under `/platform`, reached from the
+Platform dropdown inside the menu.
 
-| Route | Absorbs |
+| Route | State |
 |---|---|
-| `/` | `index.html` |
-| `/platform` | `platform.html`, `identi5.html`, `agenti5.html`, `authi5.html` (`#identi5`, `#agenti5`, `#authi5`) |
-| `/solutions` | `solutions-industry.html`, `solutions-usecase.html`, `solutions-role.html` (`#industry`, `#use-case`, `#role`) |
-| `/why-fidar` | `why-fidar.html` |
-| `/trust-center` | `trust-center.html` |
-| `/company` | `company.html` |
-| `/book-a-demo` | `contact.html` |
-
-All seven routes are built. `/platform` carries the three products as deep-linkable chapters
-(`#identi5`, `#agenti5`, `#authi5`); `/solutions` carries all three original pages as tab panels
-that stay in the DOM — see the note in
-[components/solutions/SolutionsBrowser.tsx](components/solutions/SolutionsBrowser.tsx) about why they
-are hidden rather than unmounted.
+| `/` | hero only — sections land one at a time |
+| `/platform` | built |
+| `/platform/veri5` · `/identi5` · `/gatei5` · `/agenti5` | hero, plane rail and CTA; body sections pending |
+| `/solutions` · `/why-fidar` · `/trust-center` · `/company` · `/book-a-demo` | built against the *previous* content source, pending rework |
 
 ## Design system
 
 Defined once as custom properties in [app/globals.css](app/globals.css) and exposed to Tailwind
-through `@theme inline`. The two accent threads — `--human` indigo and `--agent` orange — are the
-brand idea, not decoration: they run through the logo, the section rules, the scroll progress bar
-and the hero canvas. Each thread has its own value per theme, because the dark-mode pair is tuned to
-glow on near-black and goes illegible as text on paper.
+through `@theme inline`. There is **one palette and no theme switch** — a toggle doubled every colour
+decision and bought nothing, and the hero cannot follow a theme in any case.
+
+Everything derives from the client's ramp, `--brand-1` … `--brand-5`
+(`#8870FF → #E52F75`), composed as `--brand-gradient` and available solid as `--brand` (`#E52F75`).
+The five stops are exposed individually because an SVG `<linearGradient>` cannot read a CSS gradient,
+only the colours in it.
+
+- **Paper** is the default surface: canvas `#fbfafd`, ink `#0d0b1a`. The neutrals are violet-tinted
+  rather than grey, so ink belongs to the gradient's family instead of sitting next to it.
+- **`--stage`** (`#0a0612`) is the one dark surface, used where the hero video plays. It is not a
+  theme — it is a surface, with its own `--stage-ink` / `--stage-line` tokens beside it.
+- **`--human` and `--agent`** are the ramp's two ends, so the logo, the loader and every gradient on
+  the site are visibly one palette.
+
+A section marked `data-dark-stage` re-themes the header over it: [components/Nav.tsx](components/Nav.tsx)
+maps the page tokens onto the stage tokens for as long as the bar is overhead. Note that it also
+re-declares `text-ink` on itself — `color` inherits as a *resolved* value, so a token override alone
+leaves inherited text painted in the old palette.
 
 Type is Space Grotesk (display), IBM Plex Sans (body) and IBM Plex Mono (labels and counters), all
-self-hosted at build time via `next/font/google`.
-
-## Theme
-
-Light and dark are both first-class. Every colour is a token in [app/globals.css](app/globals.css) — light on `:root`, dark on `.dark` — and `next-themes` writes the class onto `<html>` before paint. Nothing outside that file hardcodes a colour, so the two threads, the grain blend mode and the vignette strength all swap with the theme.
-
-The type scale lives in the same file as `--text-hero`, `--text-display`, `--text-head` and `--text-sub`. It is deliberately restrained: every section has to sit inside one viewport without being cut, and an oversized display face is what pushes content off the bottom of the screen first.
+self-hosted at build time via `next/font/google`. The scale lives in the same file as `--text-hero`,
+`--text-display`, `--text-head` and `--text-sub`, deliberately restrained: an oversized display face
+is what pushes content off the bottom of the screen first.
 
 ## Motion
 
@@ -71,7 +106,14 @@ they collapse to ordinary flow and to a snap-scrolling swipe strip respectively.
 driven by a pin's progress must gate on the same hook**, or it will be left mid-transform (and
 possibly at `opacity: 0`) wherever the pin is inactive.
 
-Sections are sized to one screen each — the hero is exactly `100svh`, and the rest are `min-h-svh` and vertically centred. Pinned sections satisfy this by construction.
+Sections are sized to one screen each. The hero is a 260svh pin holding one screen still while the
+video frame opens to full bleed; the rest are `min-h-svh` and vertically centred. The menu overlay is
+the strictest case — exactly one screen, `overflow-hidden`, never scrolls — which is why its routes
+and their children sit side by side rather than stacked.
+
+The loader ([components/motion/Loader.tsx](components/motion/Loader.tsx)) holds the page until the
+webfonts and the hero video are ready, since those are the two assets that arrive visibly late. It is
+capped, floored, and skips the video gate on routes that have none.
 
 `ThreadWeave` is the signature: a canvas of braided strands that tighten into a single cord as the
 hero scrolls away. Its rAF loop is stopped by an IntersectionObserver when off-screen, and scroll
@@ -80,8 +122,14 @@ progress is read off a MotionValue rather than state, so scrolling triggers no R
 ## Share cards and icons
 
 ```bash
-npm run build && npm run og && npm run build
+EXPORT=true npm run build && npm run og && EXPORT=true npm run build
 ```
+
+`EXPORT=true` is required: a plain build is a Vercel server build and produces no `out/`, and the
+Pages build carries a `/fidar` basePath that a root-served `out/` cannot resolve, so the captures
+would come out unstyled. See the note in [next.config.mjs](next.config.mjs).
+
+In PowerShell: `$env:EXPORT="true"; npm run build`.
 
 [scripts/og.mjs](scripts/og.mjs) drives headless Chrome over the static export in `out/`. Each card
 is a real 1200x630 capture of that page's own hero, so a card can never drift from the page it links

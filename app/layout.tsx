@@ -3,6 +3,7 @@ import { IBM_Plex_Mono, IBM_Plex_Sans, Space_Grotesk } from "next/font/google";
 import Footer from "@/components/Footer";
 import Grain from "@/components/motion/Grain";
 import Nav from "@/components/Nav";
+import { asset } from "@/lib/asset";
 import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/seo";
 import Providers from "./providers";
 import "./globals.css";
@@ -78,11 +79,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      // next-themes writes the theme class onto <html> before paint, which the
-      // server could not have known about
-      suppressHydrationWarning
       className={`${grotesk.variable} ${plexSans.variable} ${plexMono.variable}`}
     >
+      <head>
+        {/* The hero video is the page. It is also the largest thing on it, so
+            it has to start downloading in the first round of requests rather
+            than when React reaches the <video> tag — the loader holds the
+            curtain until it can play, and every second of head start is a
+            second the visitor does not spend watching a counter. */}
+        <link rel="preload" as="video" type="video/mp4" href={asset("/hero.mp4")} />
+      </head>
       <body className="bg-canvas font-sans text-ink antialiased">
         {/* The page is one long scroll rig, so a keyboard user needs a way
             past the nav that does not involve tabbing through a dropdown. */}

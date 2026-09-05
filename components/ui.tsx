@@ -45,17 +45,29 @@ type ButtonProps = {
   href: string;
   children: React.ReactNode;
   variant?: "primary" | "ghost";
+  /**
+   * Set on the dark stage (the hero). A ghost button is drawn from the ink and
+   * line tokens, which are near-black on paper — invisible there. Primary
+   * needs no such switch: the ramp reads on both surfaces.
+   */
+  onStage?: boolean;
   className?: string;
 };
 
 /**
- * The site's call to action. External links and mailto: fall through to a
- * plain anchor — next/link would try to client-navigate them.
+ * The site's call to action.
+ *
+ * Primary *is* the brand ramp — see `.btn-brand` in globals.css, where the
+ * gradient is laid down double-width so hovering slides it across.
+ *
+ * External links and mailto: fall through to a plain anchor; next/link would
+ * try to client-navigate them.
  */
 export function Button({
   href,
   children,
   variant = "primary",
+  onStage = false,
   className = "",
 }: ButtonProps) {
   const base =
@@ -63,8 +75,10 @@ export function Button({
 
   const styles =
     variant === "primary"
-      ? "bg-ink text-canvas hover:bg-white"
-      : "border border-line-2 text-ink hover:border-ink/50";
+      ? "btn-brand"
+      : onStage
+        ? "border border-white/25 text-white hover:border-white/60"
+        : "border border-line-2 text-ink hover:border-ink/50";
 
   const inner = (
     <>
@@ -75,15 +89,13 @@ export function Button({
       >
         →
       </span>
-      {/* the thread wash sweeps up from the bottom edge on hover */}
+      {/* the ramp sweeps up from the bottom edge on hover, at low alpha so it
+          reads as a wash behind the label rather than a second fill */}
       {variant === "ghost" && (
         <span
           aria-hidden
-          className="absolute inset-0 origin-bottom scale-y-0 transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100"
-          style={{
-            background:
-              "linear-gradient(90deg, var(--human-soft), var(--agent-soft))",
-          }}
+          className="absolute inset-0 origin-bottom scale-y-0 opacity-20 transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100"
+          style={{ background: "var(--brand-gradient)" }}
         />
       )}
     </>

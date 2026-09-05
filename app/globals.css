@@ -7,8 +7,6 @@
    a token, and only the token values change between them.
    ============================================================ */
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @theme inline {
   --color-canvas: var(--canvas);
   --color-canvas-2: var(--canvas-2);
@@ -23,6 +21,8 @@
   --color-agent: var(--agent);
   --color-verify: var(--verify);
   --color-danger: var(--danger);
+  --color-brand: var(--brand);
+  --color-stage: var(--stage);
 
   --font-display: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
@@ -38,66 +38,85 @@
   --text-sub: clamp(1.0625rem, 1.5vw, 1.25rem);
 }
 
-/* ---------- light (default) ---------- */
+/* ============================================================
+   The palette
+
+   One light palette, no theme switch. A toggle was buying nothing here: it
+   doubled every colour decision, and the hero — video footage graded for
+   near-black, under a headline that has to read white — cannot follow a theme
+   anyway. So the site commits: paper by default, one dark stage where the
+   footage lives, and the client's ramp carrying every accent.
+
+   Everything below derives from the ramp. Neutrals are violet-tinted rather
+   than grey, so ink on paper belongs to the same family as the gradient
+   instead of sitting next to it.
+   ============================================================ */
 :root {
-  --canvas: #f7f7f4;
+  /* ---- the ramp ----
+     The client's signature sweep, violet through magenta to rose. The five
+     stops are exposed individually because an SVG <linearGradient> cannot read
+     a CSS gradient — only the colours in it. */
+  --brand-1: #8870ff;
+  --brand-2: #a95cff;
+  --brand-3: #d34deb;
+  --brand-4: #e43cbb;
+  --brand-5: #e52f75;
+  /* the primary: the last stop, for anywhere one colour has to stand in for
+     the whole sweep — focus rings, single-colour marks, status dots */
+  --brand: #e52f75;
+  --brand-gradient: linear-gradient(
+    90deg,
+    var(--brand-1) 0%,
+    var(--brand-2) 27%,
+    var(--brand-3) 58%,
+    var(--brand-4) 82%,
+    var(--brand-5) 100%
+  );
+
+  /* ---- surfaces ---- */
+  --canvas: #fbfafd;
   --canvas-2: #ffffff;
-  --panel: rgba(11, 14, 21, 0.02);
-  --panel-2: rgba(11, 14, 21, 0.05);
-  --line: rgba(11, 14, 21, 0.1);
-  --line-2: rgba(11, 14, 21, 0.2);
+  --panel: rgba(13, 11, 26, 0.025);
+  --panel-2: rgba(13, 11, 26, 0.05);
+  --line: rgba(13, 11, 26, 0.1);
+  --line-2: rgba(13, 11, 26, 0.19);
 
-  --ink: #0b0e15;
-  --mute: #4a5266;
-  --faint: #868da0;
+  /* ---- text ---- */
+  --ink: #0d0b1a;
+  --mute: #56526e;
+  --faint: #8b87a3;
 
-  /* Darkened against the dark-mode values so both threads clear contrast on
-     paper — the dark-mode indigo and orange are tuned to glow on near-black
-     and go illegible as text on white. */
-  --human: #4a4cd6;
-  --agent: #cf5f1d;
-  --verify: #1a9c74;
-  --danger: #d64545;
+  /* ---- the dark stage ----
+     The one surface that is not paper: the hero the video plays on. A violet
+     black rather than a neutral one, so the ramp's glows sit in it rather than
+     on it. Its own on-stage text tokens live beside it because the header
+     borrows them while it is overhead (see OVER_DARK in components/Nav.tsx). */
+  --stage: #0a0612;
+  --stage-2: #120c1e;
+  --stage-ink: #f6f4fb;
+  --stage-mute: rgba(246, 244, 251, 0.66);
+  --stage-faint: rgba(246, 244, 251, 0.42);
+  --stage-line: rgba(246, 244, 251, 0.12);
+  --stage-line-2: rgba(246, 244, 251, 0.22);
 
-  /* grain reads as ink on paper and as light on black, so the blend mode and
-     strength flip with the theme */
-  --grain-blend: multiply;
-  --grain-opacity: 0.03;
-  --vignette: rgba(11, 14, 21, 0.1);
+  /* ---- accents ----
+     The two threads are the ends of the ramp, so the logo, the loader and
+     every gradient on the site are visibly one palette. */
+  --human: var(--brand-1);
+  --agent: var(--brand-5);
+  --verify: #12a074;
+  --danger: #d92d4e;
 
-  color-scheme: light;
-}
-
-/* ---------- dark ---------- */
-.dark {
-  --canvas: #07090f;
-  --canvas-2: #0c1018;
-  --panel: rgba(255, 255, 255, 0.03);
-  --panel-2: rgba(255, 255, 255, 0.055);
-  --line: rgba(255, 255, 255, 0.09);
-  --line-2: rgba(255, 255, 255, 0.18);
-
-  --ink: #f4f6fb;
-  --mute: #98a0b8;
-  --faint: #59617e;
-
-  --human: #7274f4;
-  --agent: #ff9257;
-  --verify: #31d6a6;
-  --danger: #ff6b6b;
-
-  --grain-blend: overlay;
-  --grain-opacity: 0.035;
-  --vignette: rgba(0, 0, 0, 0.38);
-
-  color-scheme: dark;
-}
-
-/* derived, so a palette swap propagates without editing either block */
-:root,
-.dark {
   --human-soft: color-mix(in srgb, var(--human) 12%, transparent);
   --agent-soft: color-mix(in srgb, var(--agent) 12%, transparent);
+  --brand-soft: color-mix(in srgb, var(--brand) 14%, transparent);
+
+  /* grain reads as ink on paper */
+  --grain-blend: multiply;
+  --grain-opacity: 0.03;
+  --vignette: rgba(13, 11, 26, 0.08);
+
+  color-scheme: light;
 }
 
 html {
@@ -116,7 +135,7 @@ body {
 }
 
 ::selection {
-  background: var(--human);
+  background: var(--brand);
   color: #fff;
 }
 
@@ -136,7 +155,7 @@ html.lenis body {
    Motion-heavy pages hide a default outline behind transformed layers, so
    focus is drawn as a ring with an offset that survives a tilt. */
 :focus-visible {
-  outline: 2px solid var(--human);
+  outline: 2px solid var(--brand);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -155,6 +174,63 @@ html.lenis body {
   color: transparent;
   padding-bottom: 0.2em;
   margin-bottom: -0.2em;
+}
+
+/* The brand sweep painted through a headline. Same descender guard as above.
+   `inline-block` matters: on an inline span the background box is split per
+   line fragment and the ramp restarts on every wrap. */
+.brand-text {
+  display: inline-block;
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+}
+
+/* A one-pixel brand edge on a rounded panel. Border-image cannot follow a
+   border-radius, so the gradient is drawn as a padded background and the
+   centre is punched out with a two-layer mask. */
+.brand-edge {
+  position: relative;
+}
+.brand-edge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--brand-gradient);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ---------- the primary action ----------
+   The ramp itself, laid down at over twice the button's width so hovering
+   slides the gradient across rather than cross-fading to a second colour.
+   Written here rather than as utilities because `background-position` has to
+   animate against a gradient held in a custom property, which no arbitrary
+   Tailwind pair expresses cleanly. */
+.btn-brand {
+  background-image: var(--brand-gradient);
+  background-size: 220% 100%;
+  background-position: 0% 0;
+  color: #fff;
+  transition:
+    background-position 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-brand:hover {
+  background-position: 100% 0;
+  box-shadow: 0 16px 38px -14px color-mix(in srgb, var(--brand) 70%, transparent);
 }
 
 /* the hairline rule that separates every major section */
@@ -264,6 +340,34 @@ html.lenis body {
 }
 .animate-orbit-rev {
   animation: spin-slow 34s linear infinite reverse;
+}
+
+/* ---------- glass sheen ----------
+   A single band of light crossing the hero's video frame. It runs on the
+   frame, not the video, so it reads as a reflection on the glass in front of
+   the footage rather than as something happening inside it. */
+@keyframes sheen-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  55%,
+  100% {
+    transform: translateX(320%) skewX(-18deg);
+  }
+}
+.animate-sheen {
+  animation: sheen-sweep 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* the brand ramp travelling along a stroke or an underline */
+@keyframes ramp-slide {
+  to {
+    background-position: 200% 0;
+  }
+}
+.animate-ramp {
+  background-size: 200% 100%;
+  animation: ramp-slide 6s linear infinite;
 }
 
 /* the pulse under a live status dot */

@@ -11,6 +11,10 @@ export const dynamic = "force-static";
 const ROUTES = [
   "/",
   "/platform/",
+  "/platform/veri5/",
+  "/platform/identi5/",
+  "/platform/gatei5/",
+  "/platform/agenti5/",
   "/solutions/",
   "/why-fidar/",
   "/trust-center/",

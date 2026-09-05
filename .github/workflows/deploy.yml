@@ -1,3 +1,6 @@
+# Secondary target. Vercel is the primary host and deploys from this same
+# branch on its own; this workflow exists for a Pages preview link and is the
+# only thing that sets GITHUB_PAGES (see next.config.mjs).
 name: Deploy to GitHub Pages
 
 on:
@@ -34,13 +37,22 @@ jobs:
           GITHUB_PAGES: "true"
         run: npm run build
 
-      # The client's original mock ships alongside the new site so the two can
-      # be compared on one deploy. Its links are all relative, so it works
+      # The client's mock ships alongside the new site so the two can be
+      # compared on one deploy. Its links are all relative, so it works
       # unchanged from a subdirectory.
-      - name: Include the client's original mock at /original/
+      #
+      # Guarded, because this step used to copy `ai-generated/` — a directory
+      # deleted in 150bfbc, which left every Pages build failing here. The mock
+      # is not always checked in, and a missing preview extra must not take the
+      # deploy down with it.
+      - name: Include the client's mock at /original/
         run: |
-          mkdir -p out/original
-          cp -r ai-generated/. out/original/
+          if [ -d client-mock ]; then
+            mkdir -p out/original
+            cp -r client-mock/. out/original/
+          else
+            echo "no client-mock/ in the tree — skipping"
+          fi
 
       - uses: actions/configure-pages@v5
 
