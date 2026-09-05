@@ -342,6 +342,31 @@ html.lenis body {
   animation: spin-slow 34s linear infinite reverse;
 }
 
+/* ---------- the dark stage, as a surface ----------
+   Put `on-stage` on any section that sits on the dark surface and everything
+   inside it works unchanged: Eyebrow, ArrowLink, every `text-mute` and
+   `border-line` in the codebase resolves against the stage set instead of the
+   paper set. The alternative is hardcoding `text-white/60` at every call site,
+   which is how a second, undocumented palette gets born.
+
+   `color` is re-declared here for the same reason components/Nav.tsx does it:
+   colour inherits as a *resolved* value, so redefining `--ink` alone leaves
+   inherited text still painted in the palette it was resolved under. */
+.on-stage {
+  --canvas: var(--stage);
+  --canvas-2: var(--stage-2);
+  --panel: rgba(246, 244, 251, 0.05);
+  --panel-2: rgba(246, 244, 251, 0.09);
+  --line: var(--stage-line);
+  --line-2: var(--stage-line-2);
+  --ink: var(--stage-ink);
+  --mute: var(--stage-mute);
+  --faint: var(--stage-faint);
+
+  background: var(--stage);
+  color: var(--ink);
+}
+
 /* ---------- the boot curtain ----------
    See components/motion/Loader.tsx. It is rendered server-side, open, in the
    first HTML — otherwise the browser paints the hero and the curtain drops over

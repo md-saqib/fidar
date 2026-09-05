@@ -83,14 +83,20 @@ export default function Nav() {
   // swap happens as the stage passes behind the controls instead of the
   // instant its first pixel clears them.
   const syncDarkStage = () => {
-    const stage = document.querySelector("[data-dark-stage]");
-    if (!stage) {
-      setOverDark(false);
-      return;
-    }
-    const r = stage.getBoundingClientRect();
+    // querySelectorAll, not querySelector: the homepage has more than one dark
+    // stage now (the hero and the planes), and matching only the first left the
+    // bar painting dark ink on dark once you reached the second.
+    const stages = document.querySelectorAll("[data-dark-stage]");
     const mid = BAR / 2;
-    setOverDark(r.top <= mid && r.bottom >= mid);
+    let over = false;
+    for (const stage of stages) {
+      const r = stage.getBoundingClientRect();
+      if (r.top <= mid && r.bottom >= mid) {
+        over = true;
+        break;
+      }
+    }
+    setOverDark(over);
   };
 
   useMotionValueEvent(scrollY, "change", (y) => {

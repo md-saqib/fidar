@@ -1,4 +1,5 @@
 import Hero from "@/components/home/Hero";
+import Planes from "@/components/home/Planes";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -11,10 +12,15 @@ export const metadata = pageMetadata({
 /**
  * The homepage, rebuilt section by section against the client's own content.
  *
- * Only the hero exists so far — everything that was here before was written
+ * Hero, then the four planes. Everything that was here before was written
  * against a different source and has been removed rather than left to
  * contradict the new copy. Sections land here one at a time, in order.
  */
 export default function HomePage() {
-  return <Hero />;
+  return (
+    <>
+      <Hero />
+      <Planes />
+    </>
+  );
 }
