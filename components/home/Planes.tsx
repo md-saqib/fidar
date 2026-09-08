@@ -1,8 +1,8 @@
 "use client";
 
 import {
-  AnimatePresence,
   motion,
+  useMotionValueEvent,
   useReducedMotion,
   useScroll,
   useTransform,
@@ -25,20 +25,18 @@ import { ArrowLink, Eyebrow, Shell } from "../ui";
  * pay for it before they scroll to it. The placeholder holds the frame at the
  * right size and carries the ramp, so nothing jumps when the scene lands.
  */
-const PlaneOrbitGL = dynamic(() => import("./PlaneOrbitGL"), {
+const PlaneInstrumentGL = dynamic(() => import("./PlaneInstrumentGL"), {
   ssr: false,
   loading: () => (
     <div className="absolute inset-0 flex items-center justify-center">
       <div
         aria-hidden
-        className="aspect-square w-1/3 rounded-full opacity-20 blur-[80px]"
+        className="aspect-square w-1/4 rounded-full opacity-20 blur-[80px]"
         style={{ background: "var(--brand-gradient)" }}
       />
     </div>
   ),
 });
-
-const EASE = [0.16, 1, 0.3, 1] as const;
 
 /**
  * The four security planes, in the order the client's own architecture reads
@@ -129,34 +127,65 @@ const RINGS = PLANES.map(({ id, name, plane, ramp }) => ({ id, name, plane, ramp
 /** a plane's colour, as the token the ramp is actually defined in */
 const rampVar = (i: number) => `var(--brand-${i + 1})`;
 
-/** how much scroll each plane gets to itself */
-const DWELL_SVH = 95;
+const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
+
+/** The section's own words. One definition, read by both layouts. */
+const HEAD = {
+  eyebrow: "How Fidar fits",
+  line1: "One trust architecture.",
+  line2: "Different trust problems.",
+  description:
+    "Customers, employees and AI agents require different controls. Fidar gives each a purpose-built security plane without fragmenting the trust model underneath.",
+};
 
 /**
- * The four planes, as four rings of one instrument.
+ * How much scroll each plane gets to itself, plus the run-out.
  *
- * The section has to say that these are not four products but four faces of one
- * architecture, and a grid of four cards says the opposite. So there is one
- * object: a core with four rings turning around it, each ring built to its own
- * geometry (see orbitGeometry.ts). Choosing a plane swings its ring round to
- * face the visitor while the other three fall back to edge-on hoops — so the
- * plane being read is always seen *inside* the architecture it belongs to,
- * never lifted out of it.
+ * The run-out is not a fifth chapter — the fourth plane is still being read
+ * through it. It is the room the instrument needs to come together into one
+ * object before the pin releases, and cutting it is what would turn the
+ * sequence back into four slides with a jump at the end.
+ */
+const DWELL_SVH = 92;
+const RUNOUT_SVH = 44;
+
+/**
+ * The four planes, as one instrument that scroll rebuilds.
  *
- * The division of labour matters. The instrument carries the *structure* — the
- * shape of the ring is the shape of the claim — and the column carries the
- * *argument*. The rail along the bottom carries the *place*: four graduated
- * segments, filling as their plane is read, so the sequence has a length you
- * can see rather than a scroll you have to guess at.
+ * The section has to say that these are not four products but four faces of
+ * one architecture, and a grid of four cards says the opposite. So there is one
+ * object on stage for the whole section, and scroll does not *select* between
+ * states of it — scroll *is* the transformation. Four rings, a core and a
+ * boundary move continuously through five arrangements: nested and compact,
+ * expanded into layers, squared up against a boundary, breaking symmetry, and
+ * finally converging on one axis as an armillary with every layer lit at once.
+ * Nothing cuts, nothing is rebuilt, and scrolling back up runs the entire
+ * transformation backwards. See instrumentGeometry.ts for the keyframes and
+ * PlaneInstrumentGL for what reads them.
  *
- * Scroll drives the sequence, so it reads on its own for anyone who never
- * touches it. Selection has three ways in — the scroll, the rail, the
- * instrument itself — and exactly one state: under the pin a click scrolls the
- * track, rather than setting a value the scroll would immediately overwrite.
+ * The stage is split rather than stacked: the reading is a column down the
+ * left and the instrument has the rest of the frame to itself. It used to be
+ * one composition — the plane's name set at display size over the middle of
+ * the object, its terms banded along the foot — and that is what made the
+ * section unreadable. A name that size and a three-column band both grow into
+ * the same middle of the screen, so on anything shorter than a large desktop
+ * they simply landed on top of each other. Two columns cannot do that: the
+ * words are one flow in one place, and the object is never underneath them.
+ *
+ * The head goes *with* it. The section's statement and its description used to
+ * be a band above the track, which meant that by the time the pin took hold
+ * they had scrolled away and the four planes were being read with no claim
+ * over them. They are now the top of the stage itself, held for the whole pin,
+ * so the argument and its evidence are on screen together.
+ *
+ * The words are driven by the same number as the instrument, so the copy hands
+ * over on scroll position rather than being swapped at a threshold. Stop
+ * between two planes and you are between them — which is what stops a pinned
+ * section reading as a stack of slides.
  *
  * Desktop pins. Below `lg` the pin is dropped — see `usePinnedMotion` — and the
- * instrument stays in view above a ledger of the four planes, turning to
- * whichever one is being read.
+ * instrument stays in view above a ledger of the four planes, moving through
+ * the same sequence as each one is read.
  */
 export default function Planes() {
   const trackRef = useRef<HTMLElement>(null);
@@ -177,7 +206,26 @@ export default function Planes() {
   const entriesRef = useRef<(HTMLDivElement | null)[]>([]);
 
   const active = pinned ? scrolled : inView;
-  const current = PLANES[active];
+
+  /**
+   * The one number the whole section runs on.
+   *
+   * A ref rather than state: the instrument reads it once per frame inside its
+   * own loop, so scrolling four hundred viewport heights costs React exactly
+   * nothing. Under the pin it is raw scroll position. Off it, where there is no
+   * track to scrub, it is the plane being read — and the scene eases toward it
+   * rather than snapping, which keeps the same transformation, just paced by
+   * the entries instead of by the pixel.
+   */
+  const progressRef = useRef(0);
+
+  useMotionValueEvent(scrollYProgress, "change", (p) => {
+    if (pinned) progressRef.current = p;
+  });
+
+  useEffect(() => {
+    if (!pinned) progressRef.current = (inView + 0.5) / PLANES.length;
+  }, [pinned, inView]);
 
   /**
    * Choosing a plane, from the rail or from the instrument itself.
@@ -213,153 +261,52 @@ export default function Planes() {
           is a smear, whereas one that stays the size of the screen is a room
           you are moving through. The concentric rings are the instrument's own
           graticule continued past its edge, so the object has somewhere to be
-          rather than floating on black. The negative margin below pulls the
-          content back over it, so the layer costs no layout height. */}
+          rather than floating on black — and both are centred where the
+          instrument now actually is, off to the right of the reading. The
+          negative margin below pulls the content back over it, so the layer
+          costs no layout height. */}
       <div aria-hidden className="pointer-events-none sticky top-0 z-0 h-svh w-full">
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(44rem 34rem at 72% 46%, color-mix(in srgb, var(--brand-2) 17%, transparent), transparent 70%), radial-gradient(38rem 30rem at 4% 88%, color-mix(in srgb, var(--brand-5) 13%, transparent), transparent 68%)",
+              "radial-gradient(46rem 36rem at 66% 48%, color-mix(in srgb, var(--brand-2) 15%, transparent), transparent 70%), radial-gradient(38rem 30rem at 4% 92%, color-mix(in srgb, var(--brand-5) 11%, transparent), transparent 68%)",
           }}
         />
         <div
-          className="absolute inset-0 opacity-[0.16]"
+          className="absolute inset-0 opacity-[0.07]"
           style={{
             backgroundImage:
-              "repeating-radial-gradient(circle at 72% 46%, rgba(255,255,255,0.5) 0 1px, transparent 1px 84px)",
-            maskImage: "radial-gradient(62% 62% at 72% 46%, black, transparent 76%)",
-            WebkitMaskImage: "radial-gradient(62% 62% at 72% 46%, black, transparent 76%)",
+              "repeating-radial-gradient(circle at 66% 48%, rgba(255,255,255,0.5) 0 1px, transparent 1px 132px)",
+            maskImage: "radial-gradient(52% 60% at 66% 48%, black, transparent 74%)",
+            WebkitMaskImage: "radial-gradient(52% 60% at 66% 48%, black, transparent 74%)",
           }}
         />
       </div>
 
       <div className="relative z-10 -mt-[100svh]">
-        {/* ---------- the head ----------
-            Statement left, terms right. The ledger on the right names all four
-            planes before the instrument is ever seen, so the object arrives
-            with its parts already introduced rather than needing a caption. */}
-        <section className="pb-8 pt-24 lg:pb-14 lg:pt-32">
-          <Shell>
-            <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
-              <div className="lg:col-span-7">
-                <Reveal mode="fade">
-                  <Eyebrow>How Fidar fits</Eyebrow>
-                </Reveal>
-                <h2 className="mt-5 font-display font-bold leading-[1.02] tracking-[-0.04em] text-(length:--text-display)">
-                  <span className="block">
-                    <SplitText text="One trust architecture." />
-                  </span>
-                  <span className="block">
-                    <SplitText
-                      text="Different trust problems."
-                      delay={0.15}
-                      wordClassName="brand-text"
-                    />
-                  </span>
-                </h2>
-              </div>
-
-              <div className="lg:col-span-5">
-                <Reveal delay={200}>
-                  <p className="max-w-md text-sm leading-relaxed text-mute lg:text-base">
-                    Customers, employees and AI agents require different controls. Fidar
-                    gives each a purpose-built security plane without fragmenting the
-                    trust model underneath.
-                  </p>
-                </Reveal>
-                <Reveal delay={300}>
-                  <ul className="mt-7 border-t border-line">
-                    {PLANES.map((plane, i) => (
-                      <li
-                        key={plane.id}
-                        className="flex items-center gap-3 border-b border-line py-2"
-                      >
-                        <span className="font-mono text-[10px] tracking-[0.18em] text-faint">
-                          {String(i + 1).padStart(2, "0")}
-                        </span>
-                        <span
-                          aria-hidden
-                          className="h-[5px] w-[5px] rounded-full"
-                          style={{ background: rampVar(plane.ramp) }}
-                        />
-                        <span className="font-display text-sm font-medium text-ink">
-                          {plane.name}
-                        </span>
-                        <span className="ml-auto font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
-                          {plane.plane}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </Reveal>
-              </div>
-            </div>
-          </Shell>
-        </section>
-
         {/* ---------- the stage ---------- */}
         <section
           ref={trackRef}
           className="relative"
-          style={pinned ? { height: `${PLANES.length * DWELL_SVH + 20}svh` } : undefined}
+          style={
+            pinned ? { height: `${PLANES.length * DWELL_SVH + RUNOUT_SVH}svh` } : undefined
+          }
         >
           {pinned ? (
-            <div className="sticky top-0 h-svh overflow-hidden">
-              {/* The instrument runs the full width of the stage rather than
-                  sitting in a column: it is the thing the section is played on,
-                  and an object this size needs somewhere to be. It is faded out
-                  to the left under the readout — see the `fade` prop — so the
-                  words never have to compete with the structure behind them. */}
-              <div className="absolute inset-0">
-                <PlaneOrbitGL
-                  planes={RINGS}
-                  active={active}
-                  onSelect={select}
-                  bias={3.2}
-                  fade
-                  className="h-full w-full"
-                />
-              </div>
-
-              <Shell className="pointer-events-none relative flex h-full flex-col justify-center pb-28 pt-[72px]">
-                <div className="pointer-events-auto w-full max-w-[27rem]">
-                  <div className="relative min-h-[26rem]">
-                    <AnimatePresence mode="wait">
-                      <motion.div
-                        key={current.id}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -16 }}
-                        transition={{ duration: 0.36, ease: EASE }}
-                      >
-                        <PlaneReadout plane={current} index={active} />
-                      </motion.div>
-                    </AnimatePresence>
-                  </div>
-                </div>
-              </Shell>
-
-              {/* ---------- the rail ----------
-                  Four graduated segments across the foot of the stage, filling
-                  as their plane is read. All four names are always visible —
-                  the section used to show only the one you had scrolled to,
-                  which meant the product set was never on screen at once, on
-                  the page whose job is to say what Fidar is made of. */}
-              <Shell className="pointer-events-none absolute inset-x-0 bottom-0 pb-7">
-                <PlaneRail
-                  active={active}
-                  progress={scrollYProgress}
-                  onSelect={select}
-                />
-              </Shell>
-            </div>
+            <PinnedStage
+              progress={scrollYProgress}
+              progressRef={progressRef}
+              active={active}
+              onSelect={select}
+            />
           ) : (
             <PlaneLedger
               active={active}
               onActive={setInView}
               onSelect={select}
               entriesRef={entriesRef}
+              progressRef={progressRef}
               reduced={Boolean(reduced)}
             />
           )}
@@ -389,19 +336,331 @@ export default function Planes() {
 }
 
 /**
+ * The section's statement and its description.
+ *
+ * `onStage` is the pinned reading, where this is the top band of the stage
+ * itself rather than a section above it — so it is set two-up and sized off the
+ * viewport's *height* as well as its width. It has to share one screen with a
+ * plane's full terms and a rail, and a statement that is magnificent on a large
+ * monitor is exactly what pushes the reading off the bottom of a laptop.
+ */
+function SectionHead({ onStage = false }: { onStage?: boolean }) {
+  return (
+    <div
+      className={
+        onStage
+          ? "grid shrink-0 grid-cols-12 items-end gap-10 border-b border-line pb-[clamp(0.85rem,2svh,1.5rem)] pt-[clamp(4.25rem,10svh,6.5rem)]"
+          : "pb-9 pt-24"
+      }
+    >
+      <div className={onStage ? "col-span-7" : undefined}>
+        <Reveal mode="fade">
+          <Eyebrow>{HEAD.eyebrow}</Eyebrow>
+        </Reveal>
+        <h2
+          className="mt-4 font-display font-bold leading-[1.04] tracking-[-0.04em]"
+          style={{
+            fontSize: onStage
+              ? "clamp(1.5rem, min(2.7vw, 4.6svh), 2.6rem)"
+              : "var(--text-display)",
+          }}
+        >
+          <span className="block">
+            <SplitText text={HEAD.line1} />
+          </span>
+          <span className="block">
+            <SplitText text={HEAD.line2} delay={0.15} wordClassName="brand-text" />
+          </span>
+        </h2>
+      </div>
+
+      <div className={onStage ? "col-span-5" : "mt-6"}>
+        <Reveal delay={200}>
+          <p className="max-w-md text-sm leading-relaxed text-mute">{HEAD.description}</p>
+        </Reveal>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * The pinned stage: head across the top, the reading down the left, the
+ * instrument in the rest of the frame, the rail along the foot.
+ *
+ * The instrument is full-bleed rather than boxed into its half — `bias` pushes
+ * it clear of the reading and `fade` dissolves its near edge into the column,
+ * so it stays an object in a room instead of a diagram in a panel, and no ring
+ * has to stop at a border the eye can see.
+ *
+ * All four chapters are mounted at once in one grid cell and handed over on
+ * scroll position, rather than one being swapped for another at a threshold.
+ * Two things follow: the transition is reversible and stops wherever the scroll
+ * stops, like everything else in the section — and there is a real moment where
+ * one plane is leaving and the next arriving, which is what a pinned sequence
+ * should feel like.
+ */
+function PinnedStage({
+  progress,
+  progressRef,
+  active,
+  onSelect,
+}: {
+  progress: MotionValue<number>;
+  progressRef: React.RefObject<number>;
+  active: number;
+  onSelect: (i: number) => void;
+}) {
+  return (
+    <div className="sticky top-0 h-svh overflow-hidden">
+      <div className="absolute inset-0">
+        <PlaneInstrumentGL
+          planes={RINGS}
+          progressRef={progressRef}
+          active={active}
+          onSelect={onSelect}
+          bias={2.8}
+          lift={-0.5}
+          fade
+          className="h-full w-full"
+        />
+      </div>
+
+      {/* Type sits on a lit object, so it needs ground to sit on: a wash down
+          the reading side that runs out before the instrument, one across the
+          head — which is two-up and so has its description out over the object
+          — and a shallower one along the foot for the rail. All soft enough to
+          read as the room's own falloff rather than as panels laid over it. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(90deg, rgba(10,6,18,0.92) 0%, rgba(10,6,18,0.82) 30%, rgba(10,6,18,0) 58%), linear-gradient(to bottom, rgba(10,6,18,0.78) 0, rgba(10,6,18,0.4) 13rem, transparent 21rem), linear-gradient(to top, rgba(10,6,18,0.9) 3rem, rgba(10,6,18,0.3) 9rem, transparent 16rem)",
+        }}
+      />
+
+      {/* `pointer-events-none` on the frame, restored on the things that are
+          actually controls, so the instrument keeps the whole frame to hover
+          and select through — including the part a column of type sits over. */}
+      <Shell className="pointer-events-none relative flex h-full flex-col">
+        <SectionHead onStage />
+
+        <div className="grid min-h-0 flex-1 grid-cols-12 gap-10">
+          {/* One cell, four chapters taking turns in it. See StageChapter: this
+              is the whole reason the copy can no longer land on itself. */}
+          <div className="col-span-5 grid min-h-0 grid-cols-1 grid-rows-1 items-center xl:col-span-4">
+            {PLANES.map((plane, i) => (
+              <StageChapter
+                key={plane.id}
+                plane={plane}
+                index={i}
+                live={i === active}
+                progress={progress}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* ---------- the rail ----------
+            Four graduated segments across the foot of the stage, filling as
+            their plane is read. All four names are always visible — the section
+            used to show only the one you had scrolled to, which meant the
+            product set was never on screen at once, on the page whose job is to
+            say what Fidar is made of. */}
+        <div className="shrink-0 pb-[clamp(1.1rem,2.8svh,1.75rem)]">
+          <PlaneRail progress={progress} onSelect={onSelect} />
+        </div>
+      </Shell>
+    </div>
+  );
+}
+
+/**
+ * One plane, on the pinned stage: a single column of type, top to bottom, in
+ * the order it is read.
+ *
+ * All four occupy the same grid cell — `col-start-1 row-start-1` — so they are
+ * one block of the layout that four sets of words take turns being, rather than
+ * four absolutely-positioned pieces free to grow into each other. Nothing here
+ * is placed by a percentage of the viewport, which is what the old centred name
+ * and its foot band both were, and why they collided.
+ */
+function StageChapter({
+  plane,
+  index,
+  live,
+  progress,
+}: {
+  plane: Plane;
+  index: number;
+  live: boolean;
+  progress: MotionValue<number>;
+}) {
+  const span = 1 / PLANES.length;
+  const from = index * span;
+  const to = (index + 1) * span;
+  const first = index === 0;
+  const last = index === PLANES.length - 1;
+
+  /**
+   * How long one half of a handover takes, as a fraction of the whole track.
+   *
+   * A handover is two of these back to back — the outgoing chapter leaving over
+   * the half before the boundary, the incoming one arriving over the half after
+   * — so this is what a fade actually lasts. Over a track this long, a couple of
+   * per cent is around sixty pixels of scroll: quick enough to be a handover
+   * rather than a dissolve, slow enough not to read as a cut.
+   */
+  const HALF = 0.02;
+
+  /**
+   * The two ramps this chapter has, at track position `p`.
+   *
+   * `arrive` is 0 before it starts coming in and 1 once it is fully here;
+   * `stay` is 1 while it is still here and 0 once it has fully left. The first
+   * chapter has nothing to arrive from and the last nothing to leave for, so
+   * each of those is simply pinned at 1.
+   *
+   * The windows are deliberately adjacent rather than shared: a chapter leaves
+   * over the half *before* the boundary and the next arrives over the half
+   * after it, so the outgoing one reaches zero exactly where the incoming one
+   * leaves it. The column therefore clears and refills — it passes through
+   * empty at the midpoint rather than dissolving one chapter into the other,
+   * which is the point. Two paragraphs of different copy at half opacity on top
+   * of each other is not a transition, it is a smear, and no arrangement of
+   * these two ramps can ever put more than one chapter on the column at once.
+   */
+  const ramps = (p: number) => ({
+    arrive: first ? 1 : clamp01((p - (from - HALF)) / HALF),
+    stay: last ? 1 : clamp01((to - HALF - p) / HALF),
+  });
+
+  // Computed here rather than handed over as an input/output range, and that
+  // is the whole point. Motion turns a range driven by `useScroll` into a
+  // native scroll-linked animation — keyframes with offsets, handed to the
+  // browser — and that is what threw "offsets must be monotonically
+  // non-decreasing", and what then silently failed to apply on the first
+  // chapter however the offsets were arranged, leaving it at full opacity over
+  // whichever plane was actually being read. A function cannot be converted
+  // into keyframes, so it is evaluated on every frame in JavaScript instead:
+  // the same path the rail below has been running correctly all along.
+  const opacity = useTransform(progress, (p) => {
+    const { arrive, stay } = ramps(p);
+    return Math.min(arrive, stay);
+  });
+
+  // the name travels a little further than the terms beneath it, so a chapter
+  // arrives as one movement with depth in it rather than as a block sliding
+  const y = useTransform(progress, (p) => {
+    const { arrive, stay } = ramps(p);
+    return (1 - arrive) * 26 - (1 - stay) * 22;
+  });
+
+  // Belt and braces: a chapter at zero opacity is out of the layout's way, but
+  // it is still a page of text sitting on top of the one being read as far as
+  // find-in-page and a screen reader are concerned.
+  const visibility = useTransform(opacity, (o) => (o < 0.02 ? "hidden" : "visible"));
+
+  return (
+    <motion.article
+      style={{ opacity, y, visibility }}
+      aria-hidden={!live}
+      className="col-start-1 row-start-1 self-center will-change-[opacity,transform]"
+    >
+      <span className="flex items-center gap-3 font-mono text-[11px] tracking-[0.24em] text-faint">
+        {String(index + 1).padStart(2, "0")}
+        <span className="text-faint/50">/ {String(PLANES.length).padStart(2, "0")}</span>
+        <span
+          aria-hidden
+          className="h-px w-10 rounded-full"
+          style={{
+            background: `linear-gradient(90deg, transparent, ${rampVar(plane.ramp)})`,
+          }}
+        />
+        <span className="uppercase text-mute">
+          {live ? <ScrambleText text={plane.audience} speed={18} /> : plane.audience}
+        </span>
+      </span>
+
+      {/* Sized off the *shorter* of width and height. The name has a column of
+          terms and a rail under it that both have to survive, and a name set
+          off width alone is what swallows a laptop whole. */}
+      <h3
+        className="mt-[clamp(0.5rem,1.2svh,0.9rem)] font-display font-bold leading-[0.88] tracking-[-0.05em]"
+        style={{ fontSize: "clamp(2.25rem, min(4.4vw, 8svh), 4.5rem)" }}
+      >
+        <span className="brand-text">{plane.name}</span>
+      </h3>
+
+      {/* The plane, and the one line that ties the words to the object: the
+          shape turning on stage is this plane's argument, and saying so is what
+          stops the instrument reading as decoration beside the type. */}
+      <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.3em] text-ink">
+        {plane.plane}
+        <span aria-hidden className="h-px w-5 bg-line-2" />
+        <span className="tracking-[0.2em] text-faint">{plane.figure}</span>
+      </p>
+
+      <p className="mt-[clamp(0.9rem,2.2svh,1.5rem)] max-w-[34ch] font-display text-[clamp(1rem,1.3vw,1.25rem)] font-medium leading-[1.32] tracking-[-0.02em] text-ink">
+        {plane.lead}
+      </p>
+
+      <p className="mt-3 max-w-[54ch] text-sm leading-relaxed text-mute">{plane.detail}</p>
+
+      {/* a numbered ledger rather than a bulleted list — these are the
+          specification of a plane, and a list of ticks reads as marketing where
+          a ledger reads as terms */}
+      <ul className="mt-[clamp(0.9rem,2.2svh,1.4rem)] border-t border-line">
+        {plane.points.map((point, i) => (
+          <li
+            key={point}
+            className="flex items-baseline gap-3 border-b border-line py-[clamp(0.35rem,0.95svh,0.6rem)] text-sm text-mute"
+          >
+            <span
+              aria-hidden
+              className="font-mono text-[9px] tracking-[0.18em]"
+              style={{ color: rampVar(plane.ramp) }}
+            >
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            {point}
+          </li>
+        ))}
+      </ul>
+
+      <Link
+        href={plane.href}
+        tabIndex={live ? undefined : -1}
+        className="group/link pointer-events-auto mt-[clamp(0.8rem,1.9svh,1.25rem)] inline-flex items-center gap-2.5 text-sm font-medium text-ink"
+      >
+        <span
+          aria-hidden
+          className="flex h-6 w-6 items-center justify-center rounded-full border border-line-2 transition-colors duration-300 group-hover/link:border-ink/60"
+        >
+          <span className="transition-transform duration-300 group-hover/link:translate-x-[2px]">
+            →
+          </span>
+        </span>
+        Explore {plane.name}
+      </Link>
+    </motion.article>
+  );
+}
+
+/**
  * The rail along the foot of the stage.
  *
- * Each segment fills with progress *within its own plane*, so the rail answers
- * both "which one is this" and "how much of this is left" — the question a
- * pinned section is always being asked. The caret above it runs the whole
- * length, because the four planes are one pass, not four separate ones.
+ * A timeline for the instrument rather than a row of tabs. Each segment fills
+ * with progress *within its own plane*, so the rail answers both "which one is
+ * this" and "how much of this is left" — the question a pinned section is
+ * always being asked. Nothing here snaps: brightness is a continuous function
+ * of how close the caret is, so the emphasis travels along the rail at exactly
+ * the speed the geometry is transforming.
  */
 function PlaneRail({
-  active,
   progress,
   onSelect,
 }: {
-  active: number;
   progress: MotionValue<number>;
   onSelect: (i: number) => void;
 }) {
@@ -412,9 +671,10 @@ function PlaneRail({
       <motion.span
         aria-hidden
         style={{ left: caret }}
-        className="absolute -top-2 hidden h-1.5 w-1.5 -translate-x-1/2 rotate-45 lg:block"
+        className="absolute -top-3 hidden -translate-x-1/2 flex-col items-center gap-1 lg:flex"
       >
-        <span className="block h-full w-full rotate-0 bg-ink" />
+        <span className="block h-1.5 w-1.5 rotate-45 bg-ink" />
+        <span className="block h-1.5 w-px bg-ink/40" />
       </motion.span>
 
       <ul className="pointer-events-auto grid grid-cols-4 gap-4">
@@ -424,7 +684,6 @@ function PlaneRail({
             plane={plane}
             index={i}
             count={PLANES.length}
-            active={i === active}
             progress={progress}
             onSelect={() => onSelect(i)}
           />
@@ -438,27 +697,27 @@ function RailSegment({
   plane,
   index,
   count,
-  active,
   progress,
   onSelect,
 }: {
   plane: Plane;
   index: number;
   count: number;
-  active: boolean;
   progress: MotionValue<number>;
   onSelect: () => void;
 }) {
   const local = useTransform(progress, (p) => Math.min(1, Math.max(0, p * count - index)));
+  /** how near the caret is to this segment's own stretch of the rail, 0→1 */
+  const heat = useTransform(progress, (p) =>
+    Math.max(0, 1 - Math.abs(p * count - (index + 0.5)) / 1.1),
+  );
+  const nameOpacity = useTransform(heat, [0, 1], [0.42, 1]);
+  const metaOpacity = useTransform(heat, [0, 1], [0.3, 0.82]);
+  const markScale = useTransform(heat, [0, 1], [0.5, 1]);
 
   return (
     <li>
-      <button
-        type="button"
-        onClick={onSelect}
-        aria-current={active ? "step" : undefined}
-        className="group block w-full text-left"
-      >
+      <button type="button" onClick={onSelect} className="group block w-full text-left">
         <span className="block h-px w-full bg-line">
           <motion.span
             className="block h-px origin-left"
@@ -467,44 +726,54 @@ function RailSegment({
         </span>
 
         <span className="mt-3 flex items-baseline gap-2">
-          <span
-            className={`font-mono text-[10px] tracking-[0.18em] transition-colors duration-300 ${
-              active ? "text-mute" : "text-faint/70"
-            }`}
+          <motion.span
+            style={{ opacity: metaOpacity }}
+            className="font-mono text-[10px] tracking-[0.18em] text-ink"
           >
             {String(index + 1).padStart(2, "0")}
-          </span>
-          <span
-            className={`font-display text-sm font-medium transition-colors duration-300 ${
-              active ? "text-ink" : "text-faint group-hover:text-mute"
-            }`}
+          </motion.span>
+          <motion.span
+            aria-hidden
+            style={{ scale: markScale, opacity: heat, background: rampVar(plane.ramp) }}
+            className="h-[5px] w-[5px] shrink-0 self-center rounded-full"
+          />
+          <motion.span
+            style={{ opacity: nameOpacity }}
+            className="font-display text-sm font-medium text-ink group-hover:opacity-100"
           >
             {plane.name}
-          </span>
+          </motion.span>
         </span>
 
-        <span
-          className={`mt-0.5 block font-mono text-[10px] uppercase tracking-[0.16em] transition-colors duration-300 ${
-            active ? "text-mute" : "text-faint/60 group-hover:text-faint"
-          }`}
+        <motion.span
+          style={{ opacity: metaOpacity }}
+          className="mt-0.5 block font-mono text-[10px] uppercase tracking-[0.16em] text-ink"
         >
           {plane.plane}
-        </span>
+        </motion.span>
       </button>
     </li>
   );
 }
 
 /**
- * One plane, read out beside the instrument.
+ * One plane, read out down the ledger.
  *
- * The name is here at display size and the ring carries the shape, which is the
- * split the section runs on: the object says what the structure *is*, the
- * column says what it does. The three claims are a numbered ledger rather than
- * a bulleted list — they are the specification of a plane, and a list of ticks
+ * The narrow reading has no stage to lay a column across, so this is the
+ * ordinary shape: the name at display size at the head of its own entry, then
+ * the terms under it. The three claims are a numbered ledger rather than a
+ * bulleted list — they are the specification of a plane, and a list of ticks
  * reads as marketing where a ledger reads as terms.
  */
-function PlaneReadout({ plane, index }: { plane: Plane; index: number }) {
+function PlaneReadout({
+  plane,
+  index,
+  live,
+}: {
+  plane: Plane;
+  index: number;
+  live: boolean;
+}) {
   return (
     <>
       <span className="flex items-center gap-3">
@@ -520,22 +789,18 @@ function PlaneReadout({ plane, index }: { plane: Plane; index: number }) {
           }}
         />
         <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-mute">
-          <ScrambleText text={plane.audience} speed={18} />
+          {live ? <ScrambleText text={plane.audience} speed={18} /> : plane.audience}
         </span>
       </span>
 
-      <h3 className="mt-4 flex items-baseline gap-4 font-display text-[clamp(2rem,3.4vw,3rem)] font-bold leading-none tracking-[-0.045em]">
+      <h3 className="mt-4 font-display text-[clamp(2.6rem,11vw,3.6rem)] font-bold leading-none tracking-[-0.05em]">
         <span className="brand-text">{plane.name}</span>
-        <span className="font-mono text-[10px] font-normal uppercase tracking-[0.22em] text-mute">
-          {plane.plane}
-        </span>
       </h3>
 
-      {/* the one line that ties the column to the object: the shape turning on
-          stage is this plane's argument, and saying so is what stops the
-          instrument reading as decoration beside the words */}
-      <p className="mt-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-faint">
-        On the instrument · {plane.figure}
+      <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.28em] text-mute">
+        {plane.plane}
+        <span aria-hidden className="h-px w-5 bg-line-2" />
+        <span className="tracking-[0.2em] text-faint">{plane.figure}</span>
       </p>
 
       <p className="mt-5 max-w-md font-display text-[clamp(1.1rem,1.5vw,1.4rem)] font-medium leading-[1.3] tracking-[-0.02em] text-ink">
@@ -546,11 +811,8 @@ function PlaneReadout({ plane, index }: { plane: Plane; index: number }) {
 
       <ul className="mt-6 border-t border-line">
         {plane.points.map((point, i) => (
-          <motion.li
+          <li
             key={point}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.16 + i * 0.07, duration: 0.5, ease: EASE }}
             className="flex items-baseline gap-3 border-b border-line py-2.5 text-sm text-mute"
           >
             <span
@@ -561,7 +823,7 @@ function PlaneReadout({ plane, index }: { plane: Plane; index: number }) {
               {String(i + 1).padStart(2, "0")}
             </span>
             {point}
-          </motion.li>
+          </li>
         ))}
       </ul>
 
@@ -586,23 +848,26 @@ function PlaneReadout({ plane, index }: { plane: Plane; index: number }) {
 /**
  * The narrow reading of the same section.
  *
- * The instrument stays put at the top and the ledger scrolls past it, so the
- * object and the words it belongs to are on screen together without a pin —
- * which a short viewport cannot afford. Whichever entry is crossing the middle
- * of the screen is the ring the instrument turns to, and turning the instrument
- * scrolls to that entry.
+ * The head is read once at the top, then the instrument stays put and the
+ * ledger scrolls past it, so the object and the words it belongs to are on
+ * screen together without a pin — which a short viewport cannot afford.
+ * Whichever entry is crossing the middle of the screen is the state the
+ * instrument moves to, and it takes the same path between states that the
+ * pinned reading scrubs through by hand.
  */
 function PlaneLedger({
   active,
   onActive,
   onSelect,
   entriesRef,
+  progressRef,
   reduced,
 }: {
   active: number;
   onActive: (i: number) => void;
   onSelect: (i: number) => void;
   entriesRef: React.RefObject<(HTMLDivElement | null)[]>;
+  progressRef: React.RefObject<number>;
   reduced: boolean;
 }) {
   useEffect(() => {
@@ -629,13 +894,17 @@ function PlaneLedger({
   }, [entriesRef, onActive]);
 
   return (
-    <Shell className="py-4">
+    <Shell className="pb-4">
+      <SectionHead />
+
       <div className="sticky top-0 z-20 -mx-6 bg-stage/95 px-6 pb-4 pt-[78px] backdrop-blur-sm">
-        <div className="relative mx-auto h-[24rem] w-full">
-          <PlaneOrbitGL
+        <div className="relative mx-auto h-[22rem] w-full">
+          <PlaneInstrumentGL
             planes={RINGS}
+            progressRef={progressRef}
             active={active}
             onSelect={onSelect}
+            smooth
             className="h-full w-full"
           />
         </div>
@@ -666,7 +935,7 @@ function PlaneLedger({
                         : "var(--line)",
                   }}
                 />
-                <PlaneReadout plane={plane} index={i} />
+                <PlaneReadout plane={plane} index={i} live={i === active} />
               </article>
             </Reveal>
           </div>
