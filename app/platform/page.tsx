@@ -31,7 +31,9 @@ export default function PlatformPage() {
           docking a ring as it arrives. */}
       <CoreOrbit />
 
-      <PageClosing {...PLATFORM_CLOSING} />
+      {/* no second way out here: the default one is the architecture overview,
+          which is this page */}
+      <PageClosing {...PLATFORM_CLOSING} secondary={null} />
     </>
   );
 }
