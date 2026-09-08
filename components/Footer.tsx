@@ -15,10 +15,26 @@ import Marquee from "./motion/Marquee";
  * bleeds to the page edges, with the four offices running past it on a
  * scroll-reactive marquee. The link columns sit above it so the wordmark is
  * the last thing on the page rather than a caption under the links.
+ *
+ * It sits on the dark stage rather than on paper. Every colour in here was
+ * already a token, so it was never *inconsistent* — it was just resolving
+ * against the light set, which left the site's last screen as a sheet of white
+ * under a homepage that is dark from the hero all the way through the planes.
+ * `on-stage` re-points the same tokens at the stage set, so the wordmark, the
+ * rules, the marquee and every link below resolve dark without a single
+ * `text-white/60` being written at a call site — which is the whole reason that
+ * class exists. See the palette in globals.css.
+ *
+ * `data-dark-stage` for the same reason the hero and the planes carry it: the
+ * footer is tall enough to be under the bar when the page is scrolled to the
+ * bottom, and the nav has to know to paint light ink over it.
  */
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-canvas-2">
+    <footer
+      className="on-stage relative overflow-hidden border-t border-line"
+      data-dark-stage
+    >
       <div className="mx-auto w-full max-w-[88rem] px-6 pt-20 lg:px-10 lg:pt-28">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_repeat(3,1fr)_1.1fr]">
           <div>
