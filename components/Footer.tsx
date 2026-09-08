@@ -16,25 +16,22 @@ import Marquee from "./motion/Marquee";
  * scroll-reactive marquee. The link columns sit above it so the wordmark is
  * the last thing on the page rather than a caption under the links.
  *
- * It sits on the dark stage rather than on paper. Every colour in here was
- * already a token, so it was never *inconsistent* — it was just resolving
- * against the light set, which left the site's last screen as a sheet of white
- * under a homepage that is dark from the hero all the way through the planes.
- * `on-stage` re-points the same tokens at the stage set, so the wordmark, the
- * rules, the marquee and every link below resolve dark without a single
- * `text-white/60` being written at a call site — which is the whole reason that
- * class exists. See the palette in globals.css.
+ * It follows the theme rather than being pinned dark. It was briefly forced
+ * onto the stage, when the only way to stop the site ending on a sheet of white
+ * under a dark homepage was to hardcode it — but a real theme switch is the
+ * proper answer to that, and with one in place a footer that ignores it is the
+ * bug. So it is `--canvas-2` again: pure white lifted off the paper in light,
+ * a violet-black lifted off the page in dark. Every colour in here was always a
+ * token, so nothing else had to change either way.
  *
- * `data-dark-stage` for the same reason the hero and the planes carry it: the
- * footer is tall enough to be under the bar when the page is scrolled to the
- * bottom, and the nav has to know to paint light ink over it.
+ * No `data-dark-stage`. That attribute tells the header to paint light ink over
+ * this section, which is right only while the section is dark regardless of the
+ * page — and this one no longer is. In dark mode the bar is already light-inked,
+ * because it resolves the same tokens the rest of the page does.
  */
 export default function Footer() {
   return (
-    <footer
-      className="on-stage relative overflow-hidden border-t border-line"
-      data-dark-stage
-    >
+    <footer className="relative overflow-hidden border-t border-line bg-canvas-2">
       <div className="mx-auto w-full max-w-[88rem] px-6 pt-20 lg:px-10 lg:pt-28">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_repeat(3,1fr)_1.1fr]">
           <div>

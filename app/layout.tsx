@@ -5,6 +5,7 @@ import Grain from "@/components/motion/Grain";
 import Nav from "@/components/Nav";
 import { asset } from "@/lib/asset";
 import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/seo";
+import { THEME_KEY } from "@/lib/theme";
 import Providers from "./providers";
 import "./globals.css";
 
@@ -80,8 +81,30 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${grotesk.variable} ${plexSans.variable} ${plexMono.variable}`}
+      // The script below writes `data-theme` onto this element before React
+      // ever sees it, so the server's markup and the client's first read of the
+      // DOM disagree by exactly that attribute. That is the intent, not a bug.
+      suppressHydrationWarning
     >
       <head>
+        {/* ---- the theme, before first paint ----
+            Blocking and inline, and it has to stay both. Anything deferred —
+            an effect, a module, a `defer` script — runs after the first paint,
+            which means a visitor who chose dark gets one white frame on every
+            navigation. That flash is the entire problem a theme toggle has to
+            solve, so this is the one place a synchronous inline script earns
+            its keep.
+
+            A stored choice always wins: a person who reached for the switch has
+            said something no preference of the OS can. Failing that the OS
+            leads, and failing *that* the site opens dark — because two of the
+            homepage's surfaces are dark by construction whatever the theme is,
+            so dark is what this site actually is and light is its variant. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var s=localStorage.getItem('${THEME_KEY}');document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}`,
+          }}
+        />
         {/* The hero video is the page. It is also the largest thing on it, so
             it has to start downloading in the first round of requests rather
             than when React reaches the <video> tag — the loader holds the

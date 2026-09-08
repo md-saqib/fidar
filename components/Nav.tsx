@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { CONTACT_EMAIL, DEMO_HREF, NAV_LINKS, OFFICES, SOCIALS } from "@/content/site";
 import { setScrollLocked } from "@/lib/lenis";
 import Logo from "./Logo";
+import ThemeToggle from "./ThemeToggle";
 
 /** height of the bar itself */
 const BAR = 72;
@@ -205,6 +206,11 @@ export default function Nav() {
           </Link>
 
           <div className="relative z-10 flex items-center gap-2 sm:gap-3">
+            {/* Painted from the same tokens as everything else in the bar, so
+                the OVER_DARK overrides above re-theme it over a dark stage
+                without it knowing a stage exists. */}
+            <ThemeToggle />
+
             <Link
               href={DEMO_HREF}
               className="btn-brand hidden rounded-full px-5 py-2.5 text-sm font-medium sm:block"

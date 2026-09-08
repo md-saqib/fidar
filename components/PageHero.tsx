@@ -32,6 +32,24 @@ const EASE = [0.16, 1, 0.3, 1] as const;
  * perspective, tinted by the two thread colours. It is CSS gradients on a
  * single rotated layer rather than geometry, so it costs one composited layer
  * and stays sharp at any width.
+ *
+ * It opens on the dark stage, like the homepage does. An interior route that
+ * began on paper was a different site above the fold from the one the homepage
+ * had just introduced — same weave, same aurora, opposite ground — and the
+ * first screen is the whole of that impression. `on-stage` is the entire
+ * change: every layer in here already paints from `--line-2`, `--ink` and
+ * `--faint`, so the floor, the weave, the breadcrumb, the scroll cue and both
+ * button variants resolve against the stage set without a single one of them
+ * being told about it.
+ *
+ * It stays dark in both themes, and that is deliberate rather than unfinished.
+ * The hero is where the site states itself, and a statement that changes ground
+ * under you is a weaker one; it is also the surface the aurora and the weave
+ * were built to glow on. So light mode reads dark hero into light body, exactly
+ * as the homepage does, and dark mode reads a deeper hero into a dark body.
+ *
+ * `data-dark-stage` because the header re-themes itself over any of these —
+ * see OVER_DARK in components/Nav.tsx — and this is now one of them.
  */
 export default function PageHero({
   breadcrumb,
@@ -62,7 +80,8 @@ export default function PageHero({
   return (
     <section
       ref={ref}
-      className="relative overflow-hidden border-b border-line pb-20 pt-[128px] lg:pb-28 lg:pt-[176px]"
+      data-dark-stage
+      className="on-stage relative overflow-hidden border-b border-line pb-20 pt-[128px] lg:pb-28 lg:pt-[176px]"
     >
       <Aurora intensity={0.55} />
 

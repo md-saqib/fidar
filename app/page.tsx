@@ -19,27 +19,21 @@ export const metadata = pageMetadata({
  * than left to contradict the new copy. Sections land here one at a time, in
  * order.
  *
- * The closing panel is the same component the interior routes end on, but on
- * the dark stage rather than on paper. The whole bottom of this page is dark —
- * the planes above it, the footer below — and dropping the paper version in
- * between would put a lit white band across the one stretch of the site that
- * reads as one surface. `on-stage` re-points its tokens rather than restyling
- * it: the panel's own tint is mixed against `--canvas-2`, so it follows the
- * surface to the stage and comes out a lifted violet-black with the same ramp
- * bloom, and the ghost button's border and ink follow with it. See the palette
- * in globals.css.
- *
- * `data-dark-stage` for the same reason the planes and the footer carry it —
- * the header re-themes itself while it is over any of them.
+ * The closing panel is the same component the interior routes end on, and it
+ * follows the theme like they do. This page is therefore two surfaces, and
+ * deliberately: the hero and the instrument are dark whatever the theme says —
+ * one is graded footage, the other is additively blended light and needs a dark
+ * room to be light in — and everything after them, the panel and the footer,
+ * flips. In dark mode that reads as one continuous surface; in light mode it
+ * reads as a dark opening into a paper close, which is the shape every interior
+ * route already has. See the palette note in globals.css.
  */
 export default function HomePage() {
   return (
     <>
       <Hero />
       <Planes />
-      <div className="on-stage" data-dark-stage>
-        <PageClosing {...HOME_CLOSING} />
-      </div>
+      <PageClosing {...HOME_CLOSING} />
     </>
   );
 }

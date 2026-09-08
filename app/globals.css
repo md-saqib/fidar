@@ -41,16 +41,33 @@
 /* ============================================================
    The palette
 
-   One light palette, no theme switch. A toggle was buying nothing here: it
-   doubled every colour decision, and the hero — video footage graded for
-   near-black, under a headline that has to read white — cannot follow a theme
-   anyway. So the site commits: paper by default, one dark stage where the
-   footage lives, and the client's ramp carrying every accent.
+   Two themes, switched on `data-theme` on <html> — see components/ThemeToggle
+   and the inline script in app/layout.tsx that sets it before first paint.
+   Light is the default and the one every value below is written for; dark
+   redefines the surface and text tokens underneath and nothing else.
 
-   Everything below derives from the ramp. Neutrals are violet-tinted rather
-   than grey, so ink on paper belongs to the same family as the gradient
-   instead of sitting next to it.
+   Everything derives from the ramp, which does not change between themes: it
+   is the client's colour and it reads on both. Neutrals are violet-tinted
+   rather than grey, so ink belongs to the same family as the gradient instead
+   of sitting next to it.
+
+   Two surfaces deliberately do not follow the theme, and both are stated here
+   rather than discovered:
+
+   - The hero. It is video footage graded for near-black under a headline that
+     has to read white. A light hero is new footage, not new tokens.
+   - The four-plane instrument. Every material in it is additively blended, and
+     additive light on paper is invisible — it is a lit object, so it needs a
+     dark room to be lit in.
+
+   Both keep `on-stage`, which is why that class exists: a section that is dark
+   whatever the page around it is doing. Everything else — bodies, panels,
+   footer, the closing CTA, every interior hero's copy — flips.
    ============================================================ */
+
+/* `dark:` keys off our own attribute rather than the OS preference, because
+   the toggle has to be able to disagree with the OS. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 :root {
   /* ---- the ramp ----
      The client's signature sweep, violet through magenta to rose. The five
@@ -117,6 +134,39 @@
   --vignette: rgba(13, 11, 26, 0.08);
 
   color-scheme: light;
+}
+
+/* ---------- dark ----------
+   Surfaces and text only. The ramp, the type scale and every accent above are
+   shared, so a colour decision is still made once.
+
+   The canvas sits deliberately *above* `--stage` rather than equal to it. The
+   stage is a feature surface — the hero, the instrument, the footer — and if
+   the page went all the way down to it those sections would dissolve into the
+   body and the site would lose its one structural contrast in dark mode. A few
+   points of lift is enough to keep the edge readable.
+
+   Neutrals are the stage's own text tokens, so a `text-mute` reads identically
+   whether it is on the dark page or on a section that is dark by itself. */
+:root[data-theme="dark"] {
+  --canvas: #100a1c;
+  --canvas-2: #171029;
+  --panel: rgba(246, 244, 251, 0.045);
+  --panel-2: rgba(246, 244, 251, 0.085);
+  --line: var(--stage-line);
+  --line-2: var(--stage-line-2);
+
+  --ink: var(--stage-ink);
+  --mute: var(--stage-mute);
+  --faint: var(--stage-faint);
+
+  /* Ink on paper is grain that *darkens*; on a dark page the same layer has to
+     lighten or it is a no-op, so the blend flips with the surface. */
+  --grain-blend: screen;
+  --grain-opacity: 0.045;
+  --vignette: rgba(0, 0, 0, 0.34);
+
+  color-scheme: dark;
 }
 
 html {
