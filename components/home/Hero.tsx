@@ -9,9 +9,10 @@ import {
   useTransform,
 } from "motion/react";
 import { useEffect, useRef } from "react";
-import { DEMO_HREF } from "@/content/site";
+import { DEMO_HREF } from "@/lib/site";
 import { useCurtainLifted } from "@/lib/curtain";
 import useMediaQuery from "@/lib/useMediaQuery";
+import { useTheme } from "@/lib/useTheme";
 import ScrambleText from "../motion/ScrambleText";
 import SplitText, { LineReveal } from "../motion/SplitText";
 import { Button, Shell } from "../ui";
@@ -45,10 +46,19 @@ const MIN_FRAME_H = 190;
 /**
  * The opening statement, and the shot it plays.
  *
- * Copy left, footage right, on the one dark stage the site has. The stage is
- * not a theme — there is no theme (see app/globals.css) — it is the surface
- * the video lives on, chosen because the footage is graded for near-black and
- * the headline has to read white over it.
+ * Copy left, footage right. The room follows the theme: the deep stage in dark,
+ * paper in light, and every word in here is painted from `--ink`, `--mute` and
+ * `--faint` so it flips with it. What does *not* flip is the footage — it is
+ * graded for near-black and always will be — but the footage is a panel on the
+ * surface rather than the surface itself, so in light mode it reads as a plate
+ * laid on paper. `data-dark-stage` moves accordingly: in dark it is the whole
+ * section, in light it is only the video frame, which is the one thing the
+ * header can actually end up over that is still near-black. See OVER_DARK in
+ * components/Nav.tsx.
+ *
+ * That the copy never has to read over the open video is what makes this work
+ * at all: it has faded out by 0.34 and the frame does not reach full bleed
+ * until 0.72.
  *
  * On a wide screen the section is a 260svh pin holding one screen still, and
  * scrolling it plays three beats rather than moving the page:
@@ -80,6 +90,7 @@ export default function Hero() {
   const reduced = useReducedMotion();
   const wide = useMediaQuery("(min-width: 1024px)");
   const revealed = useCurtainLifted();
+  const dark = useTheme() === "dark";
 
   // The pin runs at every width now. It used to be desktop-only via
   // usePinnedMotion(), which is the right default for a pinned *stage* full of
@@ -183,10 +194,13 @@ export default function Hero() {
   return (
     <section
       ref={trackRef}
-      // read by the header, which re-themes itself to light-on-dark for as
-      // long as it is over this section — see OVER_DARK in components/Nav.tsx
-      data-dark-stage
-      className="relative bg-stage text-white"
+      // Read by the header, which re-themes itself to light-on-dark for as
+      // long as it is over this section — see OVER_DARK in components/Nav.tsx.
+      // Only in dark: in light the room is paper and the bar's own ink is
+      // right, so the attribute goes on the video frame instead, which is the
+      // only near-black thing the bar can end up over.
+      data-dark-stage={dark ? "" : undefined}
+      className="stage-surface relative"
       style={pinned ? { height: wide ? "260svh" : "230svh" } : undefined}
     >
       <div
@@ -209,7 +223,7 @@ export default function Hero() {
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(58rem 34rem at 78% -8%, color-mix(in srgb, var(--brand-1) 32%, transparent), transparent 64%), radial-gradient(44rem 30rem at 2% 108%, color-mix(in srgb, var(--brand-5) 24%, transparent), transparent 62%)",
+                "radial-gradient(58rem 34rem at 78% -8%, color-mix(in srgb, var(--brand-1) var(--wash-1), transparent), transparent 64%), radial-gradient(44rem 30rem at 2% 108%, color-mix(in srgb, var(--brand-5) var(--wash-2), transparent), transparent 62%)",
             }}
           />
           {/* the fabric grid, masked away from the copy so it never sits under
@@ -218,7 +232,7 @@ export default function Hero() {
             className="absolute inset-0 opacity-[0.16]"
             style={{
               backgroundImage:
-                "linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px)",
+                "linear-gradient(var(--room-line) 1px, transparent 1px), linear-gradient(90deg, var(--room-line) 1px, transparent 1px)",
               backgroundSize: "78px 78px",
               maskImage: "radial-gradient(80% 70% at 72% 45%, black 0%, transparent 78%)",
               WebkitMaskImage:
@@ -261,7 +275,7 @@ export default function Hero() {
                 initial={reduced ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.15, ease: EASE }}
-                className="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-white/60"
+                className="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-mute"
               >
                 <span
                   aria-hidden
@@ -291,7 +305,7 @@ export default function Hero() {
                 initial={reduced ? false : { opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.9, delay: 0.72, ease: EASE }}
-                className="mt-6 max-w-xl text-sm leading-relaxed text-white/65 lg:text-base"
+                className="mt-6 max-w-xl text-sm leading-relaxed text-mute lg:text-base"
               >
                 Fidar connects human identity, high-assurance customer authentication,
                 Zero Trust application access and AI agent governance through one
@@ -305,7 +319,7 @@ export default function Hero() {
                 className="mt-8 flex flex-wrap items-center gap-3"
               >
                 <Button href="/platform">Explore the Platform</Button>
-                <Button href={DEMO_HREF} variant="ghost" onStage>
+                <Button href={DEMO_HREF} variant="ghost">
                   Book a Demo
                 </Button>
               </motion.div>
@@ -331,6 +345,9 @@ export default function Hero() {
         {pinned ? (
           <motion.div
             className="z-20"
+            // In light the room is paper but the footage is not, so the frame
+            // is what the header has to re-theme over once it opens full bleed.
+            data-dark-stage={dark ? undefined : ""}
             style={{ position: "absolute", top, right, bottom, left }}
           >
             <HeroVideo openness={openness} revealed={revealed} />
@@ -345,7 +362,6 @@ export default function Hero() {
           </Shell>
         )}
 
-
         {/* ---- scroll cue ----
             Only where the pin runs: elsewhere the page is obviously scrollable
             and the cue would just eat vertical space. */}
@@ -355,7 +371,7 @@ export default function Hero() {
             className="pointer-events-none absolute inset-x-0 bottom-7 z-10"
           >
             <Shell className="flex items-center gap-3">
-              <span aria-hidden className="relative h-9 w-px overflow-hidden bg-white/20">
+              <span aria-hidden className="relative h-9 w-px overflow-hidden bg-line-2">
                 <motion.span
                   animate={{ y: ["-100%", "100%"] }}
                   transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
@@ -363,7 +379,7 @@ export default function Hero() {
                   style={{ background: "var(--brand-gradient)" }}
                 />
               </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">
+              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-faint">
                 <ScrambleText text="Scroll — humans, machines and agents, all accountable" />
               </span>
             </Shell>

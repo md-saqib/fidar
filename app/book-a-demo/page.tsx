@@ -3,8 +3,14 @@ import DemoAside from "@/components/DemoAside";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/motion/Reveal";
 import { Shell } from "@/components/ui";
-import { DEMO_HERO } from "@/content/pages";
 import { pageMetadata } from "@/lib/seo";
+
+const DEMO_HERO = {
+  breadcrumb: [{ label: "Home", href: "/" }, { label: "Book a Demo" }],
+  eyebrow: "Book a Demo",
+  headline: "See the trust fabric in action.",
+  sub: "Tell us a little about your enterprise and we'll set up a walkthrough of Identi5, Agenti5 and Authi5 — tailored to your industry and stack.",
+};
 
 export const metadata = pageMetadata({
   key: "book-a-demo",

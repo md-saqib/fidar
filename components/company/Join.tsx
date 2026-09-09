@@ -1,9 +1,21 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { JOIN } from "@/content/pages";
 import DepthCard from "../motion/DepthCard";
 import { ArrowLink, Shell } from "../ui";
+
+const JOIN = [
+  {
+    title: "Careers",
+    body: "We're building the identity layer for the agentic enterprise, with teams across cryptography, identity engineering, fraud research and product design.",
+    cta: { label: "View open roles", href: "mailto:connect@fidar.ai" },
+  },
+  {
+    title: "Partners",
+    body: "We work with system integrators, banking infrastructure providers and identity consultancies to bring the trust fabric to their clients.",
+    cta: { label: "Become a partner", href: "mailto:connect@fidar.ai" },
+  },
+] as const;
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 

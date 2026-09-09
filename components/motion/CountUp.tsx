@@ -28,10 +28,20 @@ export default function CountUp({
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.5 });
   const reduced = useReducedMotion();
-  const [value, setValue] = useState(reduced ? to : 0);
+  // Always 0 to begin with, never `to` — see the note in ScrambleText. The
+  // server cannot know the visitor's motion preference, so seeding state from
+  // it renders one number on the server and a different one during hydration,
+  // and React answers a text mismatch by rebuilding the page from the root.
+  const [value, setValue] = useState(0);
 
   useEffect(() => {
-    if (!inView || reduced) return;
+    // A reduced-motion visitor gets the figure rather than a count, but it has
+    // to be set here rather than in the initial state, for the reason above.
+    if (reduced) {
+      setValue(to);
+      return;
+    }
+    if (!inView) return;
     const controls = animate(0, to, {
       duration,
       ease: [0.16, 1, 0.3, 1],

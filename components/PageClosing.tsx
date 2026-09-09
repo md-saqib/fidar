@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
-import { DEMO_HREF } from "@/content/site";
+import { DEMO_HREF } from "@/lib/site";
 import Aurora from "./motion/Aurora";
 import Reveal from "./motion/Reveal";
 import SplitText from "./motion/SplitText";

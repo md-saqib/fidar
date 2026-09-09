@@ -51,18 +51,25 @@
    rather than grey, so ink belongs to the same family as the gradient instead
    of sitting next to it.
 
-   Two surfaces deliberately do not follow the theme, and both are stated here
-   rather than discovered:
+   Every surface flips, including the two that used to be exempt:
 
-   - The hero. It is video footage graded for near-black under a headline that
-     has to read white. A light hero is new footage, not new tokens.
-   - The four-plane instrument. Every material in it is additively blended, and
-     additive light on paper is invisible — it is a lit object, so it needs a
-     dark room to be lit in.
+   - The hero. The footage is graded for near-black, but the footage is not the
+     surface — it is a panel *on* the surface, and in light the room around it
+     is paper with the shot sitting in it like a plate. It only takes the whole
+     screen once the copy has cleared, so nothing has to read over it.
+   - The four-plane instrument. Additive light on paper is invisible, so on the
+     light theme the same shaders ship the same value as pigment instead: what
+     made the object brighter in a dark room makes it *denser* on a white one.
+     See `uPaper` in components/home/PlaneInstrumentGL.tsx.
 
-   Both keep `on-stage`, which is why that class exists: a section that is dark
-   whatever the page around it is doing. Everything else — bodies, panels,
-   footer, the closing CTA, every interior hero's copy — flips.
+   Two classes carry a feature surface, and the difference between them is the
+   whole point:
+
+   - `.stage-surface` follows the theme — the stage in dark, paper in light.
+     This is what the hero, the plane instrument and the interior heroes use.
+   - `.on-stage` is dark whatever the page is doing. Kept for anything that is
+     genuinely a dark room rather than a themed one; nothing on the homepage
+     needs it any more.
    ============================================================ */
 
 /* `dark:` keys off our own attribute rather than the OS preference, because
@@ -128,6 +135,29 @@
   --agent-soft: color-mix(in srgb, var(--agent) 12%, transparent);
   --brand-soft: color-mix(in srgb, var(--brand) 14%, transparent);
 
+  /* ---- the room ----
+     What a feature section needs in order to lay ground under its own type
+     and light under its own object, stated as tokens because both values
+     change with the theme and neither is a surface colour.
+
+     `--room-rgb` is `--canvas` as bare channels: the scrims over the hero and
+     the instrument are multi-stop gradients that fade a ground to nothing, and
+     a gradient cannot fade a colour to transparent without saying that colour
+     several times at several alphas. `--room-line` is the hairline those
+     sections rule their grids and graticules with — ink on paper, light in the
+     dark. `--wash-*` is how much of the ramp the room is lit by: a wash that
+     reads as light in a dark room reads as a stain on a white one, so the
+     light theme takes roughly half. */
+  --room-rgb: 251, 250, 253;
+  --room-line: rgba(13, 11, 26, 0.42);
+  --wash-1: 15%;
+  --wash-2: 11%;
+  /* `--bloom` is the one that is not a colour: it scales anything drawn as
+     *light* rather than as a surface — the loader's glow, a lit halo. A blur
+     that reads as a lamp in a dark room reads as a stain on paper however you
+     tint it, so on light it is turned right down rather than recoloured. */
+  --bloom: 0.2;
+
   /* grain reads as ink on paper */
   --grain-blend: multiply;
   --grain-opacity: 0.03;
@@ -159,6 +189,12 @@
   --ink: var(--stage-ink);
   --mute: var(--stage-mute);
   --faint: var(--stage-faint);
+
+  --room-rgb: 10, 6, 18;
+  --room-line: rgba(255, 255, 255, 0.5);
+  --wash-1: 32%;
+  --wash-2: 24%;
+  --bloom: 1;
 
   /* Ink on paper is grain that *darkens*; on a dark page the same layer has to
      lighten or it is a no-op, so the blend flips with the surface. */
@@ -402,7 +438,10 @@ html.lenis body {
    `color` is re-declared here for the same reason components/Nav.tsx does it:
    colour inherits as a *resolved* value, so redefining `--ink` alone leaves
    inherited text still painted in the palette it was resolved under. */
-.on-stage {
+/* The stage tokens, factored out so `.on-stage` and the dark half of
+   `.stage-surface` cannot drift apart. */
+.on-stage,
+:root[data-theme="dark"] .stage-surface {
   --canvas: var(--stage);
   --canvas-2: var(--stage-2);
   --panel: rgba(246, 244, 251, 0.05);
@@ -414,6 +453,22 @@ html.lenis body {
   --faint: var(--stage-faint);
 
   background: var(--stage);
+  color: var(--ink);
+}
+
+/* ---------- the feature surface ----------
+   A section that is the deep stage in dark and paper in light, rather than one
+   that is dark in both. The dark half is the block above; this is the light
+   half, and it is deliberately nothing but the page's own tokens — a feature
+   section in light mode is not a second palette, it is the same paper with an
+   object on it.
+
+   `color` is re-declared for the same reason `.on-stage` does it: colour
+   inherits as a resolved value, so a section that redefines `--ink` under text
+   that already resolved it elsewhere would leave that text painted in the old
+   palette. */
+.stage-surface {
+  background: var(--canvas);
   color: var(--ink);
 }
 

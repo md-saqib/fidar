@@ -6,7 +6,7 @@ import {
   FOOTER_COLUMNS,
   OFFICES,
   SOCIALS,
-} from "@/content/site";
+} from "@/lib/site";
 import Logo from "./Logo";
 import Marquee from "./motion/Marquee";
 

@@ -1,11 +1,24 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { ROADMAP } from "@/content/pages";
 import Reveal from "../motion/Reveal";
 import ScrollRail from "../motion/ScrollRail";
 import SplitText from "../motion/SplitText";
 import { Eyebrow, Shell } from "../ui";
+
+const ROADMAP = {
+  eyebrow: "Compliance Roadmap",
+  headline: "Standards we build toward.",
+  body: "Certifications currently in progress or planned. This page will be updated as each is formally completed — Fidar does not claim a certification before it's achieved.",
+  items: [
+    { title: "ISO 27001", body: "Information security management" },
+    { title: "SOC 2", body: "Security, availability & confidentiality" },
+    { title: "NIST PQC alignment", body: "Post-quantum cryptography standards" },
+    { title: "PCI DSS", body: "Payment card data security" },
+    { title: "PSD2 / SCA", body: "Strong customer authentication" },
+    { title: "3DS 2.0", body: "Card-not-present authentication" },
+  ],
+} as const;
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 

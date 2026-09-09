@@ -441,7 +441,7 @@ export default function HeroVideo({
               <span
                 className={`${
                   reduced ? "" : "animate-float"
-                } flex items-center gap-2.5 rounded-xl border border-white/12 bg-[#0a0612]/80 px-3 py-2.5 shadow-[0_18px_40px_-16px_rgba(0,0,0,0.9)] backdrop-blur-xl`}
+                } flex items-center gap-2.5 rounded-xl border border-line bg-canvas-2/80 px-3 py-2.5 shadow-[0_18px_40px_-16px_rgba(10,6,18,0.28)] backdrop-blur-xl dark:shadow-[0_18px_40px_-16px_rgba(0,0,0,0.9)]`}
                 style={{ animationDelay: `${i * 1.6}s` }}
               >
                 <span
@@ -451,10 +451,10 @@ export default function HeroVideo({
                   }}
                 />
                 <span className="block leading-tight">
-                  <span className="block font-mono text-[9.5px] uppercase tracking-[0.16em] text-white/85">
+                  <span className="block font-mono text-[9.5px] uppercase tracking-[0.16em] text-ink">
                     {s.label}
                   </span>
-                  <span className="block font-mono text-[9px] tracking-[0.06em] text-white/40">
+                  <span className="block font-mono text-[9px] tracking-[0.06em] text-faint">
                     {s.detail}
                   </span>
                 </span>

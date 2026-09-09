@@ -8,6 +8,7 @@ import {
 } from "motion/react";
 import Link from "next/link";
 import { Fragment, useRef } from "react";
+import { useTheme } from "@/lib/useTheme";
 import Aurora from "./motion/Aurora";
 import Reveal from "./motion/Reveal";
 import ScrambleText from "./motion/ScrambleText";
@@ -42,14 +43,20 @@ const EASE = [0.16, 1, 0.3, 1] as const;
  * button variants resolve against the stage set without a single one of them
  * being told about it.
  *
- * It stays dark in both themes, and that is deliberate rather than unfinished.
- * The hero is where the site states itself, and a statement that changes ground
- * under you is a weaker one; it is also the surface the aurora and the weave
- * were built to glow on. So light mode reads dark hero into light body, exactly
- * as the homepage does, and dark mode reads a deeper hero into a dark body.
+ * It follows the theme, like the homepage's hero does: `stage-surface` is the
+ * deep stage in dark and paper in light, and every layer in here — the floor,
+ * the weave, the aurora, the breadcrumb, the scroll cue and both button
+ * variants — was already painted from `--line-2`, `--ink` and `--faint`, so
+ * none of them had to be told. What the class used to be was `on-stage`, which
+ * held it dark whatever the page did; the argument for that was that a
+ * statement changing ground under you is a weaker one, and the answer is that
+ * the ground is not changing under anyone — it changes when a visitor asks it
+ * to, and asking for light mode and getting a dark screen is the weaker
+ * statement.
  *
- * `data-dark-stage` because the header re-themes itself over any of these —
- * see OVER_DARK in components/Nav.tsx — and this is now one of them.
+ * `data-dark-stage` in dark only, because that attribute tells the header to
+ * paint light ink over this section — see OVER_DARK in components/Nav.tsx — and
+ * in light there is nothing dark here to paint over.
  */
 export default function PageHero({
   breadcrumb,
@@ -66,6 +73,7 @@ export default function PageHero({
 }) {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
+  const dark = useTheme() === "dark";
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -80,8 +88,8 @@ export default function PageHero({
   return (
     <section
       ref={ref}
-      data-dark-stage
-      className="on-stage relative overflow-hidden border-b border-line pb-20 pt-[128px] lg:pb-28 lg:pt-[176px]"
+      data-dark-stage={dark ? "" : undefined}
+      className="stage-surface relative overflow-hidden border-b border-line pb-20 pt-[128px] lg:pb-28 lg:pt-[176px]"
     >
       <Aurora intensity={0.55} />
 

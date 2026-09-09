@@ -2,8 +2,23 @@ import PageClosing from "@/components/PageClosing";
 import PageHero from "@/components/PageHero";
 import CryptoVault from "@/components/trust/CryptoVault";
 import RoadmapRail from "@/components/trust/RoadmapRail";
-import { TRUST_CLOSING, TRUST_HERO } from "@/content/pages";
 import { pageMetadata } from "@/lib/seo";
+
+const TRUST_HERO = {
+  breadcrumb: [{ label: "Home", href: "/" }, { label: "Trust Center" }],
+  eyebrow: "Trust Center",
+  headline: "Trust should be verifiable, not just promised.",
+  sub: "Security is architecture, controls and evidence — not a claim on a page. Fidar's cryptographic core is algorithm-agile, so as standards evolve, your trust fabric evolves with them.",
+  ctas: [
+    { label: "Talk to Our Security Team", href: "/book-a-demo", variant: "primary" as const },
+    { label: "See the architecture", href: "/platform", variant: "ghost" as const },
+  ],
+};
+
+const TRUST_CLOSING = {
+  eyebrow: "Security Questions",
+  headline: "Need a security questionnaire or architecture review?",
+} as const;
 
 export const metadata = pageMetadata({
   key: "trust-center",

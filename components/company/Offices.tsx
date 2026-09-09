@@ -2,12 +2,16 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
-import { WHERE_WE_WORK } from "@/content/pages";
-import { OFFICES } from "@/content/site";
+import { OFFICES } from "@/lib/site";
 import DepthCard from "../motion/DepthCard";
 import Reveal from "../motion/Reveal";
 import SplitText from "../motion/SplitText";
 import { Eyebrow, Shell } from "../ui";
+
+const WHERE_WE_WORK = {
+  eyebrow: "Where We Work",
+  headline: "Built by fraud fighters, for fraud fighters.",
+} as const;
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 

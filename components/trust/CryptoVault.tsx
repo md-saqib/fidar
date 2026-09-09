@@ -2,13 +2,26 @@
 
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
-import { ARCHITECTURE_BLOCK } from "@/content/pages";
 import Aurora from "../motion/Aurora";
 import DepthCard from "../motion/DepthCard";
 import Reveal from "../motion/Reveal";
 import ScrambleText from "../motion/ScrambleText";
 import SplitText from "../motion/SplitText";
 import { Eyebrow, Shell } from "../ui";
+
+const ARCHITECTURE_BLOCK = {
+  eyebrow: "Cryptographic Architecture",
+  headline: "Built to outlast today's standards.",
+  body: "Non-forgeable identity primitives replace usernames and shared secrets as the root of trust. The core is algorithm-agile by design — able to adopt next-generation cryptographic standards, including post-quantum algorithms, without a platform rebuild.",
+  certs: [
+    "Cryptographic architecture",
+    "Algorithm-agile / PQC-ready",
+    "Encryption & key management",
+    "Data minimization by design",
+    "Regulated-industry deployments",
+    "Continuous audit trail",
+  ],
+} as const;
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 

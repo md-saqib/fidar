@@ -4,8 +4,9 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { CONTACT_EMAIL, DEMO_HREF, NAV_LINKS, OFFICES, SOCIALS } from "@/content/site";
+import { CONTACT_EMAIL, DEMO_HREF, NAV_LINKS, OFFICES, SOCIALS } from "@/lib/site";
 import { setScrollLocked } from "@/lib/lenis";
+import { useTheme } from "@/lib/useTheme";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 
@@ -29,8 +30,10 @@ const GROUP_NOTES: Record<string, string> = {
 
 /**
  * Stage token values, applied to the header alone while it sits over a section
- * marked `data-dark-stage` — the hero, which is near-black on a site that is
- * otherwise paper.
+ * marked `data-dark-stage` — something near-black on a page that, in light
+ * mode, is not. In dark mode that is the hero and the plane instrument; in
+ * light it is only the hero's video frame, because the footage is graded for
+ * near-black whatever the theme says and the rooms around it are not.
  *
  * Every control in the bar is already painted from these variables, so
  * overriding them here re-themes the whole header without touching a class.
@@ -73,6 +76,11 @@ export default function Nav() {
   const [overDark, setOverDark] = useState(false);
   const [active, setActive] = useState<string>(NAV_LINKS[0].label);
   const { scrollY } = useScroll();
+  // Which sections are dark is now a function of the theme — the hero and the
+  // plane instrument carry `data-dark-stage` in dark and drop it in light, and
+  // the hero moves it onto its video frame — so the answer below has to be
+  // recomputed when the switch is pressed, not only when the page moves.
+  const theme = useTheme();
 
   // The export is built with `trailingSlash`, so usePathname() hands back
   // "/platform/" while the hrefs here are written without it. Compare on a
@@ -118,7 +126,7 @@ export default function Nav() {
     window.addEventListener("resize", syncDarkStage);
     return () => window.removeEventListener("resize", syncDarkStage);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname]);
+  }, [pathname, theme]);
 
   // The overlay covers the viewport, so the page behind it must not scroll.
   useEffect(() => {

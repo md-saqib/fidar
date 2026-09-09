@@ -2,13 +2,26 @@
 
 import { AnimatePresence, motion, type MotionValue } from "motion/react";
 import Link from "next/link";
-import { LENS_LEAD, TABS } from "@/content/solutions";
 import { usePinnedMotion } from "@/lib/useMediaQuery";
 import useStageIndex from "@/lib/useStageIndex";
+import { TABS } from "./SolutionsBrowser";
 import Aurora from "../motion/Aurora";
 import Pinned from "../motion/Pinned";
 import Reveal from "../motion/Reveal";
 import { Eyebrow, Shell } from "../ui";
+
+/**
+ * Heading for the pinned lens stage that now opens the page.
+ *
+ * NEW COPY — not from the client's deck. The three lenses previously appeared
+ * only as tab labels; giving them a stage of their own needed a title. It
+ * restates what the tabs already say, but it is ours and should be signed off.
+ */
+const LENS_LEAD = {
+  eyebrow: "Three Lenses",
+  headline: "Start from where you already stand.",
+  body: "The same cryptographic fabric, entered from whichever direction your problem arrives — the industry you operate in, the outcome you are buying, or the role you are accountable for.",
+} as const;
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 

@@ -1,7 +1,6 @@
 "use client";
 
 import { motion, type MotionValue } from "motion/react";
-import { COMPARE, WHY_COMPARE_LEAD } from "@/content/pages";
 import { usePinnedMotion } from "@/lib/useMediaQuery";
 import useStageIndex from "@/lib/useStageIndex";
 import Aurora from "../motion/Aurora";
@@ -9,6 +8,53 @@ import DepthCard from "../motion/DepthCard";
 import Pinned from "../motion/Pinned";
 import Reveal from "../motion/Reveal";
 import { Eyebrow, Shell } from "../ui";
+
+/**
+ * Heading for the comparison stage.
+ *
+ * NEW COPY — not from the client's deck. The comparison was previously three
+ * unlabelled columns; once it became a pinned stage it needed a title to hold.
+ * Both lines only restate the framing the three columns already carry, but
+ * they are ours rather than the client's and should be signed off.
+ */
+const WHY_COMPARE_LEAD = {
+  eyebrow: "The Category Gap",
+  headline: "Two categories of tool. Neither was built for both.",
+} as const;
+
+/** Two categories of point tool, then the fabric that replaces both. */
+const COMPARE = [
+  {
+    cat: "Category",
+    title: "Legacy identity & access tools",
+    rows: [
+      "Built for people logging into apps",
+      "No native concept of agent identity",
+      "Cryptography bolted on, not foundational",
+    ],
+    fidar: false,
+  },
+  {
+    cat: "Category",
+    title: "AI usage & governance tools",
+    rows: [
+      "Monitor prompts and traffic patterns",
+      "No cryptographic root of trust for the agent",
+      "Disconnected from human identity governance",
+    ],
+    fidar: false,
+  },
+  {
+    cat: "Fidar",
+    title: "The cryptographic trust fabric",
+    rows: [
+      "One architecture for human and agent identity",
+      "Cryptographic identity, not just monitoring",
+      "One shared, attributable audit trail",
+    ],
+    fidar: true,
+  },
+] as const;
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 

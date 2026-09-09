@@ -14,6 +14,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { scrollToY } from "@/lib/lenis";
 import { usePinnedMotion } from "@/lib/useMediaQuery";
 import useStageIndex from "@/lib/useStageIndex";
+import { useTheme } from "@/lib/useTheme";
 import Reveal from "../motion/Reveal";
 import ScrambleText from "../motion/ScrambleText";
 import SplitText from "../motion/SplitText";
@@ -183,6 +184,12 @@ const RUNOUT_SVH = 44;
  * between two planes and you are between them — which is what stops a pinned
  * section reading as a stack of slides.
  *
+ * The whole chapter follows the theme now: `stage-surface` is the deep stage in
+ * dark and paper in light, the room's wash and graticule are drawn from
+ * `--wash-*` and `--room-line`, and the scrim that puts ground under the
+ * reading fades `--room-rgb` rather than a hardcoded near-black. The instrument
+ * itself flips in its shaders — see `paper` in PlaneInstrumentGL.
+ *
  * Desktop pins. Below `lg` the pin is dropped — see `usePinnedMotion` — and the
  * instrument stays in view above a ledger of the four planes, moving through
  * the same sequence as each one is read.
@@ -191,6 +198,10 @@ export default function Planes() {
   const trackRef = useRef<HTMLElement>(null);
   const pinned = usePinnedMotion();
   const reduced = useReducedMotion();
+  // Only for `data-dark-stage` below: everything else in this file themes
+  // itself in CSS, and the instrument reads the theme itself because its
+  // palette lives in shaders rather than in variables.
+  const dark = useTheme() === "dark";
 
   const { scrollYProgress } = useScroll({
     target: trackRef,
@@ -254,7 +265,7 @@ export default function Planes() {
   );
 
   return (
-    <div className="on-stage relative" data-dark-stage>
+    <div className="stage-surface relative" data-dark-stage={dark ? "" : undefined}>
       {/* ---------- the room ----------
           One viewport-sized layer, stuck to the top, behind the whole chapter.
           Sticky rather than stretched: a gradient scaled over 400svh of track
@@ -270,14 +281,14 @@ export default function Planes() {
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(46rem 36rem at 66% 48%, color-mix(in srgb, var(--brand-2) 15%, transparent), transparent 70%), radial-gradient(38rem 30rem at 4% 92%, color-mix(in srgb, var(--brand-5) 11%, transparent), transparent 68%)",
+              "radial-gradient(46rem 36rem at 66% 48%, color-mix(in srgb, var(--brand-2) var(--wash-2), transparent), transparent 70%), radial-gradient(38rem 30rem at 4% 92%, color-mix(in srgb, var(--brand-5) calc(var(--wash-2) * 0.75), transparent), transparent 68%)",
           }}
         />
         <div
           className="absolute inset-0 opacity-[0.07]"
           style={{
             backgroundImage:
-              "repeating-radial-gradient(circle at 66% 48%, rgba(255,255,255,0.5) 0 1px, transparent 1px 132px)",
+              "repeating-radial-gradient(circle at 66% 48%, var(--room-line) 0 1px, transparent 1px 132px)",
             maskImage: "radial-gradient(52% 60% at 66% 48%, black, transparent 74%)",
             WebkitMaskImage: "radial-gradient(52% 60% at 66% 48%, black, transparent 74%)",
           }}
@@ -435,7 +446,7 @@ function PinnedStage({
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "linear-gradient(90deg, rgba(10,6,18,0.92) 0%, rgba(10,6,18,0.82) 30%, rgba(10,6,18,0) 58%), linear-gradient(to bottom, rgba(10,6,18,0.78) 0, rgba(10,6,18,0.4) 13rem, transparent 21rem), linear-gradient(to top, rgba(10,6,18,0.9) 3rem, rgba(10,6,18,0.3) 9rem, transparent 16rem)",
+            "linear-gradient(90deg, rgba(var(--room-rgb),0.92) 0%, rgba(var(--room-rgb),0.82) 30%, rgba(var(--room-rgb),0) 58%), linear-gradient(to bottom, rgba(var(--room-rgb),0.78) 0, rgba(var(--room-rgb),0.4) 13rem, transparent 21rem), linear-gradient(to top, rgba(var(--room-rgb),0.9) 3rem, rgba(var(--room-rgb),0.3) 9rem, transparent 16rem)",
         }}
       />
 
@@ -897,7 +908,7 @@ function PlaneLedger({
     <Shell className="pb-4">
       <SectionHead />
 
-      <div className="sticky top-0 z-20 -mx-6 bg-stage/95 px-6 pb-4 pt-[78px] backdrop-blur-sm">
+      <div className="sticky top-0 z-20 -mx-6 bg-canvas/95 px-6 pb-4 pt-[78px] backdrop-blur-sm">
         <div className="relative mx-auto h-[22rem] w-full">
           <PlaneInstrumentGL
             planes={RINGS}

@@ -3,8 +3,23 @@ import FabricStack from "@/components/platform/FabricStack";
 import CoreOrbit from "@/components/platform/CoreOrbit";
 import PageClosing from "@/components/PageClosing";
 import PageHero from "@/components/PageHero";
-import { PLATFORM_CLOSING, PLATFORM_HERO } from "@/content/platform";
 import { pageMetadata } from "@/lib/seo";
+
+const PLATFORM_HERO = {
+  breadcrumb: [{ label: "Home", href: "/" }, { label: "Platform" }],
+  eyebrow: "The Fidar Platform",
+  headline: "One cryptographic core. Two platforms.",
+  sub: "Fidar is built from a single cryptographic identity core — algorithm-agile, non-forgeable, and equally at home issuing an identity to a person or an AI agent. Identi5 and Agenti5 are two applications of that same core.",
+  ctas: [
+    { label: "Book a Demo", href: "/book-a-demo", variant: "primary" as const },
+    { label: "Visit the Trust Center", href: "/trust-center", variant: "ghost" as const },
+  ],
+};
+
+const PLATFORM_CLOSING = {
+  eyebrow: "Book a Demo",
+  headline: "See the fabric connect a login and an agent action in the same trace.",
+} as const;
 
 export const metadata = pageMetadata({
   key: "platform",

@@ -2,9 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { THEME_KEY, type Theme } from "@/lib/theme";
-
-const read = (): Theme =>
-  document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+import { assertTheme, readTheme, setThemeColor } from "@/lib/useTheme";
 
 /**
  * The light/dark switch in the header.
@@ -26,31 +24,24 @@ const read = (): Theme =>
 export default function ThemeToggle() {
   const [theme, setTheme] = useState<Theme | null>(null);
 
+  // There is no `prefers-color-scheme` listener here any more, and its absence
+  // is the point. It used to let the OS lead until the visitor overruled it,
+  // which only made sense while the OS also picked the opening theme. It no
+  // longer does — see DEFAULT_THEME in lib/theme.ts — so following it after the
+  // fact would mean the site opened dark and then went light on its own the
+  // moment the machine crossed into evening. The switch is the only thing that
+  // changes the theme now.
+  // `assertTheme` rather than a plain read: it also puts the attribute back if
+  // it has gone missing. See lib/useTheme.ts for when that can happen and why
+  // an absent attribute cannot simply be read.
   useEffect(() => {
-    setTheme(read());
-
-    // Follow the OS while, and only while, the visitor has not overruled it.
-    // Someone who has reached for the switch has said something the system
-    // preference cannot, and changing it under them would be taking it back.
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const onSystem = () => {
-      try {
-        if (localStorage.getItem(THEME_KEY)) return;
-      } catch {
-        /* storage unavailable: nothing was stored, so the OS still leads */
-      }
-      const next: Theme = mq.matches ? "dark" : "light";
-      document.documentElement.dataset.theme = next;
-      setTheme(next);
-    };
-
-    mq.addEventListener("change", onSystem);
-    return () => mq.removeEventListener("change", onSystem);
+    setTheme(assertTheme());
   }, []);
 
   const toggle = () => {
-    const next: Theme = read() === "dark" ? "light" : "dark";
+    const next: Theme = readTheme() === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
+    setThemeColor(next);
     setTheme(next);
     try {
       localStorage.setItem(THEME_KEY, next);

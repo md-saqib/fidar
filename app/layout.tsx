@@ -5,7 +5,7 @@ import Grain from "@/components/motion/Grain";
 import Nav from "@/components/Nav";
 import { asset } from "@/lib/asset";
 import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/seo";
-import { THEME_KEY } from "@/lib/theme";
+import { DEFAULT_THEME, THEME_COLOR, THEME_KEY } from "@/lib/theme";
 import Providers from "./providers";
 import "./globals.css";
 
@@ -65,12 +65,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  // matches --canvas in globals.css for each theme, so the mobile browser
-  // chrome blends into the page instead of banding against it
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f7f4" },
-    { media: "(prefers-color-scheme: dark)", color: "#07090f" },
-  ],
+  // One value, matching --canvas for the theme the site actually opens on.
+  // It is deliberately not a `prefers-color-scheme` pair: that media query
+  // answers what the *operating system* wants, and since DEFAULT_THEME the
+  // site no longer asks. The tag is rewritten by the toggle instead — see
+  // setThemeColor in lib/useTheme.ts.
+  themeColor: THEME_COLOR[DEFAULT_THEME],
   colorScheme: "light dark",
 };
 
@@ -96,13 +96,17 @@ export default function RootLayout({
             its keep.
 
             A stored choice always wins: a person who reached for the switch has
-            said something no preference of the OS can. Failing that the OS
-            leads, and failing *that* the site opens dark — because two of the
-            homepage's surfaces are dark by construction whatever the theme is,
-            so dark is what this site actually is and light is its variant. */}
+            said something no preference of the OS can. Failing that the site
+            opens on DEFAULT_THEME — dark — and the OS is not consulted at all.
+            That is a change: dark is the state this design was drawn in, and a
+            first-time visitor should see it rather than see whichever half of
+            it their laptop's brightness setting happened to pick.
+
+            It also writes the chrome colour, because the meta tag below cannot
+            express "whatever the site chose" on its own. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var s=localStorage.getItem('${THEME_KEY}');document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}`,
+            __html: `(function(){var t='${DEFAULT_THEME}';try{var s=localStorage.getItem('${THEME_KEY}');if(s==='dark'||s==='light')t=s}catch(e){}document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'${THEME_COLOR.light}':'${THEME_COLOR.dark}')})()`,
           }}
         />
         {/* The hero video is the page. It is also the largest thing on it, so

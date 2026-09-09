@@ -8,12 +8,26 @@ import {
   type MotionValue,
 } from "motion/react";
 import { useState } from "react";
-import { ARCHITECTURE } from "@/content/platform";
 import { usePinnedMotion } from "@/lib/useMediaQuery";
 import DepthCard from "../motion/DepthCard";
 import Pinned from "../motion/Pinned";
 import Reveal from "../motion/Reveal";
 import { Eyebrow, Shell } from "../ui";
+
+/** The six links of the architecture, in the platform page's own wording. */
+const ARCHITECTURE = {
+  eyebrow: "The Architecture",
+  headline: "From identity to action, in six links.",
+  body: "Every interaction on Fidar — human or agent — passes through the same chain, so nothing acts without being identified, verified and, ultimately, provable.",
+  steps: [
+    { num: "01", title: "Identity", sub: "Human, machine or agent", body: "Every actor starts with a cryptographic identity — not a username." },
+    { num: "02", title: "Trust", sub: "Device & credential trust", body: "Attestation confirms the identity is genuine, not just claimed." },
+    { num: "03", title: "Auth", sub: "Passwordless / agent auth", body: "Phishing-resistant for people, cryptographic for agents." },
+    { num: "04", title: "Policy", sub: "Least privilege, context", body: "Access and action are scoped to exactly what's needed, now." },
+    { num: "05", title: "Action", sub: "Login, transaction, tool call", body: "The actual event — signed at the moment it happens." },
+    { num: "06", title: "Audit", sub: "Immutable evidence", body: "A record that's attributable, forensic and compliance-ready." },
+  ],
+} as const;
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const STEPS = ARCHITECTURE.steps;

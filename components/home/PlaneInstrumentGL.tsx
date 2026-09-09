@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type RefObject } from "react";
 import * as THREE from "three";
+import { useTheme } from "@/lib/useTheme";
 import {
   boundary,
   CAMERA_KEYS,
@@ -63,6 +64,39 @@ export type OrbitPlane = {
 /* ============================================================
    the shaders
    ============================================================ */
+
+/**
+ * How a fragment leaves the shader, and the whole of the light theme.
+ *
+ * Every material in this scene is additively blended: the object is not lit,
+ * it *is* the light, and each pass adds to what is already there. That is why
+ * it needs a dark room — add light to white and you get white, so on paper the
+ * entire instrument would render as a faint nothing.
+ *
+ * So on paper it stops adding light and starts laying down pigment. Every
+ * fragment shader here already computes its result in two halves: a colour,
+ * and a gain that says how hard this fragment is being driven. In the dark
+ * room the gain multiplies the colour, which is brightness. On paper the same
+ * gain multiplies the *alpha* instead, which is density — a rim being driven
+ * twice as hard is twice as opaque rather than twice as bright — and the
+ * material switches to normal blending to composite it. One number, read two
+ * ways, and the geometry, the animation and the hierarchy are untouched.
+ *
+ * The colour is knocked back on paper because the ramp was chosen to glow in a
+ * dark room, and a violet that reads as light against black reads as washed
+ * out against white. 0.66 is where the ramp still says violet-through-rose
+ * while holding contrast against `--canvas`, and the 1.9 on alpha is what
+ * stops a wireframe tuned to accumulate additively from reading as a sketch
+ * when each pass is composited once instead.
+ */
+const SHIP = /* glsl */ `
+  uniform float uPaper;
+
+  vec4 ship(vec3 col, float gain, float alpha) {
+    if (uPaper < 0.5) return vec4(col * gain, alpha);
+    return vec4(col * 0.66, clamp(alpha * gain * 1.9, 0.0, 1.0));
+  }
+`;
 
 /**
  * One function turns a ring into geometry, and it is the only place in the
@@ -139,6 +173,7 @@ const RING_LINE_VERT = /* glsl */ `
  */
 const LINE_FRAG = /* glsl */ `
   precision highp float;
+  ${SHIP}
   uniform float uTime;
   uniform float uLit;
   uniform float uBase;
@@ -178,7 +213,7 @@ const LINE_FRAG = /* glsl */ `
     vec3 col = mix(uDim, uColor, uLit);
     float wire = uBase * (0.34 + uLit * 0.92);
     float lit = glow * (0.14 + uLit * 0.86);
-    gl_FragColor = vec4(col * (0.9 + uLit * 0.45 + lit * 1.1), (wire + lit * 0.62) * form * churn);
+    gl_FragColor = ship(col, 0.9 + uLit * 0.45 + lit * 1.1, (wire + lit * 0.62) * form * churn);
   }
 `;
 
@@ -242,6 +277,7 @@ const MOTE_VERT = /* glsl */ `
 
 const POINT_FRAG = /* glsl */ `
   precision highp float;
+  ${SHIP}
   varying vec3 vColor;
   varying float vAlpha;
   void main() {
@@ -251,7 +287,7 @@ const POINT_FRAG = /* glsl */ `
     // a hard centre inside a soft halo, so a node is a thing and not a smudge
     float core = smoothstep(0.18, 0.04, d);
     float halo = pow(smoothstep(0.5, 0.0, d), 2.6);
-    gl_FragColor = vec4(vColor * (0.72 + core * 1.5), (halo * 0.38 + core * 0.85) * vAlpha);
+    gl_FragColor = ship(vColor, 0.72 + core * 1.5, (halo * 0.38 + core * 0.85) * vAlpha);
   }
 `;
 
@@ -276,13 +312,16 @@ const SHELL_VERT = /* glsl */ `
 
 const SHELL_FRAG = /* glsl */ `
   precision highp float;
+  ${SHIP}
   uniform vec3 uColor;
   uniform float uFade;
   varying float vRim;
   void main() {
     float a = (0.06 + vRim * vRim * 0.62) * uFade;
     if (a <= 0.002) discard;
-    gl_FragColor = vec4(uColor, a);
+    // the boundary is drawn flat — its grazing edge is already in the alpha,
+    // so there is no gain to trade and the two themes differ only in blending
+    gl_FragColor = ship(uColor, 1.0, a);
   }
 `;
 
@@ -345,6 +384,18 @@ export default function PlaneInstrumentGL({
   const hostRef = useRef<HTMLDivElement>(null);
   const labelsRef = useRef<(HTMLButtonElement | null)[]>([]);
 
+  /**
+   * Light theme, from the instrument's point of view.
+   *
+   * Everything else on the site themes itself in CSS. This cannot: its palette
+   * is compiled into shaders and its blending is set on materials, neither of
+   * which a custom property reaches. So the scene is torn down and rebuilt on
+   * a theme change — which is what the effect's dependency on this is for, and
+   * is affordable precisely because flipping the switch is a deliberate act
+   * that happens once, not something scroll does sixty times a second.
+   */
+  const paper = useTheme() === "light";
+
   const activeRef = useRef(active);
   activeRef.current = active;
   const selectRef = useRef(onSelect);
@@ -378,8 +429,17 @@ export default function PlaneInstrumentGL({
      * claim. Every ring falls back to this, which is what leaves exactly one
      * colour on stage at a time.
      */
-    const DIM = new THREE.Color("#7c88b4");
+    const DIM = new THREE.Color(paper ? "#4d5273" : "#7c88b4");
     const colourOf = (i: number) => ramp[planes[i].ramp % ramp.length];
+
+    /**
+     * The two decisions the theme actually makes, shared by every material so
+     * neither can be made twice. See SHIP for what `uPaper` does inside a
+     * shader; the blending is the other half of the same idea — add light in
+     * the dark room, composite pigment on paper.
+     */
+    const uPaper = { value: paper ? 1 : 0 };
+    const BLEND = paper ? THREE.NormalBlending : THREE.AdditiveBlending;
 
     const renderer = new THREE.WebGLRenderer({
       alpha: true,
@@ -500,10 +560,11 @@ export default function PlaneInstrumentGL({
             uChurn: { value: 0 },
             uColor: { value: opts.colour },
             uDim: { value: DIM },
+            uPaper,
           },
           transparent: true,
           depthWrite: false,
-          blending: THREE.AdditiveBlending,
+          blending: BLEND,
         }),
       );
 
@@ -553,10 +614,11 @@ export default function PlaneInstrumentGL({
             uForm: { value: 1 },
             uColor: { value: colour },
             uDim: { value: DIM },
+            uPaper,
           },
           transparent: true,
           depthWrite: false,
-          blending: THREE.AdditiveBlending,
+          blending: BLEND,
         }),
       );
 
@@ -621,10 +683,11 @@ export default function PlaneInstrumentGL({
             uChurn: { value: 0 },
             uColor: { value: opts.colour },
             uDim: { value: DIM },
+            uPaper,
           },
           transparent: true,
           depthWrite: false,
-          blending: THREE.AdditiveBlending,
+          blending: BLEND,
         }),
       );
 
@@ -694,11 +757,20 @@ export default function PlaneInstrumentGL({
             uTime: clock,
             uSize: { value: 1 },
             uLit: { value: 0.5 },
-            uColor: { value: ramp[2].clone().lerp(new THREE.Color("#ffffff"), 0.35) },
+            // The core's nodes are the brightest thing in the scene, so in the
+            // dark room they are lifted toward white. On paper that is exactly
+            // backwards — the brightest thing has to be the *densest* — so the
+            // same lift goes the other way, into the ink.
+            uColor: {
+              value: ramp[2]
+                .clone()
+                .lerp(new THREE.Color(paper ? "#2a1f4a" : "#ffffff"), 0.35),
+            },
+            uPaper,
           },
           transparent: true,
           depthWrite: false,
-          blending: THREE.AdditiveBlending,
+          blending: BLEND,
         }),
       );
       const object = new THREE.Points(geo, material);
@@ -719,9 +791,15 @@ export default function PlaneInstrumentGL({
     {
       const ctx = glowCanvas.getContext("2d")!;
       const g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
-      g.addColorStop(0, "rgba(255,255,255,0.85)");
-      g.addColorStop(0.18, "rgba(255,255,255,0.3)");
-      g.addColorStop(0.5, "rgba(255,255,255,0.06)");
+      // White, always: the sprite is tinted by its material's `color`, so this
+      // texture is a falloff rather than a colour. What changes with the theme
+      // is how hard it is laid down — added as bloom in the dark room, and on
+      // paper composited as a soft violet ground under the core, which is much
+      // weaker because a bloom on white is a smudge.
+      const peak = paper ? 0.5 : 0.85;
+      g.addColorStop(0, `rgba(255,255,255,${peak})`);
+      g.addColorStop(0.18, `rgba(255,255,255,${peak * 0.35})`);
+      g.addColorStop(0.5, `rgba(255,255,255,${peak * 0.07})`);
       g.addColorStop(1, "rgba(255,255,255,0)");
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, 128, 128);
@@ -732,8 +810,8 @@ export default function PlaneInstrumentGL({
           map: track(new THREE.CanvasTexture(glowCanvas)),
           color: ramp[2],
           transparent: true,
-          opacity: 0.4,
-          blending: THREE.AdditiveBlending,
+          opacity: paper ? 0.22 : 0.4,
+          blending: BLEND,
           depthWrite: false,
         }),
       ),
@@ -866,10 +944,10 @@ export default function PlaneInstrumentGL({
         new THREE.ShaderMaterial({
           vertexShader: SHELL_VERT,
           fragmentShader: SHELL_FRAG,
-          uniforms: { uColor: { value: ramp[1] }, uFade: { value: 0 } },
+          uniforms: { uColor: { value: ramp[1] }, uFade: { value: 0 }, uPaper },
           transparent: true,
           depthWrite: false,
-          blending: THREE.AdditiveBlending,
+          blending: BLEND,
         }),
       );
       shell.add(new THREE.LineSegments(geo, material));
@@ -894,11 +972,14 @@ export default function PlaneInstrumentGL({
       ),
       track(
         new THREE.LineBasicMaterial({
-          color: ramp[1],
+          // knocked back on paper for the same reason SHIP knocks the ramp
+          // back: a violet that reads as light against black is washed out
+          // against white
+          color: paper ? ramp[1].clone().multiplyScalar(0.72) : ramp[1],
           transparent: true,
           opacity: 0,
           depthWrite: false,
-          blending: THREE.AdditiveBlending,
+          blending: BLEND,
         }),
       ),
     );
@@ -955,10 +1036,11 @@ export default function PlaneInstrumentGL({
             uSize: { value: 1 },
             uLit: { value: 0 },
             uColor: { value: ramp[4] },
+            uPaper,
           },
           transparent: true,
           depthWrite: false,
-          blending: THREE.AdditiveBlending,
+          blending: BLEND,
         }),
       );
       const object = new THREE.Points(geo, material);
@@ -982,10 +1064,11 @@ export default function PlaneInstrumentGL({
           uSpread: { value: 1 },
           uColor: { value: ramp[1] },
           uDim: { value: DIM },
+          uPaper,
         },
         transparent: true,
         depthWrite: false,
-        blending: THREE.AdditiveBlending,
+        blending: BLEND,
       }),
     );
     {
@@ -1318,7 +1401,16 @@ export default function PlaneInstrumentGL({
         // outright, and saying it by degree leaves it to be guessed at.
         const lit = ring.rimMat.uniforms.uLit.value as number;
         const isLive = i === live;
-        label.style.opacity = isLive ? "1" : String(0.2 + near * 0.2 + lit * 0.6);
+        // A resting label is held back so the live one reads first, and how
+        // far back it can go depends on what it is drawn on. Light text at
+        // 0.2 on near-black is a legible whisper; dark text at 0.2 on paper is
+        // a smudge. So the floor lifts and the range narrows on paper — the
+        // hierarchy is the same, it is just spoken more quietly.
+        label.style.opacity = isLive
+          ? "1"
+          : paper
+            ? String(0.44 + near * 0.16 + lit * 0.4)
+            : String(0.2 + near * 0.2 + lit * 0.6);
         label.style.zIndex = String(isLive ? 40 : Math.round(near * 20));
       });
     };
@@ -1509,11 +1601,13 @@ export default function PlaneInstrumentGL({
       renderer.dispose();
       renderer.domElement.remove();
     };
-    // Built once. Scroll reaches the loop through `progressRef` and selection
-    // through `activeRef`, because rebuilding a WebGL context on every scroll
-    // step is not a thing to do.
+    // Built once per theme. Scroll reaches the loop through `progressRef` and
+    // selection through `activeRef`, because rebuilding a WebGL context on
+    // every scroll step is not a thing to do — but the palette is compiled
+    // into shaders and the blending is fixed on materials, so a theme change
+    // genuinely is a rebuild, and it happens when someone presses a button.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [planes, progressRef]);
+  }, [planes, progressRef, paper]);
 
   return (
     <div className={`relative ${className}`} data-active={active}>
@@ -1560,12 +1654,16 @@ export default function PlaneInstrumentGL({
               data-hover="false"
               data-live={live}
               style={{
-                borderColor: live ? colour : "rgba(255,255,255,0.1)",
+                borderColor: live ? colour : "var(--line)",
                 boxShadow: live
                   ? `0 0 0 3px color-mix(in srgb, ${colour} 14%, transparent), 0 10px 30px -10px ${colour}`
                   : undefined,
               }}
-              className="group pointer-events-auto absolute left-0 top-0 flex items-center gap-2 whitespace-nowrap rounded-full border bg-[#0a0612]/60 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-white/70 backdrop-blur-sm transition-[border-color,color,background-color,padding,font-size,letter-spacing,box-shadow] duration-500 will-change-transform data-[hover=true]:border-white/50 data-[hover=true]:text-white data-[live=true]:gap-2.5 data-[live=true]:bg-[#0a0612]/85 data-[live=true]:px-3.5 data-[live=true]:py-[0.4rem] data-[live=true]:text-[11px] data-[live=true]:font-medium data-[live=true]:tracking-[0.22em] data-[live=true]:text-white"
+              // The pills sit on the room, not on the object, so they are
+              // painted from the room's own tokens and follow the theme with
+              // everything else in the section. Only the plane's colour is
+              // fixed — it is the ramp, and the ramp reads on both.
+              className="group pointer-events-auto absolute left-0 top-0 flex items-center gap-2 whitespace-nowrap rounded-full border bg-canvas/60 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-mute backdrop-blur-sm transition-[border-color,color,background-color,padding,font-size,letter-spacing,box-shadow] duration-500 will-change-transform data-[hover=true]:border-line-2 data-[hover=true]:text-ink data-[live=true]:gap-2.5 data-[live=true]:bg-canvas/85 data-[live=true]:px-3.5 data-[live=true]:py-[0.4rem] data-[live=true]:text-[11px] data-[live=true]:font-medium data-[live=true]:tracking-[0.22em] data-[live=true]:text-ink"
             >
               <span
                 aria-hidden
@@ -1581,9 +1679,9 @@ export default function PlaneInstrumentGL({
                   the object is currently turned to */}
               <span
                 aria-hidden
-                className="hidden items-center gap-2.5 text-white/55 group-data-[live=true]:flex"
+                className="hidden items-center gap-2.5 text-mute group-data-[live=true]:flex"
               >
-                <span className="h-2.5 w-px bg-white/25" />
+                <span className="h-2.5 w-px bg-line-2" />
                 {plane.plane}
               </span>
             </button>

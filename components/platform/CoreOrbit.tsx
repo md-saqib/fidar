@@ -10,13 +10,32 @@ import {
   type MotionValue,
 } from "motion/react";
 import { useEffect, useRef } from "react";
-import { CORE } from "@/content/platform";
 import { usePinnedMotion, usePointerFine } from "@/lib/useMediaQuery";
 import useStageIndex from "@/lib/useStageIndex";
 import DepthCard from "../motion/DepthCard";
 import Pinned from "../motion/Pinned";
 import Reveal from "../motion/Reveal";
 import { Eyebrow, Shell } from "../ui";
+
+const CORE = {
+  eyebrow: "The Core",
+  headline: "Algorithm-agile by design.",
+  body: "Cryptographic standards evolve. Fidar's core was built to evolve with them — so as post-quantum and next-generation algorithms mature, your trust fabric updates rather than requiring a rebuild.",
+  cards: [
+    {
+      title: "Cryptographic identity",
+      body: "Non-forgeable identity primitives replace usernames, static credentials and shared secrets as the root of trust.",
+    },
+    {
+      title: "Algorithm agility",
+      body: "Swap or add cryptographic algorithms as standards evolve, without re-architecting the platform.",
+    },
+    {
+      title: "One shared fabric",
+      body: "Human and agent identity run on the same core — one audit trail, one policy language, one place to look.",
+    },
+  ],
+} as const;
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const RING_COLORS = ["var(--human)", "var(--agent)", "var(--verify)"];

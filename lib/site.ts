@@ -1,10 +1,20 @@
 /**
  * Site-wide *structure* — the things more than one component has to agree on:
- * the route tree, the offices, the socials, the contact address.
+ * the route tree, the products, the offices, the socials, the contact address.
  *
- * Page prose does not live here. Each section owns the words it renders, so a
- * copy change happens in the component you are already looking at rather than
- * in a table three files away.
+ * Page prose does not live here, and there is no longer anywhere else it
+ * could: every section now declares the words it renders at the top of the
+ * file that renders them, so a copy change happens in the component you are
+ * already looking at rather than in a table three directories away.
+ *
+ * What is left is the handful of values that would otherwise have to be typed
+ * into four components and kept in step by hand — the nav tree the header and
+ * the footer both build themselves out of, the contact address, the offices.
+ * Those are structure rather than copy: duplicating them does not give each
+ * component ownership of its own words, it gives the site four chances to
+ * disagree with itself about where /platform is. It sits in lib/ beside
+ * lib/seo.ts, which already holds the site's name and canonical URL for the
+ * same reason.
  */
 
 export const CONTACT_EMAIL = "connect@fidar.ai";

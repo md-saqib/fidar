@@ -43,10 +43,15 @@ Nothing is required; the site builds with all of it unset. See
 
 ## Content
 
-All copy is the client's, kept verbatim. **Prose lives in the component that renders it**, so a copy
-change happens in the file you are already looking at. [content/](content/) holds only what more than
-one component has to agree on — `content/site.ts` for the route tree, offices, socials and the
-footer.
+All copy is the client's, kept verbatim. **Prose lives in the component that renders it** — declared
+at the top of the file, above the component — so a copy change happens in the file you are already
+looking at. There is no content directory and nothing is fetched from one.
+
+The exception is structure rather than prose: [lib/site.ts](lib/site.ts) holds the route tree, the
+products, the offices, the socials and the contact address, because the header and the footer build
+themselves out of the same nav and duplicating it would only give the site four chances to disagree
+with itself about where `/platform` is. It sits beside [lib/seo.ts](lib/seo.ts), which holds the
+site name and canonical URL for the same reason.
 
 The client's static mock is kept untouched in [client-mock/](client-mock/) as the source of record.
 It is outside `app/`, so it never enters the build; the Pages workflow copies it to `/original/` so
@@ -68,25 +73,48 @@ Platform dropdown inside the menu.
 ## Design system
 
 Defined once as custom properties in [app/globals.css](app/globals.css) and exposed to Tailwind
-through `@theme inline`. There is **one palette and no theme switch** — a toggle doubled every colour
-decision and bought nothing, and the hero cannot follow a theme in any case.
+through `@theme inline`. There are **two themes and every surface follows them**. The switch is in
+the header; `data-theme` on `<html>` is the source of truth, written before first paint by a blocking
+inline script in [app/layout.tsx](app/layout.tsx) so a dark visitor never sees a white frame.
+
+**The site opens dark.** A stored choice always wins, and failing that it is `DEFAULT_THEME` in
+[lib/theme.ts](lib/theme.ts) — the OS preference is not consulted, because dark is the state this
+design was drawn in. `dark:` in Tailwind is pointed at our own attribute rather than at
+`prefers-color-scheme`, for the same reason.
 
 Everything derives from the client's ramp, `--brand-1` … `--brand-5`
 (`#8870FF → #E52F75`), composed as `--brand-gradient` and available solid as `--brand` (`#E52F75`).
 The five stops are exposed individually because an SVG `<linearGradient>` cannot read a CSS gradient,
 only the colours in it.
 
-- **Paper** is the default surface: canvas `#fbfafd`, ink `#0d0b1a`. The neutrals are violet-tinted
+- **Paper** is the light surface: canvas `#fbfafd`, ink `#0d0b1a`. The neutrals are violet-tinted
   rather than grey, so ink belongs to the gradient's family instead of sitting next to it.
-- **`--stage`** (`#0a0612`) is the one dark surface, used where the hero video plays. It is not a
-  theme — it is a surface, with its own `--stage-ink` / `--stage-line` tokens beside it.
+- **`--stage`** (`#0a0612`) is the deep feature surface — the hero, the plane instrument, the
+  interior heroes — with its own `--stage-ink` / `--stage-line` tokens beside it. Dark mode's page
+  canvas sits deliberately *above* it (`#100a1c`) so those sections keep an edge.
+- **`.stage-surface`** is how a section takes it: the stage in dark, plain paper in light.
+  `.on-stage` is the older, unconditional form — dark whatever the page is doing — and nothing needs
+  it any more.
+- **`--room-rgb`, `--room-line`, `--wash-1/2`** are what a feature section lights and rules itself
+  with: the ground its scrims fade, the hairline its grids are drawn in, and how much of the ramp
+  the room is lit by. All three flip, which is what lets the hero and the instrument keep their
+  composition on both surfaces.
 - **`--human` and `--agent`** are the ramp's two ends, so the logo, the loader and every gradient on
-  the site are visibly one palette.
+  the site are visibly one palette. The ramp itself does not change between themes.
 
 A section marked `data-dark-stage` re-themes the header over it: [components/Nav.tsx](components/Nav.tsx)
-maps the page tokens onto the stage tokens for as long as the bar is overhead. Note that it also
-re-declares `text-ink` on itself — `color` inherits as a *resolved* value, so a token override alone
-leaves inherited text painted in the old palette.
+maps the page tokens onto the stage tokens for as long as the bar is overhead. Which sections carry
+it now depends on the theme — in dark it is the hero and the plane instrument; in light it is only
+the hero's *video frame*, because the footage is graded for near-black whatever the theme says while
+the room around it is not. Note that the header also re-declares `text-ink` on itself — `color`
+inherits as a *resolved* value, so a token override alone leaves inherited text painted in the old
+palette.
+
+The one thing CSS cannot reach is the WebGL instrument, whose palette is compiled into shaders. It
+reads the theme in JS and rebuilds; on paper every material switches from additive blending to
+normal, and the gain each fragment shader already computes drives *alpha* instead of brightness — so
+what made the object brighter in a dark room makes it denser on a white one. See `SHIP` in
+[components/home/PlaneInstrumentGL.tsx](components/home/PlaneInstrumentGL.tsx).
 
 Type is Space Grotesk (display), IBM Plex Sans (body) and IBM Plex Mono (labels and counters), all
 self-hosted at build time via `next/font/google`. The scale lives in the same file as `--text-hero`,

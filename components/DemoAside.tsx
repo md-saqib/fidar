@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { CONTACT_EMAIL, OFFICES } from "@/content/site";
+import { CONTACT_EMAIL, OFFICES } from "@/lib/site";
 import DepthCard from "./motion/DepthCard";
 import { Eyebrow } from "./ui";
 

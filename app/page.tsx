@@ -1,8 +1,21 @@
 import Hero from "@/components/home/Hero";
 import Planes from "@/components/home/Planes";
 import PageClosing from "@/components/PageClosing";
-import { HOME_CLOSING } from "@/content/home";
 import { pageMetadata } from "@/lib/seo";
+
+/**
+ * The closing panel above the footer.
+ *
+ * Copy is the client's own, from the CTA layout they signed off on. The second
+ * action is worded as they wrote it — "Explore architecture", not the
+ * "Explore the architecture" that PageClosing falls back to elsewhere.
+ */
+const HOME_CLOSING = {
+  eyebrow: "Trust by design",
+  headline:
+    "The enterprise is becoming autonomous. Make sure it remains trustworthy.",
+  secondary: { label: "Explore architecture", href: "/platform" },
+} as const;
 
 export const metadata = pageMetadata({
   key: "home",

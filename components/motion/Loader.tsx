@@ -194,8 +194,17 @@ export default function Loader() {
           animate={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
           exit={{ clipPath: "inset(50% 0% 50% 0%)", opacity: 0 }}
           transition={{ duration: 0.85, ease: [0.76, 0, 0.24, 1] }}
-          className="loader-curtain fixed inset-0 z-[90] overflow-hidden"
-          style={{ background: "var(--stage)" }}
+          // It follows the theme. The curtain is the first thing a visitor
+          // sees and the page behind it is the second, so a curtain that is
+          // near-black in front of a paper page is a flash of the wrong site
+          // — which is the exact failure a boot curtain exists to prevent. It
+          // paints `--canvas` and everything in it is drawn from `--ink`,
+          // `--mute`, `--faint` and `--room-line`, so both readings are the
+          // same instrument in a different room. The blocking script in
+          // app/layout.tsx has already written `data-theme` by the time this
+          // paints, so there is no frame where it resolves to the wrong one.
+          className="loader-curtain fixed inset-0 z-[90] overflow-hidden text-ink"
+          style={{ background: "var(--canvas)" }}
         >
           {/* Without scripting nothing will ever take this down, so the markup
               removes it itself. */}
@@ -211,7 +220,14 @@ export default function Loader() {
           >
             <div
               className="h-full w-full"
-              style={{ background: "var(--brand-gradient)", borderRadius: "45%" }}
+              // `--bloom` knocks this right back on paper: at full strength a
+              // 110px blur of the ramp is the room's light in the dark and a
+              // saturated stain across the whole screen in the light.
+              style={{
+                background: "var(--brand-gradient)",
+                borderRadius: "45%",
+                opacity: "var(--bloom)",
+              }}
             />
           </motion.div>
 
@@ -220,7 +236,7 @@ export default function Loader() {
             className="pointer-events-none absolute inset-0 opacity-[0.14]"
             style={{
               backgroundImage:
-                "linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px)",
+                "linear-gradient(var(--room-line) 1px, transparent 1px), linear-gradient(90deg, var(--room-line) 1px, transparent 1px)",
               backgroundSize: "64px 64px",
               maskImage: "radial-gradient(60% 55% at 50% 50%, black, transparent 80%)",
               WebkitMaskImage:
@@ -236,14 +252,14 @@ export default function Loader() {
               className="absolute inset-x-0 h-24"
               style={{
                 background:
-                  "linear-gradient(to bottom, transparent, rgba(255,255,255,0.05), transparent)",
+                  "linear-gradient(to bottom, transparent, var(--panel), transparent)",
               }}
             />
           </div>
 
           {/* ---- the content ---- */}
           <div className="relative flex h-full flex-col justify-between px-6 py-7 lg:px-10 lg:py-9">
-            <div className="flex items-start justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-white/45">
+            <div className="flex items-start justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-faint">
               <span>Fidar</span>
               <span>
                 <ScrambleText text="Trust fabric // boot" speed={26} />
@@ -272,14 +288,14 @@ export default function Loader() {
 
                 <g fill="none">
                   {/* the dial the arc runs in */}
-                  <circle cx="100" cy="100" r="78" stroke="rgba(255,255,255,0.09)" strokeWidth="1" />
+                  <circle cx="100" cy="100" r="78" stroke="var(--line)" strokeWidth="1" />
 
                   {/* ticks, as one dashed ring rather than sixty elements */}
                   <motion.circle
                     cx="100"
                     cy="100"
                     r="92"
-                    stroke="rgba(255,255,255,0.16)"
+                    stroke="var(--line-2)"
                     strokeWidth="4"
                     strokeDasharray="1 11"
                     animate={{ rotate: 360 }}
@@ -317,7 +333,7 @@ export default function Loader() {
                     cx="100"
                     cy="100"
                     r="46"
-                    stroke="rgba(255,255,255,0.1)"
+                    stroke="var(--line)"
                     strokeWidth="1"
                     strokeDasharray="2 8"
                     animate={{ rotate: -360 }}
@@ -344,17 +360,17 @@ export default function Loader() {
             {/* ---- the readout ---- */}
             <div>
               <div className="flex items-end justify-between gap-6">
-                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/70">
+                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-mute">
                   {/* keyed, so each new phase decodes itself rather than
                       swapping in as finished text */}
                   <ScrambleText key={phase.label} text={phase.label} speed={16} />
                 </p>
-                <p className="font-display text-[clamp(2.5rem,9vw,5rem)] leading-[0.82] tracking-[-0.045em] tabular-nums text-white">
+                <p className="font-display text-[clamp(2.5rem,9vw,5rem)] leading-[0.82] tracking-[-0.045em] tabular-nums text-ink">
                   {String(count).padStart(3, "0")}
                 </p>
               </div>
 
-              <div className="mt-4 h-px w-full overflow-hidden bg-white/12">
+              <div className="mt-4 h-px w-full overflow-hidden bg-line">
                 <motion.div
                   className="h-full w-full origin-left"
                   style={{

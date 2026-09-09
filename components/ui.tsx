@@ -45,12 +45,6 @@ type ButtonProps = {
   href: string;
   children: React.ReactNode;
   variant?: "primary" | "ghost";
-  /**
-   * Set on the dark stage (the hero). A ghost button is drawn from the ink and
-   * line tokens, which are near-black on paper — invisible there. Primary
-   * needs no such switch: the ramp reads on both surfaces.
-   */
-  onStage?: boolean;
   className?: string;
 };
 
@@ -67,18 +61,21 @@ export function Button({
   href,
   children,
   variant = "primary",
-  onStage = false,
   className = "",
 }: ButtonProps) {
   const base =
     "group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full px-7 py-3.5 text-sm font-medium transition-colors duration-300";
 
+  // A ghost button used to need an `onStage` flag to force white ink on the
+  // dark hero, because the hero was dark whatever the theme was. Every surface
+  // follows the theme now, so `--ink` and `--line-2` are already right
+  // wherever the button lands — including inside `.stage-surface`, which
+  // redefines both — and the flag was the last place a second palette could
+  // have been written by hand.
   const styles =
     variant === "primary"
       ? "btn-brand"
-      : onStage
-        ? "border border-white/25 text-white hover:border-white/60"
-        : "border border-line-2 text-ink hover:border-ink/50";
+      : "border border-line-2 text-ink hover:border-ink/50";
 
   const inner = (
     <>

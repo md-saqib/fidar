@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
-import { PRODUCTS } from "@/content/site";
+import { PRODUCTS } from "@/lib/site";
 import Reveal from "../motion/Reveal";
 import { Eyebrow, Shell } from "../ui";
 

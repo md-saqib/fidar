@@ -2,8 +2,14 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
-import { INTERESTS } from "@/content/pages";
 import { CONTACT_EMAIL, submitDemo, type DemoRequest } from "@/lib/submitDemo";
+
+const INTERESTS = [
+  "Identi5 — Human Identity & Governance",
+  "Agenti5 — Agentic Identity & Governance",
+  "Authi5 — Phishing-Resistant Authentication",
+  "The full trust fabric",
+] as const;
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 

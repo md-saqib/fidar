@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import NotFoundArt from "@/components/NotFound";
-import { NAV_LINKS } from "@/content/site";
+import { NAV_LINKS } from "@/lib/site";
 import { Button, Eyebrow, Shell } from "@/components/ui";
 
 export const metadata: Metadata = {

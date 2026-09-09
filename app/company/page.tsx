@@ -4,8 +4,23 @@ import Offices from "@/components/company/Offices";
 import Story from "@/components/company/Story";
 import PageClosing from "@/components/PageClosing";
 import PageHero from "@/components/PageHero";
-import { COMPANY_CLOSING, COMPANY_HERO } from "@/content/pages";
 import { pageMetadata } from "@/lib/seo";
+
+const COMPANY_HERO = {
+  breadcrumb: [{ label: "Home", href: "/" }, { label: "Company" }],
+  eyebrow: "Company",
+  headline: "Built for a world where machines can act.",
+  sub: "Fidar was founded by fraud and security professionals who saw a fundamental shift coming: identity was no longer going to be only about people.",
+  ctas: [
+    { label: "Book a Demo", href: "/book-a-demo", variant: "primary" as const },
+    { label: "Careers & Partnerships", href: "mailto:connect@fidar.ai", variant: "ghost" as const },
+  ],
+};
+
+const COMPANY_CLOSING = {
+  eyebrow: "Book a Demo",
+  headline: "Let's build the trust fabric for your enterprise.",
+} as const;
 
 export const metadata = pageMetadata({
   key: "company",

@@ -1,7 +1,6 @@
 "use client";
 
 import { AnimatePresence, motion, type MotionValue } from "motion/react";
-import { VALUES } from "@/content/pages";
 import { usePinnedMotion } from "@/lib/useMediaQuery";
 import useStageIndex from "@/lib/useStageIndex";
 import Aurora from "../motion/Aurora";
@@ -10,6 +9,19 @@ import Reveal from "../motion/Reveal";
 import ScrollRail from "../motion/ScrollRail";
 import SplitText from "../motion/SplitText";
 import { Eyebrow, Shell } from "../ui";
+
+const VALUES = {
+  eyebrow: "What We Believe",
+  headline: "The Fidar manifesto.",
+  items: [
+    { num: "01", title: "Trust should never be assumed", body: "Every identity should be known before it's trusted." },
+    { num: "02", title: "Every credential should be protected", body: "Shared secrets are a liability the moment they're created." },
+    { num: "03", title: "Every permission should have a purpose", body: "Access without a reason is access waiting to be misused." },
+    { num: "04", title: "Every AI agent should have an identity", body: "No anonymous agents. No unowned agents." },
+    { num: "05", title: "Every autonomous action should be attributable", body: "If a system acted, someone should be able to prove who authorized it." },
+    { num: "06", title: "Every decision should be auditable", body: "Systems should be designed to trust — by design, not by exception." },
+  ],
+} as const;
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const ITEMS = VALUES.items;
