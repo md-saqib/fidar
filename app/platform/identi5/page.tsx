@@ -79,12 +79,12 @@ const OPERATING_MODEL = {
       body: "Every grant carries the policy and the approval that produced it, so a review has something to review against.",
     },
     {
-      num: "PR",
+      num: "PA",
       title: "Privileged access",
       body: "Elevated rights treated as a state with an expiry rather than a permanent property of an account.",
     },
     {
-      num: "3P",
+      num: "VC",
       title: "Vendors and contractors",
       body: "Non-employee identities governed on the same plane, with the time bounds their engagements already have.",
     },

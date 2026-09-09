@@ -184,7 +184,8 @@ function StackStage({ progress }: { progress: MotionValue<number> }) {
 
         <div
           aria-hidden
-          className="relative mx-auto aspect-square w-full max-w-[30rem]"
+          // the plates stack upward along +Z, so the whole scene is nudged down to sit centred
+          className="relative mx-auto aspect-square w-full max-w-[30rem] translate-y-[8%]"
           style={{ perspective: "1300px" }}
         >
           <div

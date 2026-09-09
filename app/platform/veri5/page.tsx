@@ -57,12 +57,12 @@ const DEFENCE = {
       body: "Cryptographically bind the user, trusted device and verified application into one authenticated interaction.",
     },
     {
-      num: "DB",
+      num: "DI",
       title: "Device integrity",
       body: "Detect rooted, jailbroken, malware-compromised or otherwise untrusted devices before authentication succeeds.",
     },
     {
-      num: "BB",
+      num: "BI",
       title: "Behavioral intelligence",
       body: "Use touch, keystroke and navigation patterns to identify abnormal or non-human behavior in real time.",
     },
