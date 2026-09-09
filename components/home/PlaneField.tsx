@@ -3,28 +3,6 @@
 import { useEffect, useRef } from "react";
 import { useTheme } from "@/lib/useTheme";
 
-/**
- * The room the section is read in: one full-frame fragment shader, and nothing
- * else.
- *
- * Deliberately flat. There is no geometry here, no camera and no library — a
- * single quad covering the canvas and one shader deciding the colour of every
- * pixel on it. That is the whole point: what this section needed was ground
- * for the drawing to sit on, and every attempt to make that ground an *object*
- * produced a tangle competing with the figure in front of it.
- *
- * What it does is drift. Four soft fields of brand colour move on their own
- * slow clocks, one of them carrying the plane currently being read, so the
- * room changes hue as the section is scrolled without anything in it appearing
- * to move. Underneath is a fine ruled grid, faded away from the centre, which
- * gives the wash something to be measured against — a lit surface rather than
- * a gradient.
- *
- * It costs one draw call and no allocations per frame, it stops the moment it
- * leaves the viewport, and a reduced-motion visitor gets a single still frame
- * of exactly the same image.
- */
-
 const VERT = /* glsl */ `
   attribute vec2 aPos;
   varying vec2 vUv;
@@ -59,10 +37,6 @@ const FRAG = /* glsl */ `
 
     float t = uTime;
 
-    // Four fields on incommensurable periods, so the room never repeats a
-    // state you have already seen. The accent one is bound to the reading
-    // position rather than to the clock, which is what makes the room belong
-    // to the plane being read instead of merely being pretty behind it.
     float f1 = field(p, vec2(ar * (0.24 + 0.05 * sin(t * 0.11)), 0.30 + 0.04 * cos(t * 0.09)), 0.62);
     float f2 = field(p, vec2(ar * (0.78 + 0.04 * cos(t * 0.07)), 0.68 + 0.05 * sin(t * 0.13)), 0.70);
     float f3 = field(p, vec2(ar * (0.52 + 0.07 * sin(t * 0.05)), 0.14 + 0.03 * cos(t * 0.10)), 0.48);
@@ -71,10 +45,6 @@ const FRAG = /* glsl */ `
     vec3 col = uA * f1 + uB * f2 + uA * f3 * 0.6 + uAccent * fa * 1.15;
     float a = (f1 * 0.5 + f2 * 0.5 + f3 * 0.3 + fa * 0.75);
 
-    // ---- the ruled ground ----
-    // A grid this faint is not decoration: it is what stops the wash reading
-    // as a blurred photograph. It is scaled in pixels rather than in uv, so it
-    // stays the same physical size at every viewport.
     vec2 g = vUv * uRes / 132.0;
     vec2 gd = abs(fract(g) - 0.5) / fwidth(g);
     float grid = 1.0 - min(min(gd.x, gd.y), 1.0);
@@ -82,11 +52,11 @@ const FRAG = /* glsl */ `
     a += grid * 0.055 * vignette;
     col += uA * grid * 0.04 * vignette;
 
-    // On paper the same wash has to be a stain rather than a light, so it is
-    // carried at roughly a third of the strength and never allowed to darken
-    // past the page.
-    a *= mix(0.5, 0.34, uPaper);
-    gl_FragColor = vec4(col, clamp(a, 0.0, 1.0));
+    // the fields sum well past 1, and clamping per channel turns violet into white
+    col /= max(1.0, max(col.r, max(col.g, col.b)));
+
+    a *= mix(0.34, 0.26, uPaper);
+    gl_FragColor = vec4(col, clamp(a, 0.0, 0.5));
   }
 `;
 
@@ -137,9 +107,6 @@ export default function PlaneField({
     });
     if (!gl) return;
 
-    // `fwidth` is an extension in WebGL 1, and the grid is drawn with it. Its
-    // absence is not fatal — the shader still compiles and the grid simply
-    // aliases — so it is asked for and not checked.
     gl.getExtension("OES_standard_derivatives");
 
     const vs = compile(gl, gl.VERTEX_SHADER, VERT);
@@ -210,8 +177,6 @@ export default function PlaneField({
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // eased rather than snapped, so the room changes hue over the handover
-    // instead of at it
     const tint: [number, number, number] = [...ramp[0]];
     let depth = 0;
     let raf = 0;
@@ -226,6 +191,9 @@ export default function PlaneField({
       gl.uniform3fv(u.accent, tint);
       gl.uniform1f(u.depth, depth);
       gl.uniform1f(u.time, reduced ? 8 : (now - start) / 1000);
+      // the buffer is never implicitly cleared, so the wash would accumulate to opaque
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
 
@@ -259,10 +227,6 @@ export default function PlaneField({
       gl.deleteShader(fs);
       gl.getExtension("WEBGL_lose_context")?.loseContext();
     };
-    // Rebuilt on a theme change, because the wash's strength is compiled into
-    // the draw rather than read from a variable. Scroll and selection reach
-    // the loop through refs, so neither costs a render.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paper, progressRef]);
 
   return <canvas ref={hostRef} aria-hidden className={className} />;

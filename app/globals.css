@@ -1,12 +1,5 @@
 @import "tailwindcss";
 
-/* ============================================================
-   FIDAR — design system
-   Two threads (human / agent) woven into one cryptographic
-   fabric. Light and dark are both first-class: every colour is
-   a token, and only the token values change between them.
-   ============================================================ */
-
 @theme inline {
   --color-canvas: var(--canvas);
   --color-canvas-2: var(--canvas-2);
@@ -24,69 +17,23 @@
   --color-brand: var(--brand);
   --color-stage: var(--stage);
 
-  --font-display: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
-  /* Type scale.
-     Deliberately restrained: every section has to sit inside one viewport
-     without being cut, and an oversized display face is what pushes content
-     off the bottom of the screen first. The hero tops out at 80px, not 168. */
   --text-hero: clamp(2.25rem, 5.2vw, 4.5rem);
   --text-display: clamp(1.875rem, 3.6vw, 3rem);
   --text-head: clamp(1.625rem, 2.9vw, 2.5rem);
   --text-sub: clamp(1.0625rem, 1.5vw, 1.25rem);
 }
 
-/* ============================================================
-   The palette
-
-   Two themes, switched on `data-theme` on <html> — see components/ThemeToggle
-   and the inline script in app/layout.tsx that sets it before first paint.
-   Light is the default and the one every value below is written for; dark
-   redefines the surface and text tokens underneath and nothing else.
-
-   Everything derives from the ramp, which does not change between themes: it
-   is the client's colour and it reads on both. Neutrals are violet-tinted
-   rather than grey, so ink belongs to the same family as the gradient instead
-   of sitting next to it.
-
-   Every surface flips, including the two that used to be exempt:
-
-   - The hero. The footage is graded for near-black, but the footage is not the
-     surface — it is a panel *on* the surface, and in light the room around it
-     is paper with the shot sitting in it like a plate. It only takes the whole
-     screen once the copy has cleared, so nothing has to read over it.
-   - The four-plane instrument. Additive light on paper is invisible, so on the
-     light theme the same shaders ship the same value as pigment instead: what
-     made the object brighter in a dark room makes it *denser* on a white one.
-     See `uPaper` in components/home/PlaneInstrumentGL.tsx.
-
-   Two classes carry a feature surface, and the difference between them is the
-   whole point:
-
-   - `.stage-surface` follows the theme — the stage in dark, paper in light.
-     This is what the hero, the plane instrument and the interior heroes use.
-   - `.on-stage` is dark whatever the page is doing. Kept for anything that is
-     genuinely a dark room rather than a themed one; nothing on the homepage
-     needs it any more.
-   ============================================================ */
-
-/* `dark:` keys off our own attribute rather than the OS preference, because
-   the toggle has to be able to disagree with the OS. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 :root {
-  /* ---- the ramp ----
-     The client's signature sweep, violet through magenta to rose. The five
-     stops are exposed individually because an SVG <linearGradient> cannot read
-     a CSS gradient — only the colours in it. */
   --brand-1: #8870ff;
   --brand-2: #a95cff;
   --brand-3: #d34deb;
   --brand-4: #e43cbb;
   --brand-5: #e52f75;
-  /* the primary: the last stop, for anywhere one colour has to stand in for
-     the whole sweep — focus rings, single-colour marks, status dots */
   --brand: #e52f75;
   --brand-gradient: linear-gradient(
     90deg,
@@ -110,11 +57,6 @@
   --mute: #56526e;
   --faint: #8b87a3;
 
-  /* ---- the dark stage ----
-     The one surface that is not paper: the hero the video plays on. A violet
-     black rather than a neutral one, so the ramp's glows sit in it rather than
-     on it. Its own on-stage text tokens live beside it because the header
-     borrows them while it is overhead (see OVER_DARK in components/Nav.tsx). */
   --stage: #0a0612;
   --stage-2: #120c1e;
   --stage-ink: #f6f4fb;
@@ -123,9 +65,6 @@
   --stage-line: rgba(246, 244, 251, 0.12);
   --stage-line-2: rgba(246, 244, 251, 0.22);
 
-  /* ---- accents ----
-     The two threads are the ends of the ramp, so the logo, the loader and
-     every gradient on the site are visibly one palette. */
   --human: var(--brand-1);
   --agent: var(--brand-5);
   --verify: #12a074;
@@ -135,27 +74,10 @@
   --agent-soft: color-mix(in srgb, var(--agent) 12%, transparent);
   --brand-soft: color-mix(in srgb, var(--brand) 14%, transparent);
 
-  /* ---- the room ----
-     What a feature section needs in order to lay ground under its own type
-     and light under its own object, stated as tokens because both values
-     change with the theme and neither is a surface colour.
-
-     `--room-rgb` is `--canvas` as bare channels: the scrims over the hero and
-     the instrument are multi-stop gradients that fade a ground to nothing, and
-     a gradient cannot fade a colour to transparent without saying that colour
-     several times at several alphas. `--room-line` is the hairline those
-     sections rule their grids and graticules with — ink on paper, light in the
-     dark. `--wash-*` is how much of the ramp the room is lit by: a wash that
-     reads as light in a dark room reads as a stain on a white one, so the
-     light theme takes roughly half. */
   --room-rgb: 251, 250, 253;
   --room-line: rgba(13, 11, 26, 0.42);
   --wash-1: 15%;
   --wash-2: 11%;
-  /* `--bloom` is the one that is not a colour: it scales anything drawn as
-     *light* rather than as a surface — the loader's glow, a lit halo. A blur
-     that reads as a lamp in a dark room reads as a stain on paper however you
-     tint it, so on light it is turned right down rather than recoloured. */
   --bloom: 0.2;
 
   /* grain reads as ink on paper */
@@ -166,18 +88,6 @@
   color-scheme: light;
 }
 
-/* ---------- dark ----------
-   Surfaces and text only. The ramp, the type scale and every accent above are
-   shared, so a colour decision is still made once.
-
-   The canvas sits deliberately *above* `--stage` rather than equal to it. The
-   stage is a feature surface — the hero, the instrument, the footer — and if
-   the page went all the way down to it those sections would dissolve into the
-   body and the site would lose its one structural contrast in dark mode. A few
-   points of lift is enough to keep the edge readable.
-
-   Neutrals are the stage's own text tokens, so a `text-mute` reads identically
-   whether it is on the dark page or on a section that is dark by itself. */
 :root[data-theme="dark"] {
   --canvas: #100a1c;
   --canvas-2: #171029;
@@ -196,8 +106,6 @@
   --wash-2: 24%;
   --bloom: 1;
 
-  /* Ink on paper is grain that *darkens*; on a dark page the same layer has to
-     lighten or it is a no-op, so the blend flips with the surface. */
   --grain-blend: screen;
   --grain-opacity: 0.045;
   --vignette: rgba(0, 0, 0, 0.34);
@@ -237,9 +145,6 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* ---------- focus ----------
-   Motion-heavy pages hide a default outline behind transformed layers, so
-   focus is drawn as a ring with an offset that survives a tilt. */
 :focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 3px;
@@ -248,11 +153,6 @@ html.lenis body {
 
 /* ---------- type helpers ---------- */
 
-/* Gradient headline wash. The glyphs are painted from this element's
-   background box, so anything outside it is never drawn — headlines here run
-   at leading below 1, which puts that box above the font's descent and lops
-   the tail off a g or y. Pad past the descent and pull the same amount back,
-   so the descender gets painted and line spacing is unchanged. */
 .thread-text {
   background: linear-gradient(100deg, var(--human) 0%, var(--agent) 100%);
   -webkit-background-clip: text;
@@ -262,9 +162,6 @@ html.lenis body {
   margin-bottom: -0.2em;
 }
 
-/* The brand sweep painted through a headline. Same descender guard as above.
-   `inline-block` matters: on an inline span the background box is split per
-   line fragment and the ramp restarts on every wrap. */
 .brand-text {
   display: inline-block;
   background: var(--brand-gradient);
@@ -275,9 +172,6 @@ html.lenis body {
   margin-bottom: -0.2em;
 }
 
-/* A one-pixel brand edge on a rounded panel. Border-image cannot follow a
-   border-radius, so the gradient is drawn as a padded background and the
-   centre is punched out with a two-layer mask. */
 .brand-edge {
   position: relative;
 }
@@ -299,12 +193,6 @@ html.lenis body {
   pointer-events: none;
 }
 
-/* ---------- the primary action ----------
-   The ramp itself, laid down at over twice the button's width so hovering
-   slides the gradient across rather than cross-fading to a second colour.
-   Written here rather than as utilities because `background-position` has to
-   animate against a gradient held in a custom property, which no arbitrary
-   Tailwind pair expresses cleanly. */
 .btn-brand {
   background-image: var(--brand-gradient);
   background-size: 220% 100%;
@@ -329,9 +217,6 @@ html.lenis body {
   );
 }
 
-/* ---------- grain + vignette ----------
-   See components/motion/Grain.tsx. Pure CSS over an inlined SVG turbulence,
-   so the film grain costs one composited layer and no script. */
 .grain-layer {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
   mix-blend-mode: var(--grain-blend);
@@ -377,13 +262,6 @@ html.lenis body {
   animation: float-slow 8s ease-in-out infinite;
 }
 
-/* ---------- 3D card depth ----------
-   See components/motion/DepthCard.tsx. The card itself owns the perspective
-   and the tilt; this pushes anything marked `data-depth` further along Z than
-   the surface it sits on, so the content parallaxes against its own card
-   instead of riding it flat. Kept as plain CSS because the equivalent stacked
-   arbitrary variant (group-hover + descendant) compiles to a selector whose
-   order Tailwind does not guarantee. */
 .depth-layer {
   transform-style: preserve-3d;
 }
@@ -398,9 +276,6 @@ html.lenis body {
   transform: translateZ(46px);
 }
 
-/* ---------- scanning sweep ----------
-   A single band of light travelling down a panel. Used by the trust centre,
-   where the point is that the architecture is being *checked*, not decorated. */
 @keyframes scan-down {
   0% {
     transform: translateY(-110%);
@@ -413,9 +288,6 @@ html.lenis body {
   animation: scan-down 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-/* Slow rotation for the orbital rings on the platform core. Two speeds and a
-   reverse give the rings enough differential to read as separate orbits
-   rather than one rigid object. */
 @keyframes spin-slow {
   to {
     transform: rotate(360deg);
@@ -428,18 +300,6 @@ html.lenis body {
   animation: spin-slow 34s linear infinite reverse;
 }
 
-/* ---------- the dark stage, as a surface ----------
-   Put `on-stage` on any section that sits on the dark surface and everything
-   inside it works unchanged: Eyebrow, ArrowLink, every `text-mute` and
-   `border-line` in the codebase resolves against the stage set instead of the
-   paper set. The alternative is hardcoding `text-white/60` at every call site,
-   which is how a second, undocumented palette gets born.
-
-   `color` is re-declared here for the same reason components/Nav.tsx does it:
-   colour inherits as a *resolved* value, so redefining `--ink` alone leaves
-   inherited text still painted in the palette it was resolved under. */
-/* The stage tokens, factored out so `.on-stage` and the dark half of
-   `.stage-surface` cannot drift apart. */
 .on-stage,
 :root[data-theme="dark"] .stage-surface {
   --canvas: var(--stage);
@@ -456,35 +316,11 @@ html.lenis body {
   color: var(--ink);
 }
 
-/* ---------- the feature surface ----------
-   A section that is the deep stage in dark and paper in light, rather than one
-   that is dark in both. The dark half is the block above; this is the light
-   half, and it is deliberately nothing but the page's own tokens — a feature
-   section in light mode is not a second palette, it is the same paper with an
-   object on it.
-
-   `color` is re-declared for the same reason `.on-stage` does it: colour
-   inherits as a resolved value, so a section that redefines `--ink` under text
-   that already resolved it elsewhere would leave that text painted in the old
-   palette. */
 .stage-surface {
   background: var(--canvas);
   color: var(--ink);
 }
 
-/* ---------- the boot curtain ----------
-   See components/motion/Loader.tsx. It is rendered server-side, open, in the
-   first HTML — otherwise the browser paints the hero and the curtain drops over
-   it a frame later, which is the one thing a curtain must not do. Everything
-   here exists because that decision moves two responsibilities into CSS.
-
-   First: a reduced-motion visitor must never see it at all, and hiding it from
-   an effect would be a frame too late. Second: it must be able to leave without
-   JavaScript. `<noscript>` in the component covers scripting turned off; this
-   covers the nastier case where scripting is on but hydration never completes,
-   which would otherwise leave a readable static page sealed behind a panel. The
-   delay is far longer than the loader's own cap, so on any healthy load the
-   element is long gone before this could fire. */
 @keyframes loader-failsafe {
   to {
     opacity: 0;
@@ -495,10 +331,6 @@ html.lenis body {
   animation: loader-failsafe 0.5s linear 12s forwards;
 }
 
-/* ---------- glass sheen ----------
-   A single band of light crossing the hero's video frame. It runs on the
-   frame, not the video, so it reads as a reflection on the glass in front of
-   the footage rather than as something happening inside it. */
 @keyframes sheen-sweep {
   0% {
     transform: translateX(-120%) skewX(-18deg);
@@ -539,9 +371,6 @@ html.lenis body {
   animation: pulse-ring 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
-/* ---------- reduced motion ----------
-   Every JS primitive checks useReducedMotion() as well; this is the backstop
-   for anything driven purely by CSS. */
 @media (prefers-reduced-motion: reduce) {
   /* before paint, rather than from the effect that also removes it */
   .loader-curtain {
@@ -557,19 +386,81 @@ html.lenis body {
     scroll-behavior: auto !important;
   }
 
-  /* the depth lift is a transform, not an animation, so the blanket rule
-     above would leave it snapping instead of removing it */
   .group:hover .depth-layer [data-depth] {
     transform: none;
   }
 }
 
-/* Hide the native cursor only where the custom one actually renders — a
-   coarse pointer or a reduced-motion user never gets the replacement, and
-   must keep the real one. */
 @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
   html.has-cursor,
   html.has-cursor * {
     cursor: none;
+  }
+}
+
+@keyframes mark-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes mark-spin-rev {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes mark-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+@keyframes mark-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3) rotate(0deg);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+  75% {
+    opacity: 0.15;
+    transform: scale(0.6) rotate(75deg);
+  }
+}
+
+.mark-layer {
+  transform-box: view-box;
+  transform-origin: 50px 50px;
+}
+.mark-spin {
+  animation: mark-spin 30s linear infinite;
+}
+.mark-spin-rev {
+  animation: mark-spin-rev 42s linear infinite;
+}
+.mark-pulse {
+  animation: mark-pulse 6s ease-in-out infinite;
+}
+
+/* sparkles scale about themselves, so these want the fill box, not the viewBox */
+.mark-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mark-twinkle 5s ease-in-out infinite;
+}
+
+.flow-rail {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 1024px) {
+  .flow-rail {
+    grid-template-columns: repeat(var(--flow-n, 1), minmax(0, 1fr));
   }
 }

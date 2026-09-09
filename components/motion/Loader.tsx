@@ -19,11 +19,6 @@ const CAP_MS = 9000;
 /** below this the curtain flashes rather than reads, even on a warm cache */
 const MIN_MS = 1400;
 
-/**
- * What the status line says, and from what point. The wording is the boot
- * sequence of the thing the site is selling — a trust fabric coming up — not
- * generic loading chatter.
- */
 const PHASES = [
   { at: 0, label: "Initialising trust fabric" },
   { at: 26, label: "Loading cryptographic core" },
@@ -32,47 +27,11 @@ const PHASES = [
   { at: 100, label: "Ready" },
 ] as const;
 
-/**
- * The boot curtain.
- *
- * It holds the page until the things that would otherwise arrive *visibly
- * late* have arrived: the webfonts, and the hero video. Those are the two that
- * ruin a first impression — text reflowing under the reader, and a black
- * rectangle where the hero should be — so the curtain outlasts both.
- *
- * The counter is honest about that. It climbs to 90 under its own steam and
- * then stops, and the last ten points are spent by the real signals landing.
- * The status line reads out which stage it is on, so the wait is legible
- * rather than a spinner.
- *
- * Three guards, because a curtain that gets any of them wrong is worse than no
- * curtain at all:
- *
- *   CAP_MS   a stalled asset must cost a few seconds, not the whole site
- *   MIN_MS   on a warm cache the whole thing resolves instantly, and a curtain
- *            that flashes for 200ms reads as a glitch
- *   no video the interior routes have no hero footage to wait for, so the
- *            gate is skipped rather than waiting out the cap on every one
- *
- * It is skipped entirely under reduced motion, where it is pure ceremony.
- *
- * It renders **open**, on the server, in the very first HTML. It used to start
- * hidden and raise itself in an effect, which meant the browser painted the
- * hero — video frame and all — and only then dropped the curtain over it. The
- * flash of the thing you are covering is the one thing a curtain must not do,
- * and no amount of effect-ordering fixes it: an effect is by definition after a
- * paint. The trade is that the markup must be able to get rid of the curtain
- * without JavaScript, which `.loader-curtain` in globals.css handles.
- */
 export default function Loader() {
   const reduced = useReducedMotion();
-  // Starts *open*, and identically so on the server and the first client
-  // render — no environmental reads during render, so nothing to desync.
   const [show, setShow] = useState(true);
   const [count, setCount] = useState(0);
 
-  // the same number as a motion value, so the rings can be driven from it
-  // without re-rendering the SVG sixty times a second
   const progress = useMotionValue(0);
   const countRef = useRef(0);
 
@@ -81,8 +40,6 @@ export default function Loader() {
   const railScaleX = useTransform(progress, [0, 100], [0, 1]);
 
   useEffect(() => {
-    // Reduced motion gets no curtain. CSS has already hidden it before paint
-    // (see `.loader-curtain`), so this is just tidying the tree up behind that.
     if (reduced) {
       setShow(false);
       markCurtainLifted();
@@ -125,9 +82,6 @@ export default function Loader() {
           window.setTimeout(() => {
             setShow(false);
             setScrollLocked(false, "loader");
-            // Released as the shutter starts opening, not after: the hero's
-            // reveal then plays *through* the opening slit rather than waiting
-            // for an empty stage.
             markCurtainLifted();
           }, 420);
         },
@@ -143,8 +97,6 @@ export default function Loader() {
       window.setTimeout(finish, Math.max(0, MIN_MS - waited));
     };
 
-    // Webfonts are the other thing that arrives visibly late — text reflowing
-    // under the reader is exactly what the curtain is for.
     if (typeof document.fonts?.ready?.then === "function") {
       document.fonts.ready.then(() => {
         fontsDone = true;
@@ -154,9 +106,6 @@ export default function Loader() {
       fontsDone = true;
     }
 
-    // Effects run after the DOM is committed for the whole tree, so if this
-    // route has a hero video its element already exists — its absence here is
-    // conclusive, not a race.
     let unsubscribe = () => {};
     if (document.querySelector("[data-hero-video]")) {
       unsubscribe = onHeroVideoReady(() => {
@@ -187,27 +136,13 @@ export default function Loader() {
       {show && (
         <motion.div
           key="loader"
-          // The exit is a viewport closing: the curtain clips to a slit at the
-          // horizon and goes, revealing the hero from top and bottom at once.
-          // A slide would just be a panel leaving; this reads as a shutter.
           initial={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
           animate={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
           exit={{ clipPath: "inset(50% 0% 50% 0%)", opacity: 0 }}
           transition={{ duration: 0.85, ease: [0.76, 0, 0.24, 1] }}
-          // It follows the theme. The curtain is the first thing a visitor
-          // sees and the page behind it is the second, so a curtain that is
-          // near-black in front of a paper page is a flash of the wrong site
-          // — which is the exact failure a boot curtain exists to prevent. It
-          // paints `--canvas` and everything in it is drawn from `--ink`,
-          // `--mute`, `--faint` and `--room-line`, so both readings are the
-          // same instrument in a different room. The blocking script in
-          // app/layout.tsx has already written `data-theme` by the time this
-          // paints, so there is no frame where it resolves to the wrong one.
           className="loader-curtain fixed inset-0 z-[90] overflow-hidden text-ink"
           style={{ background: "var(--canvas)" }}
         >
-          {/* Without scripting nothing will ever take this down, so the markup
-              removes it itself. */}
           <noscript>
             <style>{`.loader-curtain{display:none!important}`}</style>
           </noscript>
@@ -220,9 +155,6 @@ export default function Loader() {
           >
             <div
               className="h-full w-full"
-              // `--bloom` knocks this right back on paper: at full strength a
-              // 110px blur of the ramp is the room's light in the dark and a
-              // saturated stain across the whole screen in the light.
               style={{
                 background: "var(--brand-gradient)",
                 borderRadius: "45%",
@@ -266,10 +198,6 @@ export default function Loader() {
               </span>
             </div>
 
-            {/* ---- the core ----
-                Concentric rings around a progress arc that is literally the
-                number below it: `pathLength` is driven from the same motion
-                value, so the ring closes as the count fills. */}
             <div className="grid place-items-center">
               <svg
                 viewBox="0 0 200 200"
@@ -315,8 +243,6 @@ export default function Loader() {
                     style={{ pathLength: ringLength }}
                   />
 
-                  {/* the scanner: one bright arc, always moving, so the dial
-                      never looks frozen while a slow asset lands */}
                   <motion.circle
                     cx="100"
                     cy="100"
@@ -361,8 +287,6 @@ export default function Loader() {
             <div>
               <div className="flex items-end justify-between gap-6">
                 <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-mute">
-                  {/* keyed, so each new phase decodes itself rather than
-                      swapping in as finished text */}
                   <ScrambleText key={phase.label} text={phase.label} speed={16} />
                 </p>
                 <p className="font-display text-[clamp(2.5rem,9vw,5rem)] leading-[0.82] tracking-[-0.045em] tabular-nums text-ink">

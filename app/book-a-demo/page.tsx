@@ -32,8 +32,6 @@ export default function BookADemoPage() {
               <DemoForm />
             </Reveal>
 
-            {/* the aside is a client component in its own right — it carries
-                the depth surfaces and the staged "what happens next" rail */}
             <DemoAside />
           </div>
         </Shell>

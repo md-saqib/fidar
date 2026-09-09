@@ -8,18 +8,6 @@ import { Eyebrow, Shell } from "../ui";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-/**
- * The rail that sits at the foot of every product page.
- *
- * Its job is structural, not decorative: the four products are four planes of
- * one architecture, and a visitor who lands on Gatei5 from search has no other
- * way to learn that. The current plane keeps the brand ramp and the others are
- * links, so the rail doubles as a "you are here".
- *
- * The spine is an SVG stroke rather than a border so it can carry the brand
- * ramp and draw itself in: `pathLength` animates from 0 to 1 as the rail comes
- * into view, and the four plane markers sit on the line it leaves behind.
- */
 export default function PlaneSwitch({ current }: { current: string }) {
   const reduced = useReducedMotion();
 
@@ -36,9 +24,6 @@ export default function PlaneSwitch({ current }: { current: string }) {
           </h2>
         </Reveal>
 
-        {/* ---- the spine ----
-            Drawn left to right as the section arrives, so the four planes read
-            as points on one continuous core rather than four columns. */}
         <div className="relative mt-12">
           <svg
             aria-hidden
@@ -73,14 +58,8 @@ export default function PlaneSwitch({ current }: { current: string }) {
             {PRODUCTS.map((product, i) => {
               const active = product.label === current;
 
-              // The current plane must not be a link to the page you are on,
-              // so the two cases render different elements around identical
-              // content. A polymorphic `Row` component would type `href` as
-              // optional, which next/link rejects.
               const body = (
                 <>
-                  {/* the marker on the spine: the ramp on the current plane,
-                      a hollow ring on the rest */}
                   <span
                     aria-hidden
                     className="absolute -top-[5px] left-0 hidden h-2.5 w-2.5 rounded-full border border-line-2 bg-canvas transition-all duration-400 group-hover:border-transparent lg:left-6 lg:block"

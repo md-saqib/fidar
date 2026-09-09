@@ -19,14 +19,6 @@ const JOIN = [
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-/**
- * Careers and partners.
- *
- * Two panels that fill with the thread wash from the bottom edge on hover —
- * the same gesture the ghost button uses, scaled up to a whole surface. These
- * are the page's two outbound doors, so they behave like controls rather than
- * like the informational cards above them.
- */
 export default function Join() {
   const reduced = useReducedMotion();
 
@@ -52,8 +44,6 @@ export default function Join() {
                 lift={16}
                 className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-canvas-2 p-7 transition-colors duration-500 hover:border-line-2 lg:p-9"
               >
-                {/* the wash sweeps up from the bottom edge, exactly as on the
-                    ghost button */}
                 <span
                   aria-hidden
                   className="absolute inset-0 origin-bottom scale-y-0 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100"

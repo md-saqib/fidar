@@ -10,44 +10,51 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 type Item = { num: string; title: string; body: string };
 
-/**
- * The numbered set — six reasons, six beliefs, six standards.
- *
- * Four sections across three routes were each rebuilding the same flat tile
- * grid, so it lives here once and they all inherit the depth: every card is a
- * 3D surface with its own numeral set behind the copy, and the whole grid
- * assembles by tipping up from below rather than fading in place.
- *
- * The entrance rotates on X around a shared perspective, which is why the
- * cards read as one sheet lifting rather than as N independent boxes. The
- * accent walks the human→agent gradient across the set, so the grid is tied to
- * the same two threads as the rest of the site.
- */
+/** how many cards sit across at `lg`. Below that it is always one or two. */
+const COLS = {
+  2: "sm:grid-cols-2",
+  3: "sm:grid-cols-2 lg:grid-cols-3",
+  4: "sm:grid-cols-2 lg:grid-cols-4",
+} as const;
+
 export default function NumberedGrid({
   eyebrow,
   headline,
+  lead,
   items,
+  columns = 3,
   className = "",
 }: {
   eyebrow: string;
   headline: string;
+  /** the paragraph under the head, where the section needs one */
+  lead?: string;
   items: readonly Item[];
+  /** cards across at `lg` — four is for short, label-length titles */
+  columns?: 2 | 3 | 4;
   className?: string;
 }) {
   const reduced = useReducedMotion();
+  // The stagger runs across a *row*, so it has to know how long a row is.
+  const perRow = columns;
 
   return (
     <section className={`relative overflow-hidden border-b border-line py-20 lg:py-28 ${className}`}>
       <Shell>
-        <Reveal className="max-w-2xl">
+        <Reveal className="max-w-3xl">
           <Eyebrow>{eyebrow}</Eyebrow>
-          <h2 className="mt-5 font-display font-bold leading-[1.06] tracking-[-0.035em] text-(length:--text-head)">
+          <h2 className="mt-5 max-w-2xl font-display font-bold leading-[1.06] tracking-[-0.035em] text-(length:--text-head)">
             <SplitText text={headline} />
           </h2>
+          {lead && (
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-mute lg:text-lg">
+              {lead}
+            </p>
+          )}
         </Reveal>
 
         <div
-          className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4"
+          className={`mt-12 grid gap-3 lg:gap-4 ${COLS[columns]}`}
           style={{ perspective: "1400px" }}
         >
           {items.map((item, i) => {
@@ -64,9 +71,7 @@ export default function NumberedGrid({
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{
                   duration: 0.8,
-                  // the stagger runs across the row, not the flat index, so a
-                  // three-up grid ripples left-to-right instead of diagonally
-                  delay: (i % 3) * 0.09,
+                  delay: (i % perRow) * 0.09,
                   ease: EASE,
                 }}
                 style={{ transformStyle: "preserve-3d" }}
@@ -77,8 +82,6 @@ export default function NumberedGrid({
                   lift={14}
                   className="h-full overflow-hidden rounded-2xl border border-line bg-canvas-2 p-6 transition-colors duration-500 hover:border-line-2 lg:p-7"
                 >
-                  {/* the numeral, set behind the copy and large enough to be
-                      texture rather than a label */}
                   <span
                     aria-hidden
                     className="pointer-events-none absolute -right-2 -top-6 select-none font-display text-[6.5rem] font-bold leading-none tracking-tighter text-ink/[0.04] transition-colors duration-500 group-hover:text-ink/[0.07]"

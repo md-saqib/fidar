@@ -10,20 +10,6 @@ import {
 import { useEffect } from "react";
 import { usePointerFine } from "@/lib/useMediaQuery";
 
-/**
- * The ambient wash behind an interior section.
- *
- * Three blurred blobs in the brand's two thread colours, drifting on their own
- * slow loops and leaning toward the pointer. The lean is springed and small —
- * the effect should register as the light in the room shifting, not as
- * something following the cursor.
- *
- * Blur is expensive to repaint, so the blobs are promoted to their own layers
- * and never animate a property that would force a re-blur: only transform.
- *
- * Pointer tracking is bound to the window rather than to this element, because
- * the layer is `pointer-events: none` and would otherwise never see a move.
- */
 export default function Aurora({
   className = "",
   intensity = 1,
@@ -98,10 +84,6 @@ export default function Aurora({
   );
 }
 
-/**
- * The faint engineering grid the interior pages sit on. Purely CSS, and masked
- * to fade at the edges so it never terminates in a hard line.
- */
 export function GridField({ className = "" }: { className?: string }) {
   return (
     <div

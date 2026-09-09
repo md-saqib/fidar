@@ -25,17 +25,6 @@ const ARCHITECTURE_BLOCK = {
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-/**
- * The architecture, and the panel that checks it.
- *
- * The client's position on this page is that trust is *evidence*, not a claim
- * — so the six properties are presented as a panel actively verifying them
- * rather than as six badges. A band of light sweeps the panel, each row checks
- * in with a tick that draws itself, and the footer reports the result.
- *
- * The tick is an SVG path animated by `pathLength`, so it is drawn rather than
- * faded in: a mark being made is what reads as a check being performed.
- */
 export default function CryptoVault() {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();

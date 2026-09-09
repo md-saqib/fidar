@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { CONTACT_EMAIL, DEMO_HREF, NAV_LINKS, OFFICES, SOCIALS } from "@/lib/site";
+import { AUDIENCES, CONTACT_EMAIL, DEMO_HREF, NAV_LINKS, OFFICES, SOCIALS } from "@/lib/site";
 import { setScrollLocked } from "@/lib/lenis";
 import { useTheme } from "@/lib/useTheme";
 import Logo from "./Logo";
@@ -15,11 +15,6 @@ const BAR = 72;
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-/**
- * One line per destination, shown in the menu's detail panel. They live here
- * rather than in the route table because they are menu copy — written to be
- * read at a glance while choosing, not to describe the page once you are on it.
- */
 const GROUP_NOTES: Record<string, string> = {
   Platform: "One cryptographic core. Four security planes, each solving a different trust problem.",
   Solutions: "The same fabric, cut three ways — by industry, by use case, by the role that owns it.",
@@ -28,20 +23,137 @@ const GROUP_NOTES: Record<string, string> = {
   Company: "Who is building this, where they are, and who they are hiring.",
 };
 
-/**
- * Stage token values, applied to the header alone while it sits over a section
- * marked `data-dark-stage` — something near-black on a page that, in light
- * mode, is not. In dark mode that is the hero and the plane instrument; in
- * light it is only the hero's video frame, because the footage is graded for
- * near-black whatever the theme says and the rooms around it are not.
- *
- * Every control in the bar is already painted from these variables, so
- * overriding them here re-themes the whole header without touching a class.
- * Without it the bar is near-black ink on a near-black hero.
- *
- * They point at the `--stage-*` tokens rather than repeating their values, so
- * the stage is defined in exactly one place (app/globals.css).
- */
+type Child = {
+  label: string;
+  href: string;
+  note?: string;
+  /** set on the four planes only — see PRODUCTS in lib/site.ts */
+  audience?: string;
+};
+
+function splitByAudience(children: readonly Child[]) {
+  const lead = children.filter((c) => !c.audience);
+  const bands = AUDIENCES.map((audience) => ({
+    audience,
+    items: children.filter((c) => c.audience === audience),
+  })).filter((b) => b.items.length > 0);
+  return { lead, bands };
+}
+
+/** the ramp marker that precedes every child link, lit when it is the page */
+function Tick({ on, wide = false }: { on: boolean; wide?: boolean }) {
+  return (
+    <span
+      aria-hidden
+      className={`${wide ? "mb-2 block h-[3px] w-9" : "h-[3px] w-4 shrink-0"} origin-left rounded-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        on ? "scale-x-100" : wide ? "scale-x-[0.35] group-hover/child:scale-x-100" : "scale-x-[0.45]"
+      }`}
+      style={{ background: "var(--brand-gradient)" }}
+    />
+  );
+}
+
+function PanelChildren({
+  items,
+  isActive,
+  onNavigate,
+}: {
+  items: readonly Child[];
+  isActive: (href: string) => boolean;
+  onNavigate: () => void;
+}) {
+  const { lead, bands } = splitByAudience(items);
+
+  const Row = ({ child, wide }: { child: Child; wide: boolean }) => (
+    <Link
+      href={child.href}
+      onClick={onNavigate}
+      aria-current={isActive(child.href) ? "page" : undefined}
+      className="group/child block rounded-xl px-3.5 py-3 transition-colors hover:bg-panel"
+    >
+      <Tick on={isActive(child.href)} wide={wide} />
+      <span className="block font-display text-base font-bold tracking-[-0.03em] text-ink">
+        {child.label}
+      </span>
+      {child.note && (
+        <span className="mt-0.5 block text-[13px] leading-snug text-mute">
+          {child.note}
+        </span>
+      )}
+    </Link>
+  );
+
+  if (bands.length === 0) {
+    return (
+      <ul className="mt-7 grid gap-1 sm:grid-cols-2">
+        {items.map((child, j) => (
+          <motion.li
+            key={child.label}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.05 + j * 0.04, duration: 0.35, ease: EASE }}
+          >
+            <Row child={child} wide />
+          </motion.li>
+        ))}
+      </ul>
+    );
+  }
+
+  return (
+    <div className="mt-6">
+      {lead.map((child, j) => (
+        <motion.div
+          key={child.label}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.05 + j * 0.04, duration: 0.35, ease: EASE }}
+          className="mb-4 border-b border-line pb-3"
+        >
+          <Link
+            href={child.href}
+            onClick={onNavigate}
+            aria-current={isActive(child.href) ? "page" : undefined}
+            className="group/child flex items-center gap-3 rounded-xl px-3.5 py-2.5 transition-colors hover:bg-panel"
+          >
+            <Tick on={isActive(child.href)} />
+            <span className="font-display text-base font-bold tracking-[-0.03em] text-ink">
+              {child.label}
+            </span>
+            {child.note && (
+              <span className="hidden text-[13px] text-mute sm:block">
+                {child.note}
+              </span>
+            )}
+          </Link>
+        </motion.div>
+      ))}
+
+      <div className="grid gap-x-5 gap-y-5 sm:grid-cols-3">
+        {bands.map((band, bi) => (
+          <motion.div
+            key={band.audience}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.12 + bi * 0.07, duration: 0.4, ease: EASE }}
+          >
+            <p className="px-3.5 font-mono text-[10px] uppercase tracking-[0.2em] text-faint">
+              {band.audience}
+            </p>
+            <ul className="mt-2">
+              {band.items.map((child) => (
+                <li key={child.label}>
+                  <Row child={child} wide />
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const OVER_DARK = {
   "--canvas": "var(--stage)",
   "--canvas-2": "var(--stage-2)",
@@ -54,20 +166,6 @@ const OVER_DARK = {
   "--faint": "var(--stage-faint)",
 } as React.CSSProperties;
 
-/**
- * One bar, one menu.
- *
- * The bar carries the mark, the demo action and the menu control — nothing
- * else. Everything the site can reach lives inside the overlay, including the
- * Platform dropdown: the four product pages open *within* the menu rather than
- * from a second control in the bar, so there is one surface to open and one
- * place to look.
- *
- * The overlay is exactly one screen and never scrolls. That constraint is what
- * shapes it: routes on the left, the selected route's contents on the right,
- * contact along the bottom. A menu you have to scroll is a page, and a page is
- * not what you wanted when you clicked Menu.
- */
 export default function Nav() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -76,25 +174,12 @@ export default function Nav() {
   const [overDark, setOverDark] = useState(false);
   const [active, setActive] = useState<string>(NAV_LINKS[0].label);
   const { scrollY } = useScroll();
-  // Which sections are dark is now a function of the theme — the hero and the
-  // plane instrument carry `data-dark-stage` in dark and drop it in light, and
-  // the hero moves it onto its video frame — so the answer below has to be
-  // recomputed when the switch is pressed, not only when the page moves.
   const theme = useTheme();
 
-  // The export is built with `trailingSlash`, so usePathname() hands back
-  // "/platform/" while the hrefs here are written without it. Compare on a
-  // normalised form or no link is ever marked as the current page.
   const current = pathname.replace(/\/+$/, "") || "/";
   const isActive = (href: string) => current === href.split("#")[0].replace(/\/+$/, "");
 
-  // Measured against the *middle* of the bar rather than its top edge, so the
-  // swap happens as the stage passes behind the controls instead of the
-  // instant its first pixel clears them.
   const syncDarkStage = () => {
-    // querySelectorAll, not querySelector: the homepage has more than one dark
-    // stage now (the hero and the planes), and matching only the first left the
-    // bar painting dark ink on dark once you reached the second.
     const stages = document.querySelectorAll("[data-dark-stage]");
     const mid = BAR / 2;
     let over = false;
@@ -112,15 +197,9 @@ export default function Nav() {
     const prev = scrollY.getPrevious() ?? 0;
     setScrolled(y > 12);
     syncDarkStage();
-    // Hide-on-scroll-down is suppressed over the stage: the hero is a pin, so
-    // scrolling there runs the scroll position up while the page appears to
-    // stand still — and a bar that vanishes while nothing moves reads as a
-    // glitch rather than as a bar getting out of the way.
     setHidden(!overDark && !open && y > 400 && y > prev);
   });
 
-  // The scroll event alone never fires for the first paint, a resize, or a
-  // route change onto a page that has a stage — all of which change the answer.
   useEffect(() => {
     syncDarkStage();
     window.addEventListener("resize", syncDarkStage);
@@ -163,30 +242,13 @@ export default function Nav() {
         initial={false}
         animate={{ y: hidden ? "-100%" : "0%" }}
         transition={{ duration: 0.4, ease: EASE }}
-        // the overlay is a full canvas surface of its own, so the bar goes back
-        // to the page's real palette the moment it opens
         style={overDark && !open ? OVER_DARK : undefined}
-        // `text-ink` has to be re-declared *here*, on the element that carries
-        // the OVER_DARK overrides. `color` inherits as a resolved value, not as
-        // the variable that produced it: <body class="text-ink"> computed
-        // `var(--ink)` against the page palette long before this header
-        // redefined `--ink`, so everything drawing its colour by inheritance —
-        // the wordmark, the menu label — kept arriving as near-black ink on the
-        // near-black hero. Recomputing it on this element picks up the local
-        // value. Anything using `bg-ink` was never affected, which is why the
-        // hamburger bars showed while the text beside them did not.
         className={`fixed inset-x-0 top-0 z-[60] text-ink transition-colors duration-300 ${
           !open && !overDark && scrolled
             ? "border-b border-line bg-canvas/85 backdrop-blur-xl"
             : "border-b border-transparent"
         }`}
       >
-        {/* ---- the stage scrim ----
-            Over the hero the bar has no background of its own, because a solid
-            strip across the top of a full-bleed video is exactly what the shot
-            is trying to avoid. What it needs instead is contrast: a short
-            gradient that fades to nothing, so the mark and the controls stay
-            legible over whatever frame happens to be playing behind them. */}
         <AnimatePresence>
           {overDark && !open && (
             <motion.div
@@ -210,13 +272,14 @@ export default function Nav() {
           className="mx-auto flex max-w-[88rem] items-center justify-between px-6 lg:px-10"
         >
           <Link href="/" aria-label="Fidar home" className="relative z-10 shrink-0">
-            <Logo id="nav" />
+            <Logo
+              className="h-6 w-auto sm:h-7"
+              priority
+              tone={overDark ? "dark" : "auto"}
+            />
           </Link>
 
           <div className="relative z-10 flex items-center gap-2 sm:gap-3">
-            {/* Painted from the same tokens as everything else in the bar, so
-                the OVER_DARK overrides above re-theme it over a dark stage
-                without it knowing a stage exists. */}
             <ThemeToggle />
 
             <Link
@@ -226,21 +289,6 @@ export default function Nav() {
               Book a Demo
             </Link>
 
-            {/* ---- the menu control ----
-                The label doubles as the state readout, so the button says what
-                it will do rather than leaving the icon to imply it.
-
-                Two details that were wrong before. The label used to swap the
-                word in place, and "Menu" and "Close" are not the same width, so
-                the button — and the icon inside it — jumped sideways on every
-                open. Now an invisible "Close" holds the box open and the two
-                words cross-fade on top of it in the same grid cell.
-
-                The bars used to be flex children with a gap, which meant the X
-                was assembled out of a gap, two heights and two nudges that only
-                agreed by arithmetic. They now share one grid cell, centred:
-                spread apart they are a hamburger, rotated in place they are an
-                X, and the centre is the centre by construction. */}
             <button
               type="button"
               onClick={() => setOpen((o) => !o)}
@@ -298,8 +346,6 @@ export default function Nav() {
             transition={{ duration: 0.7, ease: EASE }}
             className="fixed inset-0 z-[59] h-[100svh] overflow-hidden bg-canvas"
           >
-            {/* the ramp, thrown across the far corner and blurred out — the
-                only colour in an otherwise white room */}
             <div
               aria-hidden
               className="pointer-events-none absolute -bottom-40 -right-32 h-[34rem] w-[34rem] opacity-[0.16] blur-[90px]"
@@ -319,9 +365,6 @@ export default function Nav() {
             />
 
             <div className="relative mx-auto flex h-full max-w-[88rem] flex-col px-6 pt-[72px] lg:px-10">
-              {/* `min-h-0` is load-bearing: without it a flex child refuses to
-                  shrink below its content and the panel pushes the contact
-                  strip off the bottom of the screen. */}
               <div className="grid min-h-0 flex-1 items-center gap-6 py-6 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16 lg:py-8">
                 {/* ---------- routes ---------- */}
                 <ul className="flex flex-col">
@@ -333,11 +376,6 @@ export default function Nav() {
                         initial={{ opacity: 0, y: 22 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.16 + i * 0.055, duration: 0.55, ease: EASE }}
-                        // `pointerenter` fires on touch too, so on a phone
-                        // merely tapping a row — on the way to its link — threw
-                        // open a different group's children underneath your
-                        // finger. Hover is a mouse gesture; touch has the
-                        // chevron.
                         onPointerEnter={(e) => {
                           if (e.pointerType === "mouse") setActive(group.label);
                         }}
@@ -360,8 +398,6 @@ export default function Nav() {
                               >
                                 {group.label}
                               </span>
-                              {/* the ramp, drawn under whichever route is
-                                  being considered */}
                               <span
                                 aria-hidden
                                 className={`absolute -bottom-1.5 left-0 h-[2px] w-full origin-left rounded-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
@@ -372,10 +408,6 @@ export default function Nav() {
                             </span>
                           </Link>
 
-                          {/* On a phone there is no room for a detail panel, so
-                              this is the disclosure that swaps the pill row
-                              below. On desktop the same job is done by hover,
-                              and the control would be noise. */}
                           {group.children && (
                             <button
                               type="button"
@@ -403,16 +435,6 @@ export default function Nav() {
                           )}
                         </div>
 
-                        {/* ---- phone: the children ----
-                            Labels only, in two columns. Pills read as tags —
-                            metadata about the row above them — and these are
-                            destinations, so they are set as a list with the
-                            ramp as each row's marker, matching how the detail
-                            panel presents the same links on desktop.
-
-                            Two columns because the notes are what would push
-                            this menu past one screen, and a single column of
-                            five rows nearly does it on its own. */}
                         <AnimatePresence initial={false}>
                           {group.children && selected && (
                             <motion.ul
@@ -420,23 +442,20 @@ export default function Nav() {
                               animate={{ height: "auto", opacity: 1 }}
                               exit={{ height: 0, opacity: 0 }}
                               transition={{ duration: 0.4, ease: EASE }}
-                              className="grid grid-cols-2 gap-x-4 overflow-hidden pb-3 pl-[1.9rem] lg:hidden"
+                              className="overflow-hidden pb-3 pl-[1.9rem] lg:hidden"
                             >
-                              {group.children.map((child) => (
-                                <li key={child.label}>
+                              {(() => {
+                                const { lead, bands } = splitByAudience(
+                                  group.children as readonly Child[],
+                                );
+                                const Row = ({ child }: { child: Child }) => (
                                   <Link
                                     href={child.href}
                                     onClick={() => setOpen(false)}
                                     aria-current={isActive(child.href) ? "page" : undefined}
-                                    className="group/child flex items-center gap-2.5 py-2"
+                                    className="group/child flex items-center gap-2.5 py-1.5"
                                   >
-                                    <span
-                                      aria-hidden
-                                      className={`h-[3px] w-4 shrink-0 origin-left rounded-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                                        isActive(child.href) ? "scale-x-100" : "scale-x-[0.45]"
-                                      }`}
-                                      style={{ background: "var(--brand-gradient)" }}
-                                    />
+                                    <Tick on={isActive(child.href)} />
                                     <span
                                       className={`text-sm font-medium tracking-[-0.01em] ${
                                         isActive(child.href) ? "text-ink" : "text-mute"
@@ -445,8 +464,49 @@ export default function Nav() {
                                       {child.label}
                                     </span>
                                   </Link>
-                                </li>
-                              ))}
+                                );
+
+                                if (bands.length === 0) {
+                                  return (
+                                    <ul className="grid grid-cols-2 gap-x-4">
+                                      {group.children!.map((child) => (
+                                        <li key={child.label}>
+                                          <Row child={child as Child} />
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  );
+                                }
+
+                                return (
+                                  <>
+                                    <ul className="grid grid-cols-2 gap-x-4">
+                                      {lead.map((child) => (
+                                        <li key={child.label}>
+                                          <Row child={child} />
+                                        </li>
+                                      ))}
+                                    </ul>
+                                    {bands.map((band) => (
+                                      <div
+                                        key={band.audience}
+                                        className="mt-2.5 grid grid-cols-[7.5rem_1fr] items-baseline gap-x-3"
+                                      >
+                                        <p className="font-mono text-[9px] uppercase leading-6 tracking-[0.18em] text-faint">
+                                          {band.audience}
+                                        </p>
+                                        <ul>
+                                          {band.items.map((child) => (
+                                            <li key={child.label}>
+                                              <Row child={child} />
+                                            </li>
+                                          ))}
+                                        </ul>
+                                      </div>
+                                    ))}
+                                  </>
+                                );
+                              })()}
                             </motion.ul>
                           )}
                         </AnimatePresence>
@@ -455,10 +515,6 @@ export default function Nav() {
                   })}
                 </ul>
 
-                {/* ---------- detail panel ----------
-                    Desktop only. It is what buys the single screen: the
-                    children live beside the routes instead of under them, so
-                    the list never grows as you open things. */}
                 <div className="hidden min-h-0 lg:block">
                   <AnimatePresence mode="wait">
                     <motion.div
@@ -477,45 +533,11 @@ export default function Nav() {
                       </p>
 
                       {activeGroup.children ? (
-                        <ul className="mt-7 grid gap-1 sm:grid-cols-2">
-                          {activeGroup.children.map((child, j) => (
-                            <motion.li
-                              key={child.label}
-                              initial={{ opacity: 0, y: 10 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              transition={{
-                                delay: 0.05 + j * 0.04,
-                                duration: 0.35,
-                                ease: EASE,
-                              }}
-                            >
-                              <Link
-                                href={child.href}
-                                onClick={() => setOpen(false)}
-                                aria-current={isActive(child.href) ? "page" : undefined}
-                                className="group/child block rounded-xl px-3.5 py-3 transition-colors hover:bg-panel"
-                              >
-                                <span
-                                  aria-hidden
-                                  className={`mb-2 block h-[3px] w-9 origin-left rounded-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                                    isActive(child.href)
-                                      ? "scale-x-100"
-                                      : "scale-x-[0.35] group-hover/child:scale-x-100"
-                                  }`}
-                                  style={{ background: "var(--brand-gradient)" }}
-                                />
-                                <span className="block font-display text-base font-bold tracking-[-0.03em] text-ink">
-                                  {child.label}
-                                </span>
-                                {"note" in child && child.note && (
-                                  <span className="mt-0.5 block text-[13px] leading-snug text-mute">
-                                    {child.note}
-                                  </span>
-                                )}
-                              </Link>
-                            </motion.li>
-                          ))}
-                        </ul>
+                        <PanelChildren
+                          items={activeGroup.children}
+                          isActive={isActive}
+                          onNavigate={() => setOpen(false)}
+                        />
                       ) : (
                         <Link
                           href={activeGroup.href}

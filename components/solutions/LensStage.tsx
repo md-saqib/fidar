@@ -10,13 +10,6 @@ import Pinned from "../motion/Pinned";
 import Reveal from "../motion/Reveal";
 import { Eyebrow, Shell } from "../ui";
 
-/**
- * Heading for the pinned lens stage that now opens the page.
- *
- * NEW COPY — not from the client's deck. The three lenses previously appeared
- * only as tab labels; giving them a stage of their own needed a title. It
- * restates what the tabs already say, but it is ours and should be signed off.
- */
 const LENS_LEAD = {
   eyebrow: "Three Lenses",
   headline: "Start from where you already stand.",
@@ -25,19 +18,6 @@ const LENS_LEAD = {
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-/**
- * The three lenses, cycled by scroll.
- *
- * The page's whole proposition is that there are three ways in, so the three
- * are given a stage before the reader is asked to pick one from a tab strip.
- * The lens name holds on the left while its entries deal themselves out on the
- * right — the same "one surface, cycling contents" idea Apple's highlight
- * galleries use, driven by scroll position rather than by clicking.
- *
- * Every entry links into the browser below, so the stage is navigation as well
- * as argument: the reader arrives at the accordion already knowing what is in
- * it, and can jump straight to their own row.
- */
 function LensStageInner({ progress }: { progress: MotionValue<number> }) {
   const active = useStageIndex(progress, TABS.length);
   const lens = TABS[active];
@@ -93,10 +73,6 @@ function LensStageInner({ progress }: { progress: MotionValue<number> }) {
           </ul>
         </div>
 
-        {/* ---- right: what is under it ----
-            A reserved height: the three lenses hold different numbers of
-            entries, and letting the column resize would shift the whole stage
-            each time one replaced another. */}
         <div className="relative min-h-[22rem] lg:min-h-[25rem]">
           <AnimatePresence mode="wait">
             <motion.ul

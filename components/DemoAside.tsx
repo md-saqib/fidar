@@ -14,14 +14,6 @@ const NEXT = [
   "A walkthrough shaped around your industry, not a generic deck.",
 ];
 
-/**
- * The column beside the demo form.
- *
- * Three surfaces that answer the questions a form always leaves open — can I
- * just email you, where are you, and what happens after I press send. Each is
- * a depth card so the column has the same physicality as the rest of the site,
- * and they stagger in from the right so the form is read first.
- */
 export default function DemoAside() {
   const reduced = useReducedMotion();
 
@@ -102,8 +94,6 @@ export default function DemoAside() {
           <div data-depth>
             <Eyebrow>What happens next</Eyebrow>
 
-            {/* a short rail: three steps in order, so the wait after sending
-                has a shape to it */}
             <ol className="relative mt-5 space-y-5 pl-6">
               <span
                 aria-hidden

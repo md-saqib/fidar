@@ -21,14 +21,6 @@ export type PageKey =
   | "gatei5"
   | "agenti5";
 
-/**
- * Every page's share card is a 1200x630 capture of its own hero, produced by
- * `npm run og` (scripts/og.mjs). Regenerate whenever hero copy or art changes.
- *
- * The path is deliberately not run through `asset()`: SITE_URL already carries
- * the deploy basePath on a project-page build, so prefixing here as well would
- * build a doubled `/fidar/fidar/og/*.png` and every card would 404.
- */
 const OG_KEYS = new Set<string>([
   "home",
   "platform",
@@ -40,17 +32,9 @@ const OG_KEYS = new Set<string>([
 ]);
 
 function ogImage(key: PageKey) {
-  // The four product pages do not have captures yet — `npm run og` renders one
-  // per hero and theirs are still being built. Falling back to the platform
-  // card keeps every share preview a real image instead of a 404.
   return OG_KEYS.has(key) ? `/og/${key}.png` : "/og/platform.png";
 }
 
-/**
- * Builds the full metadata block for a page. Titles and descriptions avoid
- * dashes as separators — a pipe reads more cleanly when a crawler or a share
- * card truncates the string.
- */
 export function pageMetadata({
   key,
   path,

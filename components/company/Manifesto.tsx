@@ -26,18 +26,6 @@ const VALUES = {
 const EASE = [0.16, 1, 0.3, 1] as const;
 const ITEMS = VALUES.items;
 
-/**
- * The manifesto, one belief at a time.
- *
- * The section pins and the heading holds while the beliefs replace each other
- * underneath it — six statements of position read as six statements, not as a
- * grid of six features, and giving each one the whole stage is the only way a
- * manifesto carries any weight.
- *
- * The ring is the reading position: it closes as the six are worked through,
- * so the reader can see how much of the argument is left without a scrollbar
- * telling them.
- */
 function ManifestoStage({ progress }: { progress: MotionValue<number> }) {
   const active = useStageIndex(progress, ITEMS.length);
   const item = ITEMS[active];
@@ -98,9 +86,6 @@ function ManifestoStage({ progress }: { progress: MotionValue<number> }) {
           </div>
         </div>
 
-        {/* ---- the belief on stage ----
-            A reserved box, because the statements differ in length and an
-            auto-height column would jump every time one replaced another. */}
         <div className="relative min-h-[16rem] lg:min-h-[19rem]">
           <AnimatePresence mode="wait">
             <motion.div
@@ -131,11 +116,6 @@ function ManifestoStage({ progress }: { progress: MotionValue<number> }) {
   );
 }
 
-/**
- * Below the pin gate the six beliefs become a running sequence on a rail —
- * every statement present at once, which is what a phone needs, and still read
- * as a progression rather than a grid.
- */
 function ManifestoList() {
   return (
     <Shell className="py-20">

@@ -38,8 +38,6 @@ export default function CompanyPage() {
       {/* the story, with the mission rising against it */}
       <Story />
 
-      {/* the six beliefs, as a running sequence rather than a grid — this page
-          would otherwise be four card grids in a row */}
       <Manifesto />
 
       {/* four cities, each showing its own local time */}

@@ -40,19 +40,6 @@ const CORE = {
 const EASE = [0.16, 1, 0.3, 1] as const;
 const RING_COLORS = ["var(--human)", "var(--agent)", "var(--verify)"];
 
-/**
- * The core, drawn as a body with one ring per property in orbit around it.
- *
- * The figure is laid back on the X axis and leans toward the pointer, so the
- * orbits read as rings around a sphere rather than as flat circles. Rings are
- * turned by a CSS animation rather than a motion value: it runs on the
- * compositor and keeps going while the main thread is busy with the rest of
- * the page.
- *
- * `active` docks the rings one at a time — a ring that has not been reached
- * yet is drawn faint and slightly oversized, so the figure visibly completes
- * as the three properties are read.
- */
 function Orbits({ active }: { active: number }) {
   const fine = usePointerFine();
   const reduced = useReducedMotion();
@@ -106,8 +93,6 @@ function Orbits({ active }: { active: number }) {
               className="absolute rounded-full"
               style={{
                 inset: `${i * 16}%`,
-                // each ring is tipped differently so they intersect instead of
-                // nesting — that intersection is what makes it read as 3D
                 transform: `rotateX(${68 - i * 16}deg) rotateZ(${i * 30}deg)`,
                 transformStyle: "preserve-3d",
               }}
@@ -151,10 +136,6 @@ function Orbits({ active }: { active: number }) {
   );
 }
 
-/**
- * The pinned core stage: the figure holds while its three properties are read
- * one at a time, each docking a ring as it arrives.
- */
 function CoreStage({ progress }: { progress: MotionValue<number> }) {
   const active = useStageIndex(progress, CORE.cards.length);
   const card = CORE.cards[active];

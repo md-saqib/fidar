@@ -5,18 +5,6 @@ import { useEffect, useState } from "react";
 import Aurora from "../motion/Aurora";
 import { Shell } from "../ui";
 
-/**
- * Each tab is one of the client's original pages. `columns` names the two
- * detail lists an entry carries, which differ per tab — industries list
- * drivers and fit, use cases list module and audience, roles list one set of
- * outcomes.
- */
-/**
- * Exported, unlike every other block of copy on the site, because the lens
- * stage above this browser is built from the same three tabs — it is the
- * table of contents for what follows. One declaration, in the component the
- * table actually belongs to.
- */
 export const TABS = [
   {
     key: "industry",
@@ -259,29 +247,11 @@ export const TABS = [
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-/**
- * The three client solutions pages, folded into one filterable view.
- *
- * The tab is reflected into the URL hash so `/solutions#role` still lands
- * where the nav and the homepage promise, and so a chosen tab survives a
- * reload or a shared link. Individual entries keep their own ids as scroll
- * targets, which is what `#banking` and `#ciso` resolve against.
- *
- * Entries expand in place rather than linking away: at this depth the detail
- * *is* the page, and a third level of navigation would only bury it.
- *
- * Each row is a surface rather than a line of text — the numeral sets itself
- * behind the title, the thread rule draws across on hover, and the open row
- * lifts out of the list. A stack of twenty accordion rows needs that
- * separation or it reads as a table of contents.
- */
 export default function SolutionsBrowser() {
   const [tab, setTab] = useState(0);
   const [open, setOpen] = useState<string | null>(TABS[0].entries[0].id);
   const reduced = useReducedMotion();
 
-  // Read the hash once on mount: it may name a tab (#role) or an entry
-  // (#ciso), and an entry has to select the tab that contains it.
   useEffect(() => {
     const hash = window.location.hash.slice(1);
     if (!hash) return;
@@ -309,8 +279,6 @@ export default function SolutionsBrowser() {
   const selectTab = (i: number) => {
     setTab(i);
     setOpen(TABS[i].entries[0].id);
-    // replaceState, not a hash assignment: setting location.hash would jump
-    // the scroll to the top of the section on every tab change
     window.history.replaceState(null, "", `#${TABS[i].key}`);
   };
 
@@ -333,15 +301,11 @@ export default function SolutionsBrowser() {
                 type="button"
                 aria-selected={tab === i}
                 onClick={() => selectTab(i)}
-                // px-5 across three tabs overflows a 390px screen and wraps each
-                // label onto two lines, so the row is tighter below sm
                 className={`relative flex-1 whitespace-nowrap rounded-full px-3 py-2.5 font-mono text-[10px] uppercase tracking-[0.12em] transition-colors sm:flex-none sm:px-5 sm:text-[11px] sm:tracking-[0.16em] ${
                   tab === i ? "text-canvas" : "text-mute hover:text-ink"
                 }`}
               >
                 {tab === i && (
-                  // one shared layoutId slides the pill between tabs rather than
-                  // cross-fading three separate backgrounds
                   <motion.span
                     layoutId="solutions-page-tab"
                     transition={{ duration: 0.4, ease: EASE }}
@@ -359,13 +323,6 @@ export default function SolutionsBrowser() {
           </span>
         </div>
 
-        {/* ---- the entries ----
-            Every tab's panel stays in the DOM and is hidden rather than
-            unmounted. Rendering only the active tab put two thirds of the
-            client's solutions copy out of the exported HTML entirely, so a
-            crawler never saw the use cases or the roles. `hidden` keeps them
-            out of the layout and out of the tab order while leaving them in
-            the document. */}
         <div className="mt-10">
           {TABS.map((t, ti) => (
             <div key={t.key} role="tabpanel" aria-label={t.label} hidden={ti !== tab}>
@@ -385,8 +342,6 @@ export default function SolutionsBrowser() {
                         isOpen ? "bg-panel" : "hover:bg-panel"
                       }`}
                     >
-                      {/* the thread rule, drawing across the row on hover and
-                          held open while the row is */}
                       <span
                         aria-hidden
                         className={`absolute inset-x-0 bottom-0 h-px origin-left transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
@@ -464,8 +419,6 @@ export default function SolutionsBrowser() {
                               </motion.p>
 
                               <div className="grid gap-8 sm:grid-cols-2">
-                                {/* the second column is empty for roles, where
-                                    the client gave one list rather than two */}
                                 {t.columns.map((col, ci) => {
                                   const rows = ci === 0 ? e.a : e.b;
                                   if (!col || rows.length === 0) return null;

@@ -33,12 +33,8 @@ export default function TrustCenterPage() {
     <>
       <PageHero {...TRUST_HERO} />
 
-      {/* the architecture, and a panel that is visibly checking it — the page's
-          whole position is that trust is evidence rather than a claim */}
       <CryptoVault />
 
-      {/* framed as in-progress on purpose: the client does not claim a
-          certification before it is achieved, so these read as targets */}
       <RoadmapRail />
 
       <PageClosing {...TRUST_CLOSING} cta="Talk to Our Security Team" />

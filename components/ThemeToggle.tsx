@@ -4,36 +4,9 @@ import { useEffect, useState } from "react";
 import { THEME_KEY, type Theme } from "@/lib/theme";
 import { assertTheme, readTheme, setThemeColor } from "@/lib/useTheme";
 
-/**
- * The light/dark switch in the header.
- *
- * Which icon shows is decided in CSS, off the `data-theme` attribute the
- * blocking script in app/layout.tsx has already written, rather than from
- * React state. That is what keeps the control correct on the very first paint:
- * state would be empty until hydration, so the server would have to guess an
- * icon and a dark-mode visitor would watch it flip. The `dark:` variant is
- * pointed at that attribute in globals.css for exactly this.
- *
- * State is therefore only carried for the label, which cannot be done in CSS
- * and is announced rather than seen — so a swap after mount costs nothing.
- *
- * The control paints from `--line`, `--ink` and friends like every other
- * control in the bar, which means it also re-themes itself over a dark stage
- * without knowing anything about one. See OVER_DARK in components/Nav.tsx.
- */
 export default function ThemeToggle() {
   const [theme, setTheme] = useState<Theme | null>(null);
 
-  // There is no `prefers-color-scheme` listener here any more, and its absence
-  // is the point. It used to let the OS lead until the visitor overruled it,
-  // which only made sense while the OS also picked the opening theme. It no
-  // longer does — see DEFAULT_THEME in lib/theme.ts — so following it after the
-  // fact would mean the site opened dark and then went light on its own the
-  // moment the machine crossed into evening. The switch is the only thing that
-  // changes the theme now.
-  // `assertTheme` rather than a plain read: it also puts the attribute back if
-  // it has gone missing. See lib/useTheme.ts for when that can happen and why
-  // an absent attribute cannot simply be read.
   useEffect(() => {
     setTheme(assertTheme());
   }, []);
@@ -54,17 +27,12 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      // Before mount there is no state to describe, and a label that guesses
-      // is worse than one that states the action. After it, name the
-      // destination — that is what the control does, not what it is showing.
       aria-label={
         theme ? `Switch to ${theme === "dark" ? "light" : "dark"} theme` : "Switch theme"
       }
       title="Switch theme"
       className="grid h-[38px] w-[38px] place-items-center rounded-full border border-line bg-canvas/40 text-ink backdrop-blur-sm transition-colors hover:border-line-2"
     >
-      {/* One cell, two marks, and CSS picks. Sized and stroked to sit with the
-          mono labels either side of it rather than with the wordmark. */}
       <span aria-hidden className="grid h-4 w-4 place-items-center">
         {/* sun — shown in light, i.e. "you are light, this makes it dark" */}
         <svg

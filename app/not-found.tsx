@@ -7,22 +7,9 @@ import { Button, Eyebrow, Shell } from "@/components/ui";
 export const metadata: Metadata = {
   title: "Page not found",
   description: "That page could not be verified. It may have moved, or never existed.",
-  // a missing page has nothing worth indexing, and indexing it would compete
-  // with the real route it was probably meant to be
   robots: { index: false, follow: true },
 };
 
-/**
- * 404.
- *
- * Framed in the company's own language rather than as a generic apology: on a
- * site about proving that a thing is who it claims to be, an unresolvable URL
- * is an identity that failed verification. The status reads DENIED in the same
- * mono the trace panels use, and the routes below are the way back.
- *
- * With `output: "export"` Next writes this to `404.html`, which GitHub Pages
- * serves automatically for any unmatched path.
- */
 export default function NotFound() {
   return (
     <section className="relative flex min-h-svh flex-col justify-center overflow-hidden py-24">
@@ -51,8 +38,6 @@ export default function NotFound() {
             otherwise.
           </p>
 
-          {/* the same trace vocabulary the homepage chain uses, so the page
-              reads as part of the system rather than as a dead end bolted on */}
           <dl className="mt-9 max-w-md overflow-hidden rounded-2xl border border-line bg-canvas-2 font-mono text-[11px]">
             <div className="flex items-center justify-between border-b border-line px-5 py-3">
               <dt className="uppercase tracking-[0.18em] text-faint">Resolve</dt>

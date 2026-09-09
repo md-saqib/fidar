@@ -47,8 +47,6 @@ export default function WhyFidarPage() {
     <>
       <PageHero {...WHY_HERO} />
 
-      {/* The three-way comparison, staged in depth: the two categories of
-          point tool turn away and recede, the fabric comes forward. */}
       <CompareStage />
 
       <NumberedGrid

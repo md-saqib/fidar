@@ -3,11 +3,6 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 
-/**
- * Drifts a child against the scroll. `depth` is expressed in pixels of total
- * travel across the element's full pass through the viewport — positive moves
- * it up (further away), negative pushes it down.
- */
 export default function Parallax({
   children,
   depth = 80,

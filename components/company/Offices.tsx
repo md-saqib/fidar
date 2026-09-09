@@ -15,17 +15,6 @@ const WHERE_WE_WORK = {
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-/**
- * The office's current local time.
- *
- * Rendered as a placeholder until after mount. The server has no idea what
- * time it is in the reader's browser — and more to the point the exported HTML
- * is generated once at build — so painting a real clock on the server would
- * hydrate into a mismatch and then be wrong for the life of the page.
- *
- * `Intl` does the zone maths, so there is no offset table to keep correct
- * across daylight-saving changes.
- */
 function LocalTime({ tz }: { tz: string }) {
   const [now, setNow] = useState<string | null>(null);
 
@@ -38,8 +27,6 @@ function LocalTime({ tz }: { tz: string }) {
     });
     const tick = () => setNow(fmt.format(new Date()));
     tick();
-    // aligned to the minute rather than a 1s poll: the display only shows
-    // hours and minutes, so a faster interval would repaint for nothing
     const id = setInterval(tick, 15_000);
     return () => clearInterval(id);
   }, [tz]);
@@ -51,14 +38,6 @@ function LocalTime({ tz }: { tz: string }) {
   );
 }
 
-/**
- * Where the company works.
- *
- * Four cities were four static tiles; the live local clock is what turns them
- * into a company that is awake somewhere right now. The dot beside each time
- * marks whether that office is inside working hours, so the row reads as a
- * follow-the-sun map rather than as an address list.
- */
 export default function Offices() {
   const reduced = useReducedMotion();
   const [hours, setHours] = useState<Record<string, number>>({});
@@ -98,8 +77,6 @@ export default function Offices() {
         >
           {OFFICES.map((o, i) => {
             const h = hours[o.city];
-            // undefined until the first client read, which is also the state
-            // the exported HTML ships in
             const open = h !== undefined && h >= 8 && h < 19;
 
             return (

@@ -1,55 +1,44 @@
-/**
- * Site-wide *structure* — the things more than one component has to agree on:
- * the route tree, the products, the offices, the socials, the contact address.
- *
- * Page prose does not live here, and there is no longer anywhere else it
- * could: every section now declares the words it renders at the top of the
- * file that renders them, so a copy change happens in the component you are
- * already looking at rather than in a table three directories away.
- *
- * What is left is the handful of values that would otherwise have to be typed
- * into four components and kept in step by hand — the nav tree the header and
- * the footer both build themselves out of, the contact address, the offices.
- * Those are structure rather than copy: duplicating them does not give each
- * component ownership of its own words, it gives the site four chances to
- * disagree with itself about where /platform is. It sits in lib/ beside
- * lib/seo.ts, which already holds the site's name and canonical URL for the
- * same reason.
- */
-
 export const CONTACT_EMAIL = "connect@fidar.ai";
 
-/**
- * Route structure only — the prose that describes each destination lives in
- * the component that renders it. `children` is what the Platform dropdown and
- * the menu overlay both read, so the four products are declared once.
- */
 export const PRODUCTS = [
   {
     label: "Veri5",
     href: "/platform/veri5",
+    audience: "Your customers",
     plane: "Authentication",
     note: "High-assurance customer authentication",
   },
   {
     label: "Identi5",
     href: "/platform/identi5",
+    audience: "Your workforce",
     plane: "Identity",
     note: "Human identity, IAM and governance",
   },
   {
     label: "Gatei5",
     href: "/platform/gatei5",
+    audience: "Your workforce",
     plane: "Access",
     note: "Zero Trust access for every application",
   },
   {
     label: "Agenti5",
     href: "/platform/agenti5",
+    audience: "Your AI",
     plane: "Autonomy",
     note: "Agentic identity and runtime governance",
   },
 ] as const;
+
+/** the three audiences, in reading order, for anything that groups by them */
+export const AUDIENCES = ["Your customers", "Your workforce", "Your AI"] as const;
+
+export type Audience = (typeof AUDIENCES)[number];
+
+/** the planes belonging to one audience, in PRODUCTS order */
+export const productsFor = (audience: string) =>
+  PRODUCTS.filter((p) => p.audience === audience);
 
 export const NAV_LINKS = [
   {
@@ -57,7 +46,12 @@ export const NAV_LINKS = [
     href: "/platform",
     children: [
       { label: "Overview", href: "/platform", note: "One core, four security planes" },
-      ...PRODUCTS.map((p) => ({ label: p.label, href: p.href, note: p.note })),
+      ...PRODUCTS.map((p) => ({
+        label: p.label,
+        href: p.href,
+        note: p.note,
+        audience: p.audience,
+      })),
     ],
   },
   {

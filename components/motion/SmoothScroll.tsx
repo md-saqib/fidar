@@ -5,19 +5,9 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { scrollToTopNow, setLenis } from "@/lib/lenis";
 
-/**
- * Lenis-driven smooth scrolling. Lenis scrolls the window for real, so
- * motion's useScroll and IntersectionObserver keep working untouched — which
- * is what lets every pinned and horizontal section on this site be built on
- * plain scroll progress. Disabled entirely under prefers-reduced-motion.
- */
 export default function SmoothScroll() {
   const pathname = usePathname();
 
-  // Every route starts at the top. This lives here rather than being left to
-  // Next because Lenis outlives the navigation and would otherwise carry the
-  // previous page's offset (and its in-flight fling) straight onto the new
-  // one. A hash in the URL is a deliberate deep link, so leave that alone.
   useEffect(() => {
     if (window.location.hash) return;
     scrollToTopNow();

@@ -13,15 +13,6 @@ import {
 } from "motion/react";
 import { useRef } from "react";
 
-/**
- * An infinite marquee that reacts to scroll: it speeds up with scroll
- * velocity, reverses when you scroll back up, and skews slightly into the
- * direction of travel.
- *
- * The children are rendered four times and the row is wrapped over a -25%..0%
- * window, so the strip is always covered no matter how wide the viewport gets
- * relative to one copy.
- */
 export default function Marquee({
   children,
   baseVelocity = 3,
@@ -40,8 +31,6 @@ export default function Marquee({
     damping: 50,
     stiffness: 400,
   });
-  // scroll velocity is in px/s and runs to the thousands; map it into a
-  // sane multiplier rather than letting it fling the row off-screen
   const velocityFactor = useTransform(smoothVelocity, [0, 1200], [0, 4], {
     clamp: false,
   });
@@ -57,8 +46,6 @@ export default function Marquee({
     let moveBy = direction.current * baseVelocity * (delta / 1000);
 
     const factor = velocityFactor.get();
-    // scrolling up drags the row the other way, which is what sells it as
-    // being carried by the page rather than looping on its own timer
     if (factor < 0) direction.current = -1;
     else if (factor > 0) direction.current = 1;
 

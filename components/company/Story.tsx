@@ -18,18 +18,6 @@ const STORY = {
     "Make every digital identity verifiable, every action governable, and every interaction trustworthy.",
 } as const;
 
-/**
- * The founding story, with the mission pulled out beside it.
- *
- * The two columns move at different rates as the section passes, so the
- * mission card rises against the prose rather than sitting level with it —
- * the mission is the conclusion the story arrives at, and the parallax is what
- * gives it that weight without setting it in a larger face.
- *
- * The card carries its own weave, masked to a corner: it is the only place on
- * the interior pages where the fabric appears inside a surface rather than
- * behind one, which is what marks it as the statement of the page.
- */
 export default function Story() {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
@@ -72,8 +60,6 @@ export default function Story() {
                 lift={18}
                 className="overflow-hidden rounded-2xl border border-line bg-canvas-2 p-8 lg:p-9"
               >
-                {/* the fabric, kept to the lower corner so it never runs
-                    behind the mission statement itself */}
                 <div
                   aria-hidden
                   className="pointer-events-none absolute inset-0 opacity-70 [mask-image:radial-gradient(80%_70%_at_100%_100%,black,transparent)]"

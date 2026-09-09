@@ -1,20 +1,59 @@
-import Chapters from "@/components/platform/Chapters";
-import FabricStack from "@/components/platform/FabricStack";
-import CoreOrbit from "@/components/platform/CoreOrbit";
+import NumberedGrid from "@/components/NumberedGrid";
 import PageClosing from "@/components/PageClosing";
 import PageHero from "@/components/PageHero";
+import CoreOrbit from "@/components/platform/CoreOrbit";
+import FabricStack from "@/components/platform/FabricStack";
+import PlaneArchitecture from "@/components/platform/PlaneArchitecture";
+import StatementBanner from "@/components/platform/StatementBanner";
 import { pageMetadata } from "@/lib/seo";
 
 const PLATFORM_HERO = {
   breadcrumb: [{ label: "Home", href: "/" }, { label: "Platform" }],
   eyebrow: "The Fidar Platform",
-  headline: "One cryptographic core. Two platforms.",
-  sub: "Fidar is built from a single cryptographic identity core — algorithm-agile, non-forgeable, and equally at home issuing an identity to a person or an AI agent. Identi5 and Agenti5 are two applications of that same core.",
+  headline: "One cryptographic core. Four security planes.",
+  sub: "Fidar is a trust architecture — not another security silo. Veri5, Identi5, Gatei5 and Agenti5 solve different problems while sharing identity, policy, cryptography and proof.",
   ctas: [
     { label: "Book a Demo", href: "/book-a-demo", variant: "primary" as const },
     { label: "Visit the Trust Center", href: "/trust-center", variant: "ghost" as const },
   ],
 };
+
+const PRIMITIVES = {
+  eyebrow: "Shared trust primitives",
+  headline: "The same proof layer, applied differently.",
+  items: [
+    {
+      num: "ID",
+      title: "Cryptographic identity",
+      body: "Bind identities to trustworthy credentials, devices, applications or agent provenance.",
+    },
+    {
+      num: "AU",
+      title: "Authentication & authorization",
+      body: "Establish who or what is acting, then evaluate whether the requested access or action is permitted.",
+    },
+    {
+      num: "GV",
+      title: "Policy-driven governance",
+      body: "Translate enterprise policy into enforceable controls across humans, applications and autonomous systems.",
+    },
+    {
+      num: "PR",
+      title: "Verifiable proof",
+      body: "Create an attributable record of identity, authority, decision and consequential action.",
+    },
+    {
+      num: "PQ",
+      title: "Algorithm agility",
+      body: "Design cryptographic dependencies so enterprises can evolve toward post-quantum algorithms without identity re-platforming.",
+    },
+    {
+      num: "IN",
+      title: "Integration-first",
+      body: "Work with existing IdPs, SIEMs, applications, APIs, cloud platforms and security controls rather than replacing the entire stack.",
+    },
+  ],
+} as const;
 
 const PLATFORM_CLOSING = {
   eyebrow: "Book a Demo",
@@ -26,7 +65,7 @@ export const metadata = pageMetadata({
   path: "/platform/",
   title: "Platform",
   description:
-    "One cryptographic core, two platforms. Identi5 governs human identity, Agenti5 governs AI agents, and Authi5 delivers phishing-resistant authentication — all on the same algorithm-agile fabric.",
+    "One cryptographic core, four security planes. Veri5 authenticates customers, Identi5 governs workforce identity, Gatei5 enforces Zero Trust access and Agenti5 governs AI agents — all on the same algorithm-agile fabric.",
 });
 
 export default function PlatformPage() {
@@ -34,20 +73,20 @@ export default function PlatformPage() {
     <>
       <PageHero {...PLATFORM_HERO} />
 
-      {/* Pinned: the six links stack into one fabric as you scroll. The
-          homepage already walks a request along this chain as a running trace,
-          so this says the other half of the claim — that the six are layers of
-          one object, not six products. */}
+      <PlaneArchitecture />
+
+      <NumberedGrid {...PRIMITIVES} columns={3} />
+
       <FabricStack />
 
-      <Chapters />
-
-      {/* Pinned: the core holds while its three properties are read, each
-          docking a ring as it arrives. */}
       <CoreOrbit />
 
-      {/* no second way out here: the default one is the architecture overview,
-          which is this page */}
+      <StatementBanner
+        eyebrow="The Fidar thesis"
+        headline="Every digital identity should be verifiable. Every permission should have a purpose. Every consequential action should be attributable."
+        body="That is how trust moves from a security feature to foundational infrastructure."
+      />
+
       <PageClosing {...PLATFORM_CLOSING} secondary={null} />
     </>
   );

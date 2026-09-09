@@ -3,19 +3,6 @@
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { Fragment, useRef } from "react";
 
-/**
- * A paragraph that brightens word by word as it is scrolled through.
- *
- * The reading position is the scroll position: words ahead of it sit at a low
- * opacity and resolve to full ink as they are reached. It turns a long block
- * of prose into something with a pace, which is the one thing a wall of body
- * copy cannot otherwise have.
- *
- * The text is a single `aria-label` on the wrapper and every word is hidden
- * from the accessibility tree, so a screen reader gets one clean sentence
- * rather than a stream of fragments — and a reduced-motion reader gets the
- * paragraph at full contrast with no scroll dependency at all.
- */
 function Word({
   children,
   progress,
@@ -47,8 +34,6 @@ export default function ScrubText({
 
   const { scrollYProgress } = useScroll({
     target: ref,
-    // starts once the paragraph is well into view and finishes before it
-    // leaves, so the last word is lit while it can still be read
     offset: ["start 0.85", "end 0.45"],
   });
 
@@ -65,8 +50,6 @@ export default function ScrubText({
   return (
     <p ref={ref} aria-label={text} className={className}>
       {words.map((w, i) => {
-        // each word gets its own slice, overlapping its neighbours so the
-        // brightening reads as a sweep rather than as words switching on
         const start = i / words.length;
         const end = (i + 1.8) / words.length;
         return (

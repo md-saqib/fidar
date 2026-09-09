@@ -9,14 +9,6 @@ import Pinned from "../motion/Pinned";
 import Reveal from "../motion/Reveal";
 import { Eyebrow, Shell } from "../ui";
 
-/**
- * Heading for the comparison stage.
- *
- * NEW COPY — not from the client's deck. The comparison was previously three
- * unlabelled columns; once it became a pinned stage it needed a title to hold.
- * Both lines only restate the framing the three columns already carry, but
- * they are ours rather than the client's and should be signed off.
- */
 const WHY_COMPARE_LEAD = {
   eyebrow: "The Category Gap",
   headline: "Two categories of tool. Neither was built for both.",
@@ -60,27 +52,8 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 /** Rows are compared across all three columns at once, so the count is shared. */
 const ROWS = COMPARE[0].rows.length;
-/**
- * One stage per row, and the first row is already up when the section pins.
- * Giving the headings a stage of their own left the reader looking at three
- * near-empty cards for the first screenful of a four-viewport pin, which reads
- * as a page that has failed to load rather than as a comparison about to build.
- */
 const STAGES = ROWS;
 
-/**
- * The three-way comparison, built one row at a time.
- *
- * The section pins and the comparison assembles: the three column headings
- * arrive first, then a single claim lands across all three columns at once, so
- * the reader is always comparing like with like instead of reading three
- * separate lists top to bottom. As the rows accumulate the two point-tool
- * columns recede and desaturate while the fabric column comes forward — the
- * client's own framing (the two stated as gaps, Fidar as wins) made structural.
- *
- * Nothing here is scored or rated: every line is the client's own copy, laid
- * out in parallel rather than reduced to a metric the client never gave.
- */
 function CompareStageInner({ progress }: { progress: MotionValue<number> }) {
   const stage = useStageIndex(progress, STAGES);
   const revealed = stage + 1;
@@ -157,10 +130,6 @@ function CompareStageInner({ progress }: { progress: MotionValue<number> }) {
                 </h3>
               </div>
 
-              {/* Every row keeps its box from the start and only its contents
-                  fade in. Animating the height instead would make all three
-                  columns grow at different rates and the rows would stop
-                  lining up across them — which is the whole point. */}
               <ul className="relative mt-6 space-y-3 border-t border-line pt-5">
                 {entry.rows.map((r, ri) => (
                   <li key={r} className="flex min-h-[2.75rem] gap-3 text-[13px] leading-relaxed">

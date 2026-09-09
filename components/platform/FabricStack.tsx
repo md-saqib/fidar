@@ -39,15 +39,6 @@ function accentAt(i: number) {
   return `color-mix(in srgb, var(--agent) ${Math.round(t * 100)}%, var(--human))`;
 }
 
-/**
- * One layer of the fabric.
- *
- * The plate is a flat square living in the stage's rotated 3D space. It drops
- * along the stage's own Z axis — which, once the stage is tipped back, reads
- * as falling from above onto the stack — and lands at its resting depth. Each
- * plate therefore has to animate `z`, not `y`: `y` would slide it *across* the
- * tilted plane instead of down onto it.
- */
 function Plate({
   progress,
   i,
@@ -91,8 +82,6 @@ function Plate({
               : "none",
         }}
       />
-      {/* the corner ticks — they make the plate read as a drawn plane rather
-          than a translucent rectangle */}
       {[
         "left-0 top-0 border-l-2 border-t-2",
         "right-0 top-0 border-r-2 border-t-2",
@@ -110,15 +99,6 @@ function Plate({
   );
 }
 
-/**
- * The stage: six plates settling into one stack.
- *
- * The homepage already walks a request along this chain as a running trace, so
- * repeating that here would have said the same thing twice. This says the
- * other half of the claim instead — that the six links are *layers of one
- * fabric*, not six products — by building them into a single solid object the
- * reader watches assemble.
- */
 function StackStage({ progress }: { progress: MotionValue<number> }) {
   const [active, setActive] = useState(0);
 
@@ -156,9 +136,6 @@ function StackStage({ progress }: { progress: MotionValue<number> }) {
             ))}
           </div>
 
-          {/* Fixed height: the swapping cards are absolutely positioned so one
-              can leave while the next arrives, and without a reserved box the
-              column would collapse between them. */}
           <div className="relative mt-8 h-[11rem]">
             <AnimatePresence mode="wait">
               <motion.div
@@ -205,9 +182,6 @@ function StackStage({ progress }: { progress: MotionValue<number> }) {
           </div>
         </div>
 
-        {/* ---- right: the stack ----
-            One shared perspective and one tipped stage, so all six plates
-            share a vanishing point and read as a single object. */}
         <div
           aria-hidden
           className="relative mx-auto aspect-square w-full max-w-[30rem]"
@@ -235,11 +209,6 @@ function StackStage({ progress }: { progress: MotionValue<number> }) {
   );
 }
 
-/**
- * Below the pin gate the same six layers become a plain ladder — every link
- * readable at once, nothing depending on a scroll position a phone would have
- * had to fake.
- */
 function StackList() {
   return (
     <Shell className="py-20">

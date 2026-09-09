@@ -24,33 +24,6 @@ const SIGNALS = [
 
 type NetworkInfo = { saveData?: boolean };
 
-/**
- * The hero's footage, and the frame it starts life in.
- *
- * The component fills whatever box its parent gives it — the parent is what
- * animates that box from a framed panel out to the whole viewport (see Hero).
- * What lives here is everything layered *around* the video, and the rule that
- * all of it gets out of the way as the frame opens:
- *
- *   back   — the ramp, blurred, the light the whole rig sits in
- *   behind — two counter-rotating SVG orbits, the fabric it is suspended in
- *   mid    — the glass panel: brand tint, raster, sheen, corner brackets
- *   front  — signal readouts lifted toward the viewer on their own Z plane
- *
- * The rig rests turned away from the viewer — see the resting pose below —
- * because that angle is the whole point: four planes at four depths only read
- * as depth when there is enough rotation for them to parallax against each
- * other.
- *
- * They are framing devices, though. Full-screen they would be furniture on top
- * of a film, so `openness` (0 = framed, 1 = full bleed) fades every one of them
- * out, squares the rig up and thins the tint — by the time the video owns the
- * screen, it is just the video.
- *
- * On the reliability of the thing actually appearing, see lib/heroVideo.ts.
- * The short version: a lone `loadeddata` listener loses the race against a
- * warm cache, which is what left the hero blank at random.
- */
 export default function HeroVideo({
   openness,
   revealed,
@@ -58,11 +31,6 @@ export default function HeroVideo({
 }: {
   /** 0 → 1 as the frame opens to full screen */
   openness: MotionValue<number>;
-  /**
-   * Whether the boot curtain has gone. The readouts arrive on this rather than
-   * on mount — mount happens under the loader, so they would otherwise be
-   * sitting there already finished when the shutter opens.
-   */
   revealed: boolean;
   className?: string;
 }) {
@@ -72,35 +40,15 @@ export default function HeroVideo({
   const [blocked, setBlocked] = useState(false);
   const [visible, setVisible] = useState(false);
 
-  // ---- pointer tilt ----
-  // Raw −0.5…0.5 offsets from the centre of the *viewport*, smoothed by a
-  // spring so the panel settles instead of tracking the cursor one-to-one.
-  //
-  // Viewport-relative, and listened for on the window, rather than measured
-  // against this element from its own onPointerMove. Two reasons, both real:
-  // the panel is under half the screen, so a rig that only answers while the
-  // cursor is directly over it feels dead for most of the hero; and the copy
-  // column is an absolutely-positioned sibling that covers the whole stage, so
-  // it swallowed every pointer event before one could reach here.
   const px = useMotionValue(0);
   const py = useMotionValue(0);
   const spring = { stiffness: 110, damping: 18, mass: 0.6 };
   const sx = useSpring(px, spring);
   const sy = useSpring(py, spring);
 
-  // ---- the resting pose ----
-  // The panel does not sit square to the viewer. It rests turned away on its
-  // Y axis and tipped slightly back, which is what makes the layered planes
-  // read as depth rather than as a stack of flat cards — at 0 degrees the
-  // parallax between them is invisible and the whole rig falls flat.
-  //
-  // It squares up as the frame opens, because a full-bleed video on a 17
-  // degree slant just looks broken.
   const restY = useTransform(openness, [0, 1], [-17, 0]);
   const restX = useTransform(openness, [0, 1], [6, 0]);
 
-  // Pointer tilt rides on top of the resting pose and is damped by the same
-  // curve, so both are gone by the time the video owns the screen.
   const damp = useTransform(openness, [0, 0.7], [1, 0]);
   const rotateY = useTransform(
     [sx, damp, restY],
@@ -111,16 +59,11 @@ export default function HeroVideo({
     ([y, d, rest]: number[]) => y * 20 * d + rest,
   );
 
-  // A little bodily movement alongside the rotation. Rotation alone reads as a
-  // panel on a hinge; a few pixels of drift with it reads as an object held in
-  // space, which is the whole illusion.
   const driftX = useTransform([sx, damp], ([x, d]: number[]) => x * 26 * d);
   const driftY = useTransform([sy, damp], ([y, d]: number[]) => y * 16 * d);
 
   // every framing device fades on the same curve, slightly ahead of the tilt
   const chrome = useTransform(openness, [0, 0.45], [1, 0]);
-  // the back glow has its own, because it rests below full strength — an
-  // inline opacity would otherwise override the class that held it there
   const glow = useTransform(openness, [0, 0.45], [0.7, 0]);
   const tint = useTransform(openness, [0, 0.6], [0.38, 0.12]);
   const radius = useTransform(openness, [0, 1], [26, 0]);
@@ -142,8 +85,6 @@ export default function HeroVideo({
       markHeroVideoReady();
     });
 
-    // Autoplay can be refused (low-power mode, policy) and a single attempt
-    // would leave a frozen first frame, so retry on every fresh chance.
     const kick = () => {
       if (el.paused) el.play().catch(() => {});
     };
@@ -198,12 +139,6 @@ export default function HeroVideo({
         }
         className="relative h-full w-full"
       >
-        {/* ---- back plane: the light the panel sits in ----
-            The ramp itself, blurred past recognition and pushed a long way
-            back on Z. It is the deepest plane in the rig, so it swings widest
-            as the panel turns — and it is the only place the full sweep
-            appears at size, which is what ties the headline's gradient and the
-            hero's glow together as one colour. */}
         <motion.div
           aria-hidden
           style={
@@ -284,8 +219,6 @@ export default function HeroVideo({
           style={reduced ? undefined : { borderRadius: radius }}
           className="relative h-full w-full overflow-hidden rounded-[26px] shadow-[0_50px_120px_-40px_rgba(10,6,18,0.8)]"
         >
-          {/* under-layer, so there is never a blank rectangle while the file
-              buffers or when Save-Data refuses it outright */}
           <div
             aria-hidden
             className="absolute inset-0"
@@ -298,8 +231,6 @@ export default function HeroVideo({
           {!blocked && (
             <video
               ref={videoRef}
-              // the loader looks for this to decide whether this route has
-              // footage worth holding the curtain for
               data-hero-video
               src={asset("/hero.mp4")}
               muted
@@ -316,11 +247,6 @@ export default function HeroVideo({
             />
           )}
 
-          {/* Brand tint over the footage. `soft-light` keeps the video's own
-              contrast and only bends its hue toward the ramp, so the panel
-              belongs to the palette instead of sitting on top of it. It thins
-              as the frame opens — full screen, the grade should be the
-              footage's own. */}
           <motion.div
             aria-hidden
             style={reduced ? { opacity: 0.38 } : { opacity: tint }}
@@ -363,8 +289,6 @@ export default function HeroVideo({
               </div>
             )}
 
-            {/* Corner brackets, drawn as strokes rather than borders so they
-                can carry the ramp and ignore the panel's own radius. */}
             <svg
               viewBox="0 0 100 100"
               preserveAspectRatio="none"
@@ -414,10 +338,6 @@ export default function HeroVideo({
           />
         </motion.div>
 
-        {/* ---- front: the readouts ----
-            Lifted well off the glass so they swing widest when the rig tilts —
-            the parallax against the footage is what sells the depth. Hidden
-            below `sm`, where they would cover the video. */}
         <motion.div
           aria-hidden
           style={reduced ? undefined : { opacity: chrome, transformStyle: "preserve-3d" }}

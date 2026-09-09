@@ -1,21 +1,3 @@
-/**
- * Generates the social share cards and the favicons.
- *
- *   node scripts/og.mjs        (or: npm run og)
- *
- * Each card is a real 1200x630 capture of that page's own hero, taken from the
- * static export in `out/`, so the card can never drift from the page it links
- * to. Re-run after `npm run build` whenever hero copy or art changes, then
- * build once more so the fresh PNGs are copied into `out/`.
- *
- * Chrome is driven through its headless screenshot flag rather than a headless
- * browser dependency; set CHROME_PATH if it lives somewhere unusual.
- *
- * Unlike the sister site, the icons here are rendered from the brand mark's
- * own SVG rather than resampled from a source PNG — Fidar has no raster
- * artwork, and the mark is vector to begin with, so there is nothing to lose
- * by drawing it at the exact size each icon needs.
- */
 import { execFile } from "node:child_process";
 import fs from "node:fs";
 import http from "node:http";
@@ -115,21 +97,11 @@ const MARK = `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000
   <circle cx="12" cy="12" r="2.4" fill="url(#g)"/>
 </svg>`;
 
-/**
- * Reframes a live page into a 1200x630 card.
- *
- * The hero is already exactly one viewport tall, so the stage needs no
- * re-centring — rendering at a real desktop width and scaling the whole frame
- * down is enough. Laying the page out at 1200px instead would reflow the
- * headline, which is sized in vw.
- */
 const HARNESS = (route) => `<!doctype html><meta charset="utf-8">
 <style>
 html,body{margin:0;width:${CARD_W}px;height:${CARD_H}px;overflow:hidden;background:#07090f}
 #f{width:${STAGE_W}px;height:${STAGE_H}px;border:0;display:block;
   transform:scale(${CARD_W / STAGE_W});transform-origin:top left}
-/* The lockup lives out here, not inside the page: anything appended to the
-   app's own <body> gets discarded when React hydrates over it. */
 #mark{position:absolute;right:56px;top:40px;z-index:9;display:flex;
   align-items:center;gap:12px;pointer-events:none}
 #mark svg{height:26px;width:26px;display:block}
@@ -146,15 +118,9 @@ document.getElementById('f').onload = () => {
   d.documentElement.classList.remove('light');
   const css = d.createElement('style');
   css.textContent = \`
-    /* Only chrome comes off. The hero is sized in svh and its type in vw, so
-       imposing a height or a width on the section would reflow it. */
     header { display: none !important; }
     /* the scroll-progress hairline would sit on the card's top edge */
     div[class*="z-[70]"] { display: none !important; }
-    /* The home hero is exactly one viewport, so nothing follows it inside
-       the card anyway. On the interior pages the hero is shorter, and
-       letting the next section show fills the frame instead of leaving a
-       band of empty canvas along the bottom. */
     footer { display: none !important; }
     body { overflow: hidden !important; }
   \`;
@@ -162,11 +128,6 @@ document.getElementById('f').onload = () => {
 };
 </script>`;
 
-/**
- * The tab icon: the brand mark on the dark canvas, drawn at the exact size the
- * browser asks for. An Apple touch icon is composited onto white if it is
- * transparent, so the tile is painted rather than left clear.
- */
 const ICON_HTML = (size) => `<!doctype html><meta charset="utf-8">
 <style>
 html,body{margin:0;width:${size}px;height:${size}px;background:transparent}
@@ -177,11 +138,6 @@ svg{width:${Math.round(size * 0.62)}px;height:${Math.round(size * 0.62)}px;displ
 </style>
 <div class="tile">${MARK}</div>`;
 
-/**
- * Must stay async: the page being captured is served by the HTTP server in
- * this same process, so a blocking spawn would deadlock — Chrome waiting on a
- * request that Node cannot answer until Chrome exits.
- */
 function shoot(chrome, url, outFile, width, height) {
   return new Promise((resolve, reject) => {
     const child = execFile(
@@ -190,14 +146,10 @@ function shoot(chrome, url, outFile, width, height) {
         "--headless=new",
         "--disable-gpu",
         "--hide-scrollbars",
-        // settles every entrance animation before the shutter, so the card is
-        // the page at rest rather than mid-reveal
         "--force-prefers-reduced-motion",
         "--force-color-profile=srgb",
         "--virtual-time-budget=9000",
         "--default-background-color=00000000",
-        // Deliberately no --user-data-dir: a brand-new profile makes headless
-        // Chrome hang on first-run setup, so these reuse the default one.
         "--no-first-run",
         "--no-default-browser-check",
         "--mute-audio",
@@ -207,8 +159,6 @@ function shoot(chrome, url, outFile, width, height) {
       ],
       { timeout: 90_000, windowsHide: true },
       () => {
-        // Chrome's exit code is unreliable in headless screenshot mode; the
-        // file landing on disk is the only signal that matters.
         if (fs.existsSync(outFile)) resolve();
         else reject(new Error(`Chrome wrote nothing for ${url}`));
       },

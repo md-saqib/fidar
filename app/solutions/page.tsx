@@ -33,9 +33,6 @@ export default function SolutionsPage() {
     <>
       <PageHero {...SOLUTIONS_HERO} />
 
-      {/* Pinned: the three ways in cycle on one stage before the reader is
-          asked to pick one from a tab strip. Every entry deep-links into the
-          browser below, so the stage doubles as navigation. */}
       <LensStage />
 
       <SolutionsBrowser />

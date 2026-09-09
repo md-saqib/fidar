@@ -1,15 +1,3 @@
-/**
- * Demo-request submission.
- *
- * The site is a static export, so there is no server to post to. This is a
- * swappable adapter: set NEXT_PUBLIC_FORM_ENDPOINT (Formspree, Web3Forms, or
- * any endpoint accepting a JSON POST) and submissions go there for real.
- * Without a key configured we fall back to composing a prefilled mail to the
- * team rather than silently dropping the enquiry on the floor.
- *
- * Swapping this for a first-party API route later means changing this file
- * only — no caller knows which path it took.
- */
 const ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "";
 
 export const CONTACT_EMAIL = "connect@fidar.ai";
@@ -27,8 +15,6 @@ export type SubmitResult = { ok: true; via: "endpoint" | "mailto" } | { ok: fals
 
 export async function submitDemo(data: DemoRequest): Promise<SubmitResult> {
   if (!ENDPOINT) {
-    // No endpoint configured — hand the enquiry to the user's mail client with
-    // every field already filled in, so nothing they typed is lost.
     const body = [
       `Name: ${data.name}`,
       `Email: ${data.email}`,

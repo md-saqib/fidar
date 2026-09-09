@@ -3,20 +3,6 @@
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import { useRef } from "react";
 
-/**
- * A vertical rule that draws itself as its section scrolls past.
- *
- * Used wherever the page is making a sequential argument — the manifesto, the
- * compliance roadmap — because a line that fills as you read is what turns a
- * list of cards into a progression.
- *
- * The rail sits at the container's left edge and the rows are indented past
- * it, so it never needs a column of its own in the layout. Both halves of that
- * — the indent and the markers' negative offset — read `--rail-gap`, which is
- * declared here once: a row's marker is positioned inside the *padded* list,
- * so it has to be pulled back by exactly the indent to land on the rail, and
- * hard-coding that number in two files is how the two drift apart.
- */
 export default function ScrollRail({
   children,
   className = "",
@@ -27,9 +13,6 @@ export default function ScrollRail({
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
-    // start drawing when the section's top reaches three quarters down the
-    // viewport, finish when its bottom clears the middle — so the line is
-    // full at the moment the last row is read, not after it has left
     offset: ["start 0.75", "end 0.55"],
   });
   const scaleY = useSpring(scrollYProgress, {
@@ -42,8 +25,6 @@ export default function ScrollRail({
   return (
     <div
       ref={ref}
-      // the gutter is 0 below `sm`, where the rail is hidden and the rows run
-      // full width
       className={`relative [--rail-gap:0rem] sm:[--rail-gap:2.5rem] lg:[--rail-gap:4rem] ${className}`}
     >
       <div

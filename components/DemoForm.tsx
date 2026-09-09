@@ -22,11 +22,6 @@ const EMPTY: DemoRequest = {
   message: "",
 };
 
-/**
- * Focus is drawn as a ring rather than a border swap, so the field does not
- * shift by a pixel when it gains focus, and the ring is tinted with the human
- * thread — this is the one form on the site a person fills in themselves.
- */
 const field =
   "w-full rounded-xl border border-line bg-canvas px-4 py-3 text-sm text-ink outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-faint focus:border-human/50 focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--human)_12%,transparent)]";
 const label =
@@ -54,21 +49,6 @@ function Field({
   );
 }
 
-/**
- * The demo request form.
- *
- * Validation is the browser's own (`required`, `type="email"`) plus a check
- * that the work email is not obviously personal — the client asks for a work
- * address, and catching it here is kinder than a reply three days later.
- *
- * Submission goes through lib/submitDemo, which posts to a form endpoint when
- * one is configured and otherwise composes a prefilled mail. Either way the
- * user sees the same confirmation, so the page never depends on which path ran.
- *
- * The meter along the top edge fills as the form is completed. It is progress,
- * not validation — it never blocks or warns, it just tells the reader how much
- * of the form is left, which is the thing a long form is usually silent about.
- */
 export default function DemoForm() {
   const [data, setData] = useState<DemoRequest>(EMPTY);
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
@@ -84,8 +64,6 @@ export default function DemoForm() {
     ) =>
       setData((d) => ({ ...d, [k]: e.target.value }));
 
-  // `interest` is excluded: it ships with a valid default, so counting it
-  // would start the meter part-filled before anything had been typed
   const tracked = ["name", "email", "company", "role", "message"] as const;
   const filled = tracked.filter((k) => data[k].trim().length > 0).length;
   const progress = filled / tracked.length;
@@ -170,10 +148,6 @@ export default function DemoForm() {
         ) : (
           <motion.form
             key="form"
-            // Guarded like every other entrance on the site. This is the one
-            // element whose *visibility* depends on a JS animation finishing:
-            // if it never runs, an unguarded `opacity: 0` leaves the whole
-            // form present, focusable and completely invisible.
             initial={reduced ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.3 }}

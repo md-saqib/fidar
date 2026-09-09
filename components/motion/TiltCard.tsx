@@ -4,16 +4,6 @@ import { motion, useMotionTemplate, useMotionValue, useSpring } from "motion/rea
 import { useRef } from "react";
 import { usePointerFine } from "@/lib/useMediaQuery";
 
-/**
- * A card that tilts in 3D toward the pointer and carries a spotlight that
- * tracks it.
- *
- * The tilt lives on an inner layer with its own perspective so a transformed
- * ancestor (a pinned stage, a parallax drift) cannot flatten it. The spotlight
- * is a radial gradient positioned from raw pointer coordinates — it is
- * deliberately *not* springed, because a lagging highlight on a springing card
- * reads as a rendering fault rather than as depth.
- */
 export default function TiltCard({
   children,
   intensity = 6,
@@ -44,8 +34,6 @@ export default function TiltCard({
     const r = el.getBoundingClientRect();
     const px = (e.clientX - r.left) / r.width;
     const py = (e.clientY - r.top) / r.height;
-    // y drives the x-axis rotation and vice versa — a pointer at the top must
-    // tip the card away from the viewer, not sideways
     rx.set((0.5 - py) * intensity * 2);
     ry.set((px - 0.5) * intensity * 2);
     mx.set(px * 100);

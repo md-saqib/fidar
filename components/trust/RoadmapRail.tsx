@@ -22,19 +22,6 @@ const ROADMAP = {
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-/**
- * The compliance roadmap, as a sequence rather than a set of tiles.
- *
- * The client is explicit that Fidar does not claim a certification before it
- * is achieved, so nothing here may look like a badge. A rail with each
- * standard sitting at its own stop reads as progress toward something —
- * which is exactly the claim being made — and the deliberately partial bar on
- * each row says "under way" without putting a number on it.
- *
- * The bars are given varying widths so the column does not read as a single
- * uniform state; they are illustrative of motion, not a percentage, which is
- * why no figure is shown against them.
- */
 const REACH = [0.62, 0.48, 0.55, 0.34, 0.4, 0.3];
 
 export default function RoadmapRail() {
@@ -69,9 +56,6 @@ export default function RoadmapRail() {
                   className="absolute left-[calc(var(--rail-gap)*-1-4.5px)] top-[2.3rem] hidden h-[9px] w-[9px] rounded-full border border-line bg-canvas transition-colors duration-500 group-hover:border-agent sm:block"
                 />
 
-                {/* capped rather than full-bleed: `justify-between` across the
-                    whole shell threw the badge a thousand pixels from the
-                    title it qualifies, and the two stopped reading as one row */}
                 <div className="flex max-w-xl flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
                   <h3 className="font-display text-lg font-bold tracking-[-0.025em] transition-transform duration-500 group-hover:translate-x-1 lg:text-xl">
                     {r.title}
