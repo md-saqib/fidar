@@ -110,11 +110,16 @@ the room around it is not. Note that the header also re-declares `text-ink` on i
 inherits as a *resolved* value, so a token override alone leaves inherited text painted in the old
 palette.
 
-The one thing CSS cannot reach is the WebGL instrument, whose palette is compiled into shaders. It
-reads the theme in JS and rebuilds; on paper every material switches from additive blending to
-normal, and the gain each fragment shader already computes drives *alpha* instead of brightness — so
-what made the object brighter in a dark room makes it denser on a white one. See `SHIP` in
-[components/home/PlaneInstrumentGL.tsx](components/home/PlaneInstrumentGL.tsx).
+The one thing CSS cannot reach is the WebGL object on the homepage, whose palette is compiled into
+materials. It reads the theme in JS and rebuilds. Only three colours change — the panel body, the
+neutral ink a resting panel is drawn in, and the ramp stop the live one takes — because everything
+in it is a surface being composited rather than light being accumulated, and an ordinary alpha
+blend works the same on paper as in the dark. See
+[components/home/PlaneStackGL.tsx](components/home/PlaneStackGL.tsx).
+
+The object it replaced was four additively blended wireframe hoops, and additive light on white is
+invisible — which is what made the light theme unwinnable for it. Anything new that has to read on
+both surfaces should composite, not accumulate.
 
 Type is Space Grotesk (display), IBM Plex Sans (body) and IBM Plex Mono (labels and counters), all
 self-hosted at build time via `next/font/google`. The scale lives in the same file as `--text-hero`,
