@@ -266,12 +266,12 @@ function SectionHead({ onStage = false }: { onStage?: boolean }) {
           <Eyebrow>{HEAD.eyebrow}</Eyebrow>
         </Reveal>
         <h2
-          className="mt-4 font-display font-bold leading-[1.04] tracking-[-0.04em]"
-          style={{
-            fontSize: onStage
-              ? "clamp(1.75rem, min(3.4vw, 6svh), 3.25rem)"
-              : "var(--text-display)",
-          }}
+          className="mt-4 font-display type-head"
+          style={
+            onStage
+              ? { fontSize: "clamp(1.75rem, min(3.4vw, 6svh), 3.25rem)" }
+              : undefined
+          }
         >
           <span className="block">
             <SplitText text={HEAD.line1} />

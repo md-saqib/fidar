@@ -82,7 +82,7 @@ function Body({
           <Reveal mode="fade">
             <Eyebrow>{eyebrow}</Eyebrow>
           </Reveal>
-          <h2 className="mt-5 max-w-xl font-display font-bold leading-[1.06] tracking-[-0.035em] text-(length:--text-head)">
+          <h2 className="mt-5 max-w-xl font-display type-head">
             <SplitText text={headline} />
           </h2>
 

@@ -39,7 +39,7 @@ export default function Story() {
           <motion.div style={reduced ? undefined : { y: proseY }}>
             <Reveal>
               <Eyebrow>{STORY.eyebrow}</Eyebrow>
-              <h2 className="mt-5 font-display font-bold leading-[1.06] tracking-[-0.035em] text-(length:--text-head)">
+              <h2 className="mt-5 font-display type-head">
                 <SplitText text={STORY.headline} />
               </h2>
               {/* the founding story reads at the pace it is scrolled through */}

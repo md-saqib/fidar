@@ -28,7 +28,7 @@ function LensStageInner({ progress }: { progress: MotionValue<number> }) {
         {/* ---- left: which lens ---- */}
         <div>
           <Eyebrow>{LENS_LEAD.eyebrow}</Eyebrow>
-          <h2 className="mt-5 max-w-sm font-display font-bold leading-[1.06] tracking-[-0.035em] text-(length:--text-head)">
+          <h2 className="mt-5 max-w-sm font-display type-head">
             {LENS_LEAD.headline}
           </h2>
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-mute">
@@ -135,7 +135,7 @@ function LensList() {
     <Shell className="py-16">
       <Reveal className="max-w-xl">
         <Eyebrow>{LENS_LEAD.eyebrow}</Eyebrow>
-        <h2 className="mt-5 font-display font-bold leading-[1.06] tracking-[-0.035em] text-(length:--text-head)">
+        <h2 className="mt-5 font-display type-head">
           {LENS_LEAD.headline}
         </h2>
         <p className="mt-5 text-sm leading-relaxed text-mute">{LENS_LEAD.body}</p>

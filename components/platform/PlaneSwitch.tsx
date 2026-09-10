@@ -19,7 +19,7 @@ export default function PlaneSwitch({ current }: { current: string }) {
         </Reveal>
 
         <Reveal delay={80}>
-          <h2 className="mt-5 max-w-2xl font-display font-bold leading-[1.05] tracking-[-0.035em] text-(length:--text-head)">
+          <h2 className="mt-5 max-w-2xl font-display type-head">
             One cryptographic core underneath all four.
           </h2>
         </Reveal>

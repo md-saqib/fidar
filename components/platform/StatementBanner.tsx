@@ -115,7 +115,7 @@ export default function StatementBanner({
               <Eyebrow>{eyebrow}</Eyebrow>
             </Reveal>
 
-            <h2 className="mt-6 font-display font-bold leading-[1.04] tracking-[-0.038em] text-(length:--text-display)">
+            <h2 className="mt-6 font-display type-head">
               <SplitText text={headline} />
             </h2>
 

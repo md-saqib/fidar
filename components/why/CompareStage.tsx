@@ -62,7 +62,7 @@ function CompareStageInner({ progress }: { progress: MotionValue<number> }) {
     <Shell className="w-full">
       <div className="mx-auto max-w-3xl text-center">
         <Eyebrow className="justify-center">{WHY_COMPARE_LEAD.eyebrow}</Eyebrow>
-        <h2 className="mt-5 font-display font-bold leading-[1.06] tracking-[-0.035em] text-(length:--text-head)">
+        <h2 className="mt-5 font-display type-head">
           {WHY_COMPARE_LEAD.headline}
         </h2>
       </div>
@@ -170,7 +170,7 @@ function CompareList() {
     <Shell className="py-20">
       <Reveal className="mx-auto max-w-3xl text-center">
         <Eyebrow className="justify-center">{WHY_COMPARE_LEAD.eyebrow}</Eyebrow>
-        <h2 className="mt-5 font-display font-bold leading-[1.06] tracking-[-0.035em] text-(length:--text-head)">
+        <h2 className="mt-5 font-display type-head">
           {WHY_COMPARE_LEAD.headline}
         </h2>
       </Reveal>

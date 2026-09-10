@@ -66,7 +66,7 @@ export default function Offices() {
       <Shell>
         <Reveal className="max-w-2xl">
           <Eyebrow>{WHERE_WE_WORK.eyebrow}</Eyebrow>
-          <h2 className="mt-5 font-display font-bold leading-[1.06] tracking-[-0.035em] text-(length:--text-head)">
+          <h2 className="mt-5 font-display type-head">
             <SplitText text={WHERE_WE_WORK.headline} />
           </h2>
         </Reveal>

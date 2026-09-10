@@ -44,7 +44,7 @@ export default function NumberedGrid({
       <Shell>
         <Reveal className="max-w-3xl">
           <Eyebrow>{eyebrow}</Eyebrow>
-          <h2 className="mt-5 max-w-2xl font-display font-bold leading-[1.06] tracking-[-0.035em] text-(length:--text-head)">
+          <h2 className="mt-5 max-w-2xl font-display type-head">
             <SplitText text={headline} />
           </h2>
           {lead && (

@@ -145,7 +145,7 @@ function CoreStage({ progress }: { progress: MotionValue<number> }) {
       <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <div>
           <Eyebrow>{CORE.eyebrow}</Eyebrow>
-          <h2 className="mt-5 max-w-md font-display font-bold leading-[1.06] tracking-[-0.035em] text-(length:--text-head)">
+          <h2 className="mt-5 max-w-md font-display type-head">
             {CORE.headline}
           </h2>
           <p className="mt-5 max-w-md text-sm leading-relaxed text-mute">{CORE.body}</p>
@@ -206,7 +206,7 @@ function CoreList() {
         <div className="order-2 lg:order-1">
           <Reveal>
             <Eyebrow>{CORE.eyebrow}</Eyebrow>
-            <h2 className="mt-5 font-display font-bold leading-[1.06] tracking-[-0.035em] text-(length:--text-head)">
+            <h2 className="mt-5 font-display type-head">
               {CORE.headline}
             </h2>
             <p className="mt-5 max-w-md text-sm leading-relaxed text-mute lg:text-base">

@@ -6,9 +6,9 @@ import {
   useScroll,
   useTransform,
 } from "motion/react";
-import Link from "next/link";
-import { Fragment, useRef } from "react";
+import { useRef } from "react";
 import { useTheme } from "@/lib/useTheme";
+import Breadcrumb, { type Crumb } from "./Breadcrumb";
 import Aurora from "./motion/Aurora";
 import Reveal from "./motion/Reveal";
 import ScrambleText from "./motion/ScrambleText";
@@ -16,7 +16,6 @@ import SplitText from "./motion/SplitText";
 import ThreadWeave from "./motion/ThreadWeave";
 import { Button, Eyebrow, Shell } from "./ui";
 
-type Crumb = { label: string; href?: string };
 type Cta = { label: string; href: string; variant: "primary" | "ghost" };
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -87,37 +86,7 @@ export default function PageHero({
 
       <motion.div style={reduced ? undefined : { y: copyY, opacity: copyOpacity }}>
         <Shell className="relative">
-          <Reveal mode="fade">
-            <nav aria-label="Breadcrumb">
-              <ol className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-faint">
-                {breadcrumb.map((c, i) => (
-                  <Fragment key={c.label}>
-                    {i > 0 && (
-                      <li aria-hidden className="text-line-2">
-                        /
-                      </li>
-                    )}
-                    <li>
-                      {c.href ? (
-                        <Link
-                          href={c.href}
-                          className="group relative transition-colors hover:text-ink"
-                        >
-                          {c.label}
-                          <span
-                            aria-hidden
-                            className="absolute -bottom-1 left-0 h-px w-0 bg-ink transition-all duration-300 group-hover:w-full"
-                          />
-                        </Link>
-                      ) : (
-                        <span className="text-mute">{c.label}</span>
-                      )}
-                    </li>
-                  </Fragment>
-                ))}
-              </ol>
-            </nav>
-          </Reveal>
+          <Breadcrumb items={breadcrumb} />
 
           <motion.div
             initial={reduced ? false : { opacity: 0, y: 12 }}
@@ -128,7 +97,7 @@ export default function PageHero({
             <Eyebrow>{eyebrow}</Eyebrow>
           </motion.div>
 
-          <h1 className="mt-5 max-w-4xl font-display font-bold leading-[1.03] tracking-[-0.035em] text-(length:--text-display)">
+          <h1 className="mt-5 max-w-4xl font-display type-display">
             <SplitText text={headline} trigger="mount" delay={0.15} />
           </h1>
 

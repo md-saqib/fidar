@@ -21,14 +21,19 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
-  --text-hero: clamp(2.25rem, 5.2vw, 4.5rem);
-  --text-display: clamp(1.875rem, 3.6vw, 3rem);
-  --text-head: clamp(1.625rem, 2.9vw, 2.5rem);
+  /* a step up on the old scale, not the mock's full size — it overlapped */
+  --text-hero: clamp(2.5rem, 5.6vw, 5rem);
+  --text-display: clamp(2.125rem, 4vw, 3.5rem);
+  --text-head: clamp(1.875rem, 3.3vw, 2.875rem);
   --text-sub: clamp(1.0625rem, 1.5vw, 1.25rem);
 }
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 :root {
+  /* the mock leaves headings at the body weight; only a wordmark goes heavy */
+  --weight-display: 400;
+  --weight-head: 400;
+
   --brand-1: #8870ff;
   --brand-2: #a95cff;
   --brand-3: #d34deb;
@@ -149,6 +154,34 @@ html.lenis body {
   outline: 2px solid var(--brand);
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+/* ---------- headings ---------- */
+
+/* one spec per level, so weight, tracking and leading travel with the size */
+.type-hero,
+.type-display {
+  font-weight: var(--weight-display);
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+.type-hero {
+  font-size: var(--text-hero);
+}
+.type-display {
+  font-size: var(--text-display);
+}
+.type-head {
+  font-size: var(--text-head);
+  font-weight: var(--weight-head);
+  letter-spacing: -0.04em;
+  line-height: 1.06;
+}
+
+/* the one place a heading still goes heavy: a product wordmark */
+.type-strong {
+  font-weight: 800;
+  letter-spacing: -0.055em;
 }
 
 /* ---------- type helpers ---------- */

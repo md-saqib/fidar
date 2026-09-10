@@ -82,7 +82,7 @@ export default function PageClosing({
                 <Eyebrow>{eyebrow}</Eyebrow>
               </Reveal>
 
-              <h2 className="mt-6 font-display font-bold leading-[1.06] tracking-[-0.035em] text-(length:--text-display)">
+              <h2 className="mt-6 font-display type-head">
                 <SplitText text={headline} />
               </h2>
             </div>

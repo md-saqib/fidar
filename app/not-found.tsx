@@ -28,7 +28,7 @@ export default function NotFound() {
         <div className="max-w-2xl">
           <Eyebrow>Error 404</Eyebrow>
 
-          <h1 className="mt-5 font-display font-bold leading-[1.02] tracking-[-0.035em] text-(length:--text-display)">
+          <h1 className="mt-5 font-display type-display">
             This route could not be <span className="thread-text">verified.</span>
           </h1>
 

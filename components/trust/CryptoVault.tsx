@@ -46,7 +46,7 @@ export default function CryptoVault() {
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
           <Reveal>
             <Eyebrow>{ARCHITECTURE_BLOCK.eyebrow}</Eyebrow>
-            <h2 className="mt-5 font-display font-bold leading-[1.06] tracking-[-0.035em] text-(length:--text-head)">
+            <h2 className="mt-5 font-display type-head">
               <SplitText text={ARCHITECTURE_BLOCK.headline} />
             </h2>
             <p className="mt-5 max-w-lg text-sm leading-relaxed text-mute lg:text-base">

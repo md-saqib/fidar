@@ -117,7 +117,7 @@ function StackStage({ progress }: { progress: MotionValue<number> }) {
         {/* ---- left: the link being laid down ---- */}
         <div>
           <Eyebrow>{ARCHITECTURE.eyebrow}</Eyebrow>
-          <h2 className="mt-5 max-w-lg font-display font-bold leading-[1.06] tracking-[-0.03em] text-(length:--text-head)">
+          <h2 className="mt-5 max-w-lg font-display type-head">
             {ARCHITECTURE.headline}
           </h2>
 
@@ -215,7 +215,7 @@ function StackList() {
     <Shell className="py-20">
       <Reveal className="max-w-3xl">
         <Eyebrow>{ARCHITECTURE.eyebrow}</Eyebrow>
-        <h2 className="mt-5 font-display font-bold leading-[1.06] tracking-[-0.035em] text-(length:--text-head)">
+        <h2 className="mt-5 font-display type-head">
           {ARCHITECTURE.headline}
         </h2>
         <p className="mt-5 text-sm leading-relaxed text-mute lg:text-base">

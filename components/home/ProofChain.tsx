@@ -127,7 +127,7 @@ export default function ProofChain() {
               <Reveal mode="fade">
                 <Eyebrow>Trust evidence</Eyebrow>
               </Reveal>
-              <h2 className="mt-5 font-display font-bold leading-[1.06] tracking-[-0.035em] text-(length:--text-head)">
+              <h2 className="mt-5 font-display type-head">
                 <SplitText text="A verifiable chain from identity to action." />
               </h2>
               <Reveal delay={140}>

@@ -164,7 +164,7 @@ export default function Hero() {
                 The cryptographic trust fabric
               </motion.span>
 
-              <h1 className="mt-5 font-display font-bold leading-[0.96] tracking-[-0.038em] text-(length:--text-hero)">
+              <h1 className="mt-5 font-display type-hero">
                 <span className="block">
                   <SplitText text="Trust every identity." delay={0.3} trigger="mount" />
                 </span>

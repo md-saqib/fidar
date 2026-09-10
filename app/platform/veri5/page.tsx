@@ -1,9 +1,11 @@
 import NumberedGrid from "@/components/NumberedGrid";
 import PageClosing from "@/components/PageClosing";
-import PageHero from "@/components/PageHero";
 import PlaneSwitch from "@/components/platform/PlaneSwitch";
 import ProductShowcase from "@/components/platform/ProductShowcase";
 import StatementBanner from "@/components/platform/StatementBanner";
+import DefenceLayers from "@/components/veri5/DefenceLayers";
+import ThreatStats from "@/components/veri5/ThreatStats";
+import Veri5Hero from "@/components/veri5/Veri5Hero";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -43,8 +45,8 @@ const TRIANGLE = {
 } as const;
 
 const DEFENCE = {
-  eyebrow: "Multi-layered defense",
-  headline: "The Triangle of Trust — plus continuous risk.",
+  eyebrow: "The controls underneath",
+  headline: "Six independent signals, resolved into one decision.",
   items: [
     {
       num: "Cryptography",
@@ -63,7 +65,7 @@ const DEFENCE = {
     },
     {
       num: "Behavior",
-      title: "Behavioral intelligence",
+      title: "Behavioral biometrics",
       body: "Use touch, keystroke and navigation patterns to identify abnormal or non-human behavior in real time.",
     },
     {
@@ -136,20 +138,11 @@ const ADVANTAGE = {
 export default function Veri5Page() {
   return (
     <>
-      <PageHero
-        breadcrumb={[
-          { label: "Home", href: "/" },
-          { label: "Platform", href: "/platform" },
-          { label: "Veri5" },
-        ]}
-        eyebrow="Veri5 · High-Assurance Authentication"
-        headline="Is that a real customer?"
-        sub="A phishing-resistant, post-quantum-ready authentication platform for banking and payments — built to reduce account takeover, credential compromise and authentication fraud without adding customer friction."
-        ctas={[
-          { label: "Book a Demo", href: "/book-a-demo", variant: "primary" },
-          { label: "See the platform", href: "/platform", variant: "ghost" },
-        ]}
-      />
+      <Veri5Hero />
+
+      <ThreatStats />
+
+      <DefenceLayers />
 
       <ProductShowcase figure="veri5" {...TRIANGLE} />
 

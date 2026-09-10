@@ -40,7 +40,7 @@ function ManifestoStage({ progress }: { progress: MotionValue<number> }) {
         {/* ---- the heading that holds ---- */}
         <div>
           <Eyebrow>{VALUES.eyebrow}</Eyebrow>
-          <h2 className="mt-5 max-w-sm font-display font-bold leading-[1.06] tracking-[-0.035em] text-(length:--text-head)">
+          <h2 className="mt-5 max-w-sm font-display type-head">
             {VALUES.headline}
           </h2>
 
@@ -121,7 +121,7 @@ function ManifestoList() {
     <Shell className="py-20">
       <Reveal className="max-w-2xl">
         <Eyebrow>{VALUES.eyebrow}</Eyebrow>
-        <h2 className="mt-5 font-display font-bold leading-[1.06] tracking-[-0.035em] text-(length:--text-head)">
+        <h2 className="mt-5 font-display type-head">
           <SplitText text={VALUES.headline} />
         </h2>
       </Reveal>
