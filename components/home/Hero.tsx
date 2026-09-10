@@ -20,19 +20,8 @@ import HeroVideo from "./HeroVideo";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-const FRAME = {
-  wide: { top: 0.17, right: 0.04, bottom: 0.13, left: 0.52 },
-  narrow: { right: 0.05, bottom: 0.05, left: 0.05 },
-};
-
-/** the copy layer's top padding, per width — it clears the fixed bar */
-const COPY_TOP = { wide: 72, narrow: 88 };
-
-/** breathing room between the bottom of the copy and the top of the frame */
-const COPY_GAP = 18;
-
-/** the frame never gets squeezed below this, however tall the copy runs */
-const MIN_FRAME_H = 190;
+/** the pinned frame's resting inset, as a fraction of the stage — wide only */
+const FRAME = { top: 0.17, right: 0.04, bottom: 0.13, left: 0.52 };
 
 export default function Hero() {
   const trackRef = useRef<HTMLElement>(null);
@@ -41,7 +30,7 @@ export default function Hero() {
   const revealed = useCurtainLifted();
   const dark = useTheme() === "dark";
 
-  const pinned = !reduced;
+  const pinned = !reduced && wide;
 
   const { scrollYProgress } = useScroll({
     target: trackRef,
@@ -55,7 +44,9 @@ export default function Hero() {
   const copyBlur = useMotionTemplate`blur(${copyBlurPx}px)`;
   const cueOpacity = useTransform(scrollYProgress, [0, 0.1], [1, 0]);
 
-  const openness = useTransform(scrollYProgress, [0.1, 0.72], [0, 1]);
+  const opennessScrub = useTransform(scrollYProgress, [0.1, 0.72], [0, 1]);
+  const shut = useMotionValue(0);
+  const openness = pinned ? opennessScrub : shut;
 
   const startTop = useMotionValue(0);
   const startRight = useMotionValue(0);
@@ -68,26 +59,14 @@ export default function Hero() {
   useEffect(() => {
     const measure = () => {
       const stage = stickyRef.current;
-      if (!stage) return;
+      if (!stage || !pinned) return;
       const h = stage.offsetHeight;
       const w = stage.offsetWidth;
 
-      if (wide) {
-        startTop.set(h * FRAME.wide.top);
-        startRight.set(w * FRAME.wide.right);
-        startBottom.set(h * FRAME.wide.bottom);
-        startLeft.set(w * FRAME.wide.left);
-        return;
-      }
-
-      const copyH = copyRef.current?.offsetHeight ?? 0;
-      const bottom = h * FRAME.narrow.bottom;
-      startTop.set(
-        Math.min(COPY_TOP.narrow + copyH + COPY_GAP, h - bottom - MIN_FRAME_H),
-      );
-      startRight.set(w * FRAME.narrow.right);
-      startBottom.set(bottom);
-      startLeft.set(w * FRAME.narrow.left);
+      startTop.set(h * FRAME.top);
+      startRight.set(w * FRAME.right);
+      startBottom.set(h * FRAME.bottom);
+      startLeft.set(w * FRAME.left);
     };
 
     measure();
@@ -97,7 +76,7 @@ export default function Hero() {
     // a late webfont reflows the headline after everything else has settled
     document.fonts?.ready?.then(measure).catch(() => {});
     return () => ro.disconnect();
-  }, [wide, revealed, startTop, startRight, startBottom, startLeft]);
+  }, [pinned, revealed, startTop, startRight, startBottom, startLeft]);
 
   const shrink = ([o, s]: number[]) => s * (1 - o);
   const topPx = useTransform([openness, startTop], shrink);
@@ -117,7 +96,7 @@ export default function Hero() {
       ref={trackRef}
       data-dark-stage={dark ? "" : undefined}
       className="stage-surface relative"
-      style={pinned ? { height: wide ? "260svh" : "230svh" } : undefined}
+      style={pinned ? { height: "260svh" } : undefined}
     >
       <div
         ref={stickyRef}
@@ -155,15 +134,13 @@ export default function Hero() {
         {/* ---------- the copy ---------- */}
         <motion.div
           style={
-            reduced
+            reduced || !pinned
               ? undefined
               : { y: copyY, opacity: copyOpacity, scale: copyScale, filter: copyBlur }
           }
           className={
             pinned
-              ? `pointer-events-none absolute inset-0 z-10 flex flex-col ${
-                  wide ? "justify-center pt-[72px]" : "justify-start pt-[88px]"
-                }`
+              ? "pointer-events-none absolute inset-0 z-10 flex flex-col justify-center pt-[72px]"
               : "relative z-10"
           }
         >
@@ -171,7 +148,7 @@ export default function Hero() {
             <div
               ref={copyRef}
               key={revealed ? "revealed" : "idle"}
-              className={pinned && wide ? "pointer-events-auto max-w-[46%]" : "pointer-events-auto"}
+              className={pinned ? "pointer-events-auto max-w-[46%]" : "pointer-events-auto"}
             >
               <motion.span
                 initial={reduced ? false : { opacity: 0, y: 12 }}
@@ -236,14 +213,14 @@ export default function Hero() {
             <HeroVideo openness={openness} revealed={revealed} />
           </motion.div>
         ) : (
-          <Shell className="mt-10">
-            <div className="mx-auto aspect-[4/3] w-full sm:aspect-[16/9]">
+          <Shell className="mt-10 sm:mt-12">
+            <div className="mx-auto aspect-[4/3] w-full max-w-[42rem] sm:aspect-[16/9] sm:max-w-none">
               <HeroVideo openness={openness} revealed={revealed} />
             </div>
           </Shell>
         )}
 
-        {pinned && wide && (
+        {pinned && (
           <motion.div
             style={{ opacity: cueOpacity }}
             className="pointer-events-none absolute inset-x-0 bottom-7 z-10"

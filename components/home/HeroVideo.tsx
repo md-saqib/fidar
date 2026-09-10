@@ -341,7 +341,7 @@ export default function HeroVideo({
         <motion.div
           aria-hidden
           style={reduced ? undefined : { opacity: chrome, transformStyle: "preserve-3d" }}
-          className="pointer-events-none absolute inset-0 hidden sm:block"
+          className="pointer-events-none absolute inset-0 hidden lg:block"
         >
           {SIGNALS.map((s, i) => (
             <motion.div

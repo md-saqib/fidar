@@ -6,6 +6,7 @@ import {
   useMotionValue,
   useReducedMotion,
   useTransform,
+  type Easing,
   type MotionValue,
 } from "motion/react";
 import { useEffect } from "react";
@@ -1244,17 +1245,27 @@ const FIGURES: Record<string, (p: FigureProps) => React.JSX.Element> = {
   agenti5: Agenti5,
 };
 
+/** draw, hold, unwind — the cycle a figure runs on where nothing scrubs it */
+const CYCLE = {
+  duration: 5.4,
+  times: [0, 0.52, 0.88, 1],
+  ease: [EASE, "linear", [0.55, 0, 1, 0.45]] as Easing[],
+};
+
 export default function PlaneFigure({
   id,
   color,
   live,
   phase,
+  loop = false,
   className = "",
 }: {
   id: string;
   color: string;
   live: boolean;
   phase?: MotionValue<number>;
+  /** replay for as long as it is live, rather than settling on the last frame */
+  loop?: boolean;
   className?: string;
 }) {
   const reduced = useReducedMotion() ?? false;
@@ -1267,12 +1278,15 @@ export default function PlaneFigure({
       return;
     }
     if (phase) return;
-    const controls = animate(internal, live ? 1 : 0, {
-      duration: live ? 1.5 : 0.45,
-      ease: EASE,
-    });
+    const controls =
+      loop && live
+        ? animate(internal, [0, 1, 1, 0], { ...CYCLE, repeat: Infinity })
+        : animate(internal, live ? 1 : 0, {
+            duration: live ? 1.5 : 0.45,
+            ease: EASE,
+          });
     return () => controls.stop();
-  }, [live, phase, reduced, internal]);
+  }, [live, loop, phase, reduced, internal]);
 
   const Figure = FIGURES[id] ?? Veri5;
   const value = phase && !reduced ? phase : internal;

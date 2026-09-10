@@ -216,7 +216,7 @@ function Record({
       }`}
     >
       <div
-        className={`flex items-center justify-between gap-4 border-b border-line ${
+        className={`flex flex-col items-start gap-3 border-b border-line sm:flex-row sm:items-center sm:justify-between sm:gap-4 ${
           compact ? "pb-4" : "pb-5"
         }`}
       >
@@ -224,7 +224,7 @@ function Record({
           Cryptographic action proof
         </span>
         <span
-          className="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors duration-500"
+          className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors duration-500"
           style={{
             borderColor: complete ? "var(--verify)" : "var(--line-2)",
             color: complete ? "var(--verify)" : "var(--faint)",
@@ -265,7 +265,7 @@ function Record({
           return (
             <li
               key={link.field}
-              className={`relative flex gap-5 ${
+              className={`relative flex gap-4 sm:gap-5 ${
                 compact ? "py-[clamp(0.6rem,1.6svh,1.25rem)]" : "py-5"
               }`}
             >

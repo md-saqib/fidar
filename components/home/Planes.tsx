@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  animate,
   motion,
   useInView,
   useMotionValue,
@@ -15,6 +14,7 @@ import {
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import PlaneDeck from "./PlaneDeck";
+import PlaneFigure from "./planeFigures";
 import { scrollToY } from "@/lib/lenis";
 import { usePinnedMotion } from "@/lib/useMediaQuery";
 import useStageIndex from "@/lib/useStageIndex";
@@ -153,22 +153,6 @@ export default function Planes() {
     focus.set(snapToPlane(t));
   });
 
-  useEffect(() => {
-    if (pinned) return;
-    const a = animate(flow, inView, {
-      duration: 0.65,
-      ease: [0.16, 1, 0.3, 1],
-    });
-    const b = animate(focus, inView, {
-      duration: 0.65,
-      ease: [0.16, 1, 0.3, 1],
-    });
-    return () => {
-      a.stop();
-      b.stop();
-    };
-  }, [pinned, inView, flow, focus]);
-
   const select = useCallback(
     (i: number) => {
       const el = trackRef.current;
@@ -240,9 +224,6 @@ export default function Planes() {
               active={active}
               onActive={setInView}
               entriesRef={entriesRef}
-              focus={focus}
-              flow={flow}
-              onSelect={select}
               reduced={Boolean(reduced)}
             />
           )}
@@ -644,10 +625,13 @@ function PlaneReadout({
   plane,
   index,
   live,
+  panel,
 }: {
   plane: Plane;
   index: number;
   live: boolean;
+  /** the figure, where the layout has no separate stage for it */
+  panel?: React.ReactNode;
 }) {
   return (
     <>
@@ -684,6 +668,8 @@ function PlaneReadout({
         <span aria-hidden className="h-px w-5 bg-line-2" />
         <span className="tracking-[0.2em] text-faint">{plane.figure}</span>
       </p>
+
+      {panel}
 
       <p className="mt-7 max-w-md font-display text-[clamp(1.1rem,1.5vw,1.4rem)] font-medium leading-[1.45] tracking-[-0.02em] text-ink">
         {plane.lead}
@@ -733,17 +719,11 @@ function PlaneLedger({
   active,
   onActive,
   entriesRef,
-  focus,
-  flow,
-  onSelect,
   reduced,
 }: {
   active: number;
   onActive: (i: number) => void;
   entriesRef: React.RefObject<(HTMLDivElement | null)[]>;
-  focus: MotionValue<number>;
-  flow: MotionValue<number>;
-  onSelect: (i: number) => void;
   reduced: boolean;
 }) {
   useEffect(() => {
@@ -771,17 +751,6 @@ function PlaneLedger({
     <Shell className="pb-4">
       <SectionHead />
 
-      <div className="sticky top-0 z-20 -mx-6 bg-canvas/92 px-6 pb-5 pt-[86px] backdrop-blur-sm">
-        <PlaneDeck
-          planes={PLANES}
-          focus={focus}
-          flow={flow}
-          active={active}
-          onSelect={onSelect}
-          className="mx-auto h-[20rem] w-[min(100%,13rem)]"
-        />
-      </div>
-
       <div className="mt-2">
         {PLANES.map((plane, i) => (
           <div
@@ -790,9 +759,9 @@ function PlaneLedger({
               if (entriesRef.current) entriesRef.current[i] = el;
             }}
           >
-            <Reveal delay={reduced ? 0 : i * 40}>
+            <Reveal delay={reduced ? 0 : i * 40} amount={0.15}>
               <article
-                className="relative border-t border-line py-10 pl-6 transition-colors duration-500"
+                className="relative border-t border-line py-9 pl-5 transition-colors duration-500 sm:pl-6 sm:py-10"
                 style={{
                   borderTopColor:
                     i === active ? rampVar(plane.ramp) : undefined,
@@ -808,12 +777,50 @@ function PlaneLedger({
                         : "var(--line)",
                   }}
                 />
-                <PlaneReadout plane={plane} index={i} live={i === active} />
+                <PlaneReadout
+                  plane={plane}
+                  index={i}
+                  live={i === active}
+                  panel={<PlanePanel plane={plane} live={i === active} />}
+                />
               </article>
             </Reveal>
           </div>
         ))}
       </div>
     </Shell>
+  );
+}
+
+/** the deck card, unstacked — one figure per entry, looping while it is on screen */
+function PlanePanel({ plane, live }: { plane: Plane; live: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  // the accent marks the entry being read; the figure runs for anything visible
+  const onScreen = useInView(ref, { amount: 0.35 });
+  const accent = rampVar(plane.ramp);
+
+  return (
+    <div
+      ref={ref}
+      className="relative mt-7 overflow-hidden rounded-[1.35rem] border bg-canvas-2 p-5 transition-colors duration-500 sm:p-6"
+      style={{ borderColor: live ? accent : "var(--line)" }}
+    >
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-0 transition-opacity duration-500"
+        style={{
+          opacity: live ? 1 : 0,
+          background: `radial-gradient(70% 55% at 50% 45%, color-mix(in srgb, ${accent} calc(30% * var(--bloom)), transparent), transparent 72%)`,
+        }}
+      />
+
+      <PlaneFigure
+        id={plane.id}
+        color={accent}
+        live={onScreen}
+        loop
+        className="relative mx-auto h-auto w-full max-w-[15rem]"
+      />
+    </div>
   );
 }

@@ -96,7 +96,7 @@ export default function FlowRail({
               )}
             </Reveal>
 
-            <div ref={railRef} className="relative mt-14">
+            <div ref={railRef} className="relative mt-10 lg:mt-14">
               <svg
                 aria-hidden
                 viewBox="0 0 100 1"
@@ -156,7 +156,7 @@ export default function FlowRail({
               {/* the vertical spine, for the stacked layout */}
               <div
                 aria-hidden
-                className="absolute bottom-4 left-[13px] top-4 w-px bg-line lg:hidden"
+                className="absolute bottom-6 left-[13px] top-[13px] w-px bg-line lg:hidden"
               >
                 <motion.div
                   className="h-full w-full origin-top"
@@ -187,7 +187,7 @@ export default function FlowRail({
                             : { scale: on ? 1 : 0.82, opacity: on ? 1 : 0.55 }
                         }
                         transition={{ duration: 0.45, ease: EASE }}
-                        className="relative z-10 mt-[14px] grid h-[26px] w-[26px] shrink-0 place-items-center rounded-full border bg-canvas transition-colors duration-500 lg:mt-0"
+                        className="relative z-10 grid h-[26px] w-[26px] shrink-0 place-items-center rounded-full border bg-canvas transition-colors duration-500"
                         style={{
                           borderColor: on ? "var(--brand)" : "var(--line-2)",
                           boxShadow: on
@@ -208,7 +208,7 @@ export default function FlowRail({
                           reduced ? undefined : { opacity: on ? 1 : 0.45 }
                         }
                         transition={{ duration: 0.5, ease: EASE }}
-                        className="min-w-0 pt-2 lg:mt-5 lg:pt-0"
+                        className="min-w-0 pt-[5px] lg:mt-5 lg:pt-0"
                       >
                         <span className="font-mono text-[11px] text-faint">
                           {String(i + 1).padStart(2, "0")}
@@ -220,7 +220,7 @@ export default function FlowRail({
                           {step.label}
                         </p>
                         {step.note && (
-                          <p className="mt-2 max-w-[22ch] text-[13px] leading-relaxed text-mute">
+                          <p className="mt-2 max-w-[34ch] text-[13px] leading-relaxed text-mute lg:max-w-[22ch]">
                             {step.note}
                           </p>
                         )}
