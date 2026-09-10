@@ -58,19 +58,16 @@ function Stage({ progress }: { progress: MotionValue<number> }) {
   const active = useStageIndex(progress, LAYERS.length);
 
   return (
-    <Shell className="flex h-full w-full flex-col justify-center py-[clamp(3.5rem,8svh,5.5rem)]">
-      {/* the section's own words, which stay put while the layers change under them */}
-      <div className="shrink-0">
+    <Shell className="grid h-full w-full items-center gap-10 py-[clamp(3.5rem,8svh,5.5rem)] lg:grid-cols-[1fr_minmax(0,0.82fr)] lg:gap-16">
+      {/* the words: the section's own, then the layer being read under them */}
+      <div className="min-w-0">
         <Eyebrow>{HEAD.eyebrow}</Eyebrow>
-        <h2 className="mt-4 max-w-3xl font-display leading-[1.06] tracking-[-0.04em]" style={{ fontSize: "clamp(1.5rem, min(3vw, 5svh), 2.6rem)" }}>
+        <h2 className="mt-4 font-display leading-[1.06] tracking-[-0.04em]" style={{ fontSize: "clamp(1.5rem, min(2.7vw, 5svh), 2.4rem)" }}>
           <SplitText text={HEAD.headline} />
         </h2>
         <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-mute">{HEAD.lead}</p>
-      </div>
 
-      <div className="mt-[clamp(5rem,5.5svh,3.5rem)] grid items-start gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
-        {/* ---------- the layer being read ---------- */}
-        <div>
+        <div className="mt-[clamp(2rem,5.5svh,3.5rem)]">
           <span className="flex items-center gap-4 font-mono text-[11px] tracking-[0.24em] text-faint">
             {String(active + 1).padStart(2, "0")}
             <span className="text-faint/50">/ {String(LAYERS.length).padStart(2, "0")}</span>
@@ -114,10 +111,10 @@ function Stage({ progress }: { progress: MotionValue<number> }) {
             ))}
           </ol>
         </div>
-
-        {/* ---------- the scene for this layer ---------- */}
-        <DefenceScene active={active} total={LAYERS.length} className="mx-auto w-full max-w-[min(28rem,46svh)]" />
       </div>
+
+      {/* the scene, centred against the whole column of words rather than the tail of it */}
+      <DefenceScene active={active} total={LAYERS.length} className="mx-auto w-full max-w-[min(30rem,62svh)]" />
     </Shell>
   );
 }
