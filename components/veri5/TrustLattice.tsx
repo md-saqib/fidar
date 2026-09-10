@@ -6,7 +6,7 @@ import {
   useMotionValueEvent,
   useReducedMotion,
 } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import ShaderCanvas from "../motion/ShaderCanvas";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -82,11 +82,11 @@ const FRAG = /* glsl */ `
     float lump = sin(p.x * 3.6 + uTime * 0.8) * sin(p.y * 3.1 - uTime * 0.6);
     float shell = length(p) - mix(1.0, 0.82, k) + lump * (1.0 - k) * 0.12;
 
-    float g = gyroid(p, mix(3.2, 4.8, vary), mix(1.5, 0.5, k));
-    float s = schwarzP(p, mix(2.6, 3.9, vary), mix(1.9, 0.85, k));
+    float g = gyroid(p, mix(3.2, 4.8, vary), mix(0.78, 0.5, k));
+    float s = schwarzP(p, mix(2.6, 3.9, vary), mix(1.15, 0.85, k));
     float lattice = mix(g, s, smoothstep(0.3, 0.8, vary));
 
-    float fine = gyroid(p, 9.4, mix(1.9, 0.95, k));
+    float fine = gyroid(p, 9.4, mix(1.25, 0.95, k));
     lattice = mix(lattice, max(lattice, -fine), k * 0.6);
 
     return max(shell, lattice);
@@ -106,7 +106,7 @@ const FRAG = /* glsl */ `
     vec2 ndc = vec2(vUv.x * aspect, vUv.y);
 
     vec3 ro = vec3(0.0, 0.0, 3.25);
-    vec3 rd = normalize(vec3(ndc * 0.55, -1.0));
+    vec3 rd = normalize(vec3(ndc * 0.44, -1.0));
 
     float k = coherence();
 
@@ -116,6 +116,9 @@ const FRAG = /* glsl */ `
     float bd = bh * bh - bc;
 
     float hit = 0.0;
+    /** how much work the ray took to land — crevices cost more than open faces */
+    float toll = 0.0;
+    float tHit = 0.0;
     vec3 p = ro;
     if (bd > 0.0) {
       float root = sqrt(bd);
@@ -124,9 +127,10 @@ const FRAG = /* glsl */ `
       for (int i = 0; i < STEPS; i++) {
         p = ro + rd * t;
         float d = map(p);
-        if (d < 0.0018) { hit = 1.0; break; }
+        if (d < 0.0018) { hit = 1.0; tHit = t; break; }
         if (t > far) break;
         t += max(d * 0.72, 0.006);
+        toll += 1.0;
       }
     }
 
@@ -135,14 +139,30 @@ const FRAG = /* glsl */ `
 
     if (hit > 0.5) {
       vec3 n = normalAt(p);
-      float fres = pow(1.0 - max(dot(n, -rd), 0.0), 2.6);
+      vec3 v = -rd;
+      float fres = pow(1.0 - max(dot(n, v), 0.0), 2.6);
 
       // the ramp reads across the body, so the crystal is never one flat colour
       float band = clamp(0.5 + 0.5 * (p.y * 0.8 + p.x * 0.35), 0.0, 1.0);
       vec3 body = ramp(band);
 
-      float key = max(dot(n, normalize(vec3(0.6, 0.85, 0.5))), 0.0);
-      col = body * (0.28 + key * 0.55) + body * fres * 1.5;
+      vec3 keyDir = normalize(vec3(0.62, 0.86, 0.5));
+      vec3 fillDir = normalize(vec3(-0.72, -0.22, 0.34));
+      float key = max(dot(n, keyDir), 0.0);
+      float fill = max(dot(n, fillDir), 0.0);
+
+      // the toll doubles as occlusion: the deeper cuts are the expensive ones
+      float ao = 1.0 - toll / float(STEPS);
+      ao = mix(0.34, 1.0, ao * ao);
+      // and the far side of the body falls off, so the silhouette reads as volume
+      float depth = smoothstep(4.35, 2.3, tHit);
+      float spec = pow(max(dot(reflect(-keyDir, n), v), 0.0), 44.0);
+
+      col = body * (0.2 + key * 0.74) * ao * mix(0.72, 1.0, depth);
+      // a cool counter-light off the far shoulder, so the shadow side is not dead
+      col += ramp(0.04) * fill * ao * 0.42;
+      col += body * fres * 1.75;
+      col += vec3(1.0, 0.96, 1.0) * spec * (0.3 + k * 0.55) * depth;
 
       // a scan plane climbing the volume, brightest where it cuts the lattice
       float scan = exp(-pow((p.y - (fract(uTime * 0.22) * 2.8 - 1.4)) * 12.0, 2.0));
@@ -169,29 +189,19 @@ const FRAG = /* glsl */ `
   }
 `;
 
-export default function TrustLattice({
-  onBeat,
-  className = "",
-}: {
-  onBeat?: (i: number) => void;
-  className?: string;
-}) {
+export default function TrustLattice({ className = "" }: { className?: string }) {
   const reduced = useReducedMotion();
   const phase = useMotionValue(0);
   const phaseRef = useRef(0);
-  const [beat, setBeat] = useState(0);
 
   useMotionValueEvent(phase, "change", (p) => {
     phaseRef.current = p;
-    const next = Math.min(BEATS.length - 1, Math.max(0, Math.floor(p * BEATS.length)));
-    setBeat(next);
   });
 
   useEffect(() => {
     if (reduced) {
       phase.set(0.93);
       phaseRef.current = 0.93;
-      setBeat(BEATS.length - 1);
       return;
     }
     const controls = animate(phase, [0, 1, 1, 0.04], {
@@ -202,10 +212,6 @@ export default function TrustLattice({
     });
     return () => controls.stop();
   }, [reduced, phase]);
-
-  useEffect(() => {
-    onBeat?.(beat);
-  }, [beat, onBeat]);
 
   return (
     <div className={`relative aspect-square ${className}`}>

@@ -1,10 +1,10 @@
 import NumberedGrid from "@/components/NumberedGrid";
 import PageClosing from "@/components/PageClosing";
-import PlaneSwitch from "@/components/platform/PlaneSwitch";
 import ProductShowcase from "@/components/platform/ProductShowcase";
 import StatementBanner from "@/components/platform/StatementBanner";
 import DefenceLayers from "@/components/veri5/DefenceLayers";
 import ThreatStats from "@/components/veri5/ThreatStats";
+import TrustSequence from "@/components/veri5/TrustSequence";
 import Veri5Hero from "@/components/veri5/Veri5Hero";
 import { pageMetadata } from "@/lib/seo";
 
@@ -18,8 +18,7 @@ export const metadata = pageMetadata({
 
 const TRIANGLE = {
   eyebrow: "The Triangle of Trust",
-  headline:
-    "Bind the user, the trusted device and the verified application into one authenticated interaction.",
+  headline: "Bind the user, the trusted device and the verified application into one authenticated interaction.",
   stages: [
     {
       tag: "USER",
@@ -146,7 +145,11 @@ export default function Veri5Page() {
 
       <ProductShowcase figure="veri5" {...TRIANGLE} />
 
+      <TrustSequence />
+
       <NumberedGrid {...DEFENCE} columns={3} />
+
+      <NumberedGrid {...JOURNEY} columns={4} />
 
       <StatementBanner
         eyebrow="Why authentication must change"
@@ -155,11 +158,7 @@ export default function Veri5Page() {
         cta={{ label: "Explore a Veri5 PoC", href: "/book-a-demo" }}
       />
 
-      <NumberedGrid {...JOURNEY} columns={4} />
-
       <NumberedGrid {...ADVANTAGE} columns={4} className="bg-canvas-2" />
-
-      <PlaneSwitch current="Veri5" />
 
       <PageClosing
         eyebrow="Book a Demo"

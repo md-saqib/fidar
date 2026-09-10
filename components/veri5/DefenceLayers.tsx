@@ -91,7 +91,7 @@ function Stage({ progress }: { progress: MotionValue<number> }) {
                 className="col-start-1 row-start-1 self-start"
               >
                 <h3
-                  className="font-display leading-[1.08] tracking-[-0.04em] text-ink"
+                  className="brand-text font-display leading-[1.08] tracking-[-0.04em]"
                   style={{ fontSize: "clamp(1.5rem, min(2.6vw, 4.4svh), 2.25rem)" }}
                 >
                   {layer.title}
@@ -162,7 +162,7 @@ function Stack() {
                 />
               </span>
 
-              <h3 className="mt-4 font-display text-[clamp(1.4rem,6vw,1.85rem)] leading-[1.1] tracking-[-0.04em] text-ink">{layer.title}</h3>
+              <h3 className="brand-text mt-4 font-display text-[clamp(1.4rem,6vw,1.85rem)] leading-[1.1] tracking-[-0.04em]">{layer.title}</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-mute">{layer.body}</p>
             </article>
           </Reveal>

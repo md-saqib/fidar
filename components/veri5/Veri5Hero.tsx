@@ -1,14 +1,13 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { useCallback, useState } from "react";
 import { DEMO_HREF } from "@/lib/site";
 import { useTheme } from "@/lib/useTheme";
 import Breadcrumb from "../Breadcrumb";
 import Reveal from "../motion/Reveal";
 import SplitText from "../motion/SplitText";
 import { Button, Eyebrow, Shell } from "../ui";
-import TrustLattice, { BEATS } from "./TrustLattice";
+import ClaimOrbit from "./ClaimOrbit";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -28,14 +27,11 @@ const CLAIMS = [
 export default function Veri5Hero() {
   const reduced = useReducedMotion();
   const dark = useTheme() === "dark";
-  const [beat, setBeat] = useState(0);
-
-  const onBeat = useCallback((i: number) => setBeat(i), []);
 
   return (
     <section
       data-dark-stage={dark ? "" : undefined}
-      className="stage-surface relative overflow-hidden border-b border-line pb-16 pt-[112px] lg:pb-24 lg:pt-[152px]"
+      className="stage-surface relative flex min-h-svh items-center overflow-hidden border-b border-line pb-16 pt-28 lg:pb-20 lg:pt-30"
     >
       <div
         aria-hidden
@@ -93,52 +89,11 @@ export default function Veri5Hero() {
                 </Button>
               </div>
             </Reveal>
-
-            <Reveal delay={700} className="mt-8">
-              <ul className="flex flex-wrap gap-2">
-                {CLAIMS.map((claim) => (
-                  <li
-                    key={claim}
-                    className="rounded-full border border-line px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-mute"
-                  >
-                    {claim}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
           </div>
 
-          {/* ---------- the volume, and what it is saying ---------- */}
+          {/* ---------- the volume, with the claims in orbit around it ---------- */}
           <Reveal mode="fade" delay={240}>
-            <div className="relative">
-              <TrustLattice onBeat={onBeat} className="mx-auto w-full max-w-[34rem]" />
-
-              <div className="mt-5 border-t border-line pt-5">
-                <ol className="flex flex-wrap gap-x-4 gap-y-2">
-                  {BEATS.map((b, i) => (
-                    <li
-                      key={b.label}
-                      aria-current={i === beat ? "step" : undefined}
-                      className="font-mono text-[10px] uppercase tracking-[0.16em] transition-colors duration-500"
-                      style={{ color: i === beat ? "var(--brand)" : "var(--faint)" }}
-                    >
-                      {b.label}
-                    </li>
-                  ))}
-                </ol>
-                <p className="mt-3 min-h-[2.5rem] max-w-md text-[13px] leading-relaxed text-mute">
-                  <motion.span
-                    key={beat}
-                    initial={reduced ? false : { opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4, ease: EASE }}
-                    className="block"
-                  >
-                    {BEATS[beat].note}
-                  </motion.span>
-                </p>
-              </div>
-            </div>
+            <ClaimOrbit claims={CLAIMS} className="mx-auto w-full max-w-176" />
           </Reveal>
         </div>
       </Shell>
