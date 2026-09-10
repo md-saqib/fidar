@@ -20,22 +20,22 @@ const GATE = {
   headline: "From network access to application-level least privilege.",
   stages: [
     {
-      tag: "GW",
+      tag: "GATEWAY",
       title: "Zero Trust Access Gateway",
       body: "A secure reverse-proxy entry point that hides backends and evaluates identity and policy before a connection is made — the application is never on the network the request came from.",
     },
     {
-      tag: "CTX",
+      tag: "CONTEXT",
       title: "Context-aware policy",
       body: "Evaluate identity, role, endpoint posture, network, location, time and application sensitivity for each access decision, rather than granting a session and trusting it thereafter.",
     },
     {
-      tag: "3P",
+      tag: "VENDORS",
       title: "Third-party access",
       body: "Give vendors, partners and contractors only the application-specific, time-bound access they need — no VPN, no flat network, no standing account to forget about.",
     },
     {
-      tag: "DVC",
+      tag: "DEVICE",
       title: "Continuous device trust",
       body: "Continuously evaluate OS, patch posture, firewall, encryption, AV and device integrity. Posture that fails mid-session ends the session.",
     },
@@ -47,32 +47,32 @@ const CAPABILITIES = {
   headline: "Every access request earns its trust, continuously.",
   items: [
     {
-      num: "GW",
+      num: "Gateway",
       title: "Zero Trust Access Gateway",
       body: "A secure reverse-proxy entry point that hides backends and evaluates identity and policy before connection.",
     },
     {
-      num: "SSO",
+      num: "Federation",
       title: "Unified SSO & strong authentication",
       body: "Support modern federation while adding strong authentication and step-up controls to applications that do not natively support them.",
     },
     {
-      num: "CTX",
+      num: "Policy",
       title: "Context-aware policy",
       body: "Evaluate identity, role, endpoint posture, network, location, time and application sensitivity for each access decision.",
     },
     {
-      num: "DVC",
+      num: "Posture",
       title: "Continuous device trust",
       body: "Continuously evaluate OS, patch posture, firewall, encryption, AV and device integrity.",
     },
     {
-      num: "3P",
+      num: "Vendors",
       title: "Third-party access",
       body: "Give vendors, partners and contractors only the application-specific, time-bound access they need.",
     },
     {
-      num: "AUD",
+      num: "Audit",
       title: "Session visibility & audit",
       body: "Tie access requests, policy decisions and sessions back to verified identities for monitoring and forensics.",
     },

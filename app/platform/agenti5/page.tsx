@@ -51,17 +51,17 @@ const AT_ACTION = {
   headline: "Identity moves to where the consequence is.",
   stages: [
     {
-      tag: "ID",
+      tag: "IDENTITY",
       title: "An identity for every agent",
       body: "Each agent carries a unique identity with an owner, a purpose, an environment and a lifecycle — not a shared service account that four workflows happen to use.",
     },
     {
-      tag: "AUTH",
+      tag: "AUTHORITY",
       title: "Authority, verified before the tool call",
       body: "Credential, provenance and authority checked before the agent reaches a system or a tool. Knowing which model is running is not the same as knowing what it is allowed to do.",
     },
     {
-      tag: "POL",
+      tag: "POLICY",
       title: "Policy at runtime",
       body: "Least privilege, human approval, DLP and kill controls applied to the call being made — so an exfiltration attempt is refused rather than reported the next morning.",
     },
@@ -92,32 +92,32 @@ const RUNTIME = {
   headline: "Built for agent behavior, not just human behavior.",
   items: [
     {
-      num: "IS",
+      num: "Prompts",
       title: "Injection Shield",
       body: "Detect and control prompt injection, jailbreak and malicious instruction patterns before they become consequential action.",
     },
     {
-      num: "DLP",
+      num: "Data",
       title: "DLP & tokenization",
       body: "Protect sensitive data as agents interact with models, APIs, tools and enterprise systems.",
     },
     {
-      num: "SH",
+      num: "Discovery",
       title: "Shadow AI sensor",
       body: "Discover unsanctioned AI services and agent activity touching the enterprise network.",
     },
     {
-      num: "DC",
+      num: "Detection",
       title: "Deception canaries",
       body: "Use controlled signals to detect unauthorized access patterns and suspicious autonomous behavior.",
     },
     {
-      num: "TB",
+      num: "Cost",
       title: "Token budgets",
       body: "Control model usage by agent, workflow or team and eliminate unnecessary consumption.",
     },
     {
-      num: "PO",
+      num: "Routing",
       title: "Provider optimization",
       body: "Route workloads based on policy, cost, performance and business requirements.",
     },

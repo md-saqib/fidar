@@ -47,32 +47,32 @@ const DEFENCE = {
   headline: "The Triangle of Trust — plus continuous risk.",
   items: [
     {
-      num: "PQ",
+      num: "Cryptography",
       title: "PQC-secure architecture",
       body: "Device-bound cryptographic identity and algorithm agility designed for the post-quantum transition.",
     },
     {
-      num: "TT",
+      num: "Binding",
       title: "Triangle of Trust",
       body: "Cryptographically bind the user, trusted device and verified application into one authenticated interaction.",
     },
     {
-      num: "DI",
+      num: "Device",
       title: "Device integrity",
       body: "Detect rooted, jailbroken, malware-compromised or otherwise untrusted devices before authentication succeeds.",
     },
     {
-      num: "BI",
+      num: "Behavior",
       title: "Behavioral intelligence",
       body: "Use touch, keystroke and navigation patterns to identify abnormal or non-human behavior in real time.",
     },
     {
-      num: "LP",
+      num: "Location",
       title: "Location & perimeter intelligence",
       body: "Evaluate network and contextual signals to identify suspicious origins and anomalous location patterns.",
     },
     {
-      num: "TX",
+      num: "Transactions",
       title: "Transaction trust",
       body: "Cryptographically bind high-risk customer actions and payment events to the authenticated context.",
     },

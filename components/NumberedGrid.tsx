@@ -8,6 +8,7 @@ import { Eyebrow, Shell } from "./ui";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
+/** `num` is the card's mark — a sequence index ("01") or a category word ("GATEWAY") */
 type Item = { num: string; title: string; body: string };
 
 /** how many cards sit across at `lg`. Below that it is always one or two. */
@@ -62,6 +63,8 @@ export default function NumberedGrid({
             const accent = `color-mix(in srgb, var(--agent) ${Math.round(
               t * 100,
             )}%, var(--human))`;
+            // only a real index earns the ghost numeral; a word would just be noise
+            const isIndex = /^\d+$/.test(item.num);
 
             return (
               <motion.div
@@ -82,17 +85,23 @@ export default function NumberedGrid({
                   lift={14}
                   className="h-full overflow-hidden rounded-2xl border border-line bg-canvas-2 p-6 transition-colors duration-500 hover:border-line-2 lg:p-7"
                 >
-                  <span
-                    aria-hidden
-                    className="pointer-events-none absolute -right-2 -top-6 select-none font-display text-[6.5rem] font-bold leading-none tracking-tighter text-ink/[0.04] transition-colors duration-500 group-hover:text-ink/[0.07]"
-                  >
-                    {item.num}
-                  </span>
+                  {isIndex && (
+                    <span
+                      aria-hidden
+                      className="pointer-events-none absolute -right-2 -top-6 select-none font-display text-[6.5rem] font-bold leading-none tracking-tighter text-ink/[0.04] transition-colors duration-500 group-hover:text-ink/[0.07]"
+                    >
+                      {item.num}
+                    </span>
+                  )}
 
                   <div data-depth className="relative">
                     <div className="flex items-baseline gap-3">
                       <span
-                        className="font-mono text-[11px]"
+                        className={`font-mono ${
+                          isIndex
+                            ? "text-[11px]"
+                            : "text-[10px] uppercase tracking-[0.18em]"
+                        }`}
                         style={{ color: accent }}
                       >
                         {item.num}

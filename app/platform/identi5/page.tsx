@@ -29,12 +29,12 @@ const CONTROL_PLANE = {
       body: "Apply stronger authentication where risk, policy or application sensitivity requires it, rather than applying the same friction everywhere and calling it a standard.",
     },
     {
-      tag: "LC",
+      tag: "LIFECYCLE",
       title: "Identity lifecycle",
       body: "Automate joiner, mover and leaver processes with policy-based provisioning and deprovisioning — so access arrives with the role and leaves with it.",
     },
     {
-      tag: "CERT",
+      tag: "REVIEWS",
       title: "Certification & revocation",
       body: "Revalidate access against role, risk, usage and ownership. A review that cannot take an entitlement away is a report, not a control.",
     },
@@ -69,32 +69,32 @@ const OPERATING_MODEL = {
   headline: "Identity that keeps its own record.",
   items: [
     {
-      num: "JM",
+      num: "Lifecycle",
       title: "Joiner, mover, leaver",
       body: "Provisioning and deprovisioning driven by the role a person actually holds, not by a ticket someone remembered to raise.",
     },
     {
-      num: "EN",
+      num: "Approvals",
       title: "Entitlements with a reason",
       body: "Every grant carries the policy and the approval that produced it, so a review has something to review against.",
     },
     {
-      num: "PA",
+      num: "Elevation",
       title: "Privileged access",
       body: "Elevated rights treated as a state with an expiry rather than a permanent property of an account.",
     },
     {
-      num: "VC",
+      num: "Non-employees",
       title: "Vendors and contractors",
       body: "Non-employee identities governed on the same plane, with the time bounds their engagements already have.",
     },
     {
-      num: "AU",
+      num: "Audit",
       title: "Audit-ready evidence",
       body: "Approvals, certifications and revocations recorded as they happen, rather than reconstructed at audit.",
     },
     {
-      num: "IN",
+      num: "Ecosystem",
       title: "Integration-first",
       body: "Work with the IdPs, HR systems, applications and SIEMs already in place instead of replacing the stack around them.",
     },

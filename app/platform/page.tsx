@@ -28,32 +28,32 @@ const PRIMITIVES = {
   headline: "The same proof layer, applied differently.",
   items: [
     {
-      num: "ID",
+      num: "Identity",
       title: "Cryptographic identity",
       body: "Bind identities to trustworthy credentials, devices, applications or agent provenance.",
     },
     {
-      num: "AU",
+      num: "Access",
       title: "Authentication & authorization",
       body: "Establish who or what is acting, then evaluate whether the requested access or action is permitted.",
     },
     {
-      num: "GV",
+      num: "Policy",
       title: "Policy-driven governance",
       body: "Translate enterprise policy into enforceable controls across humans, applications and autonomous systems.",
     },
     {
-      num: "PR",
+      num: "Evidence",
       title: "Verifiable proof",
       body: "Create an attributable record of identity, authority, decision and consequential action.",
     },
     {
-      num: "AG",
+      num: "Cryptography",
       title: "Algorithm agility",
       body: "Design cryptographic dependencies so enterprises can evolve toward post-quantum algorithms without identity re-platforming.",
     },
     {
-      num: "IN",
+      num: "Ecosystem",
       title: "Integration-first",
       body: "Work with existing IdPs, SIEMs, applications, APIs, cloud platforms and security controls rather than replacing the entire stack.",
     },
