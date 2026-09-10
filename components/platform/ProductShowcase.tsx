@@ -90,10 +90,12 @@ function Body({
             {stages.map((stage, i) => {
               const on = pinned ? i === active : true;
               const past = pinned && i < active;
+              const ruled = !(pinned && i - 1 === active);
               return (
                 <li
                   key={stage.tag}
-                  className="relative border-t border-line py-4 first:border-t-0 first:pt-0"
+                  className="relative border-t py-4 transition-colors duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] first:border-t-0 first:pt-0"
+                  style={{ borderTopColor: ruled ? "var(--line)" : "transparent" }}
                 >
                   <div className="flex items-baseline gap-4">
                     <span
