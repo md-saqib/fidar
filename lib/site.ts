@@ -54,15 +54,7 @@ export const NAV_LINKS = [
       })),
     ],
   },
-  {
-    label: "Solutions",
-    href: "/solutions",
-    children: [
-      { label: "By Industry", href: "/solutions#industry", note: "Banking, healthcare, government & more" },
-      { label: "By Use Case", href: "/solutions#use-case", note: "Auth, governance, agent security" },
-      { label: "By Role", href: "/solutions#role", note: "CISO, IAM, compliance, platform teams" },
-    ],
-  },
+  { label: "Solutions", href: "/solutions" },
   { label: "Why Fidar", href: "/why-fidar" },
   { label: "Trust Center", href: "/trust-center" },
   { label: "Company", href: "/company" },
@@ -72,7 +64,7 @@ export const DEMO_HREF = "/book-a-demo";
 
 /** `tz` is an IANA zone, used to show each office's local time on /company. */
 export const OFFICES = [
-  { city: "Abu Dhabi", region: "Headquarters · UAE", tz: "Asia/Dubai" },
+  { city: "Abu Dhabi", region: "Headquarters · UAE", tz: "Asia/Dubai", address: "Al Khatem Tower, ADGM Square" },
   { city: "Stockholm", region: "Sweden", tz: "Europe/Stockholm" },
   { city: "Toronto", region: "Canada", tz: "America/Toronto" },
   { city: "Bangalore", region: "India", tz: "Asia/Kolkata" },
@@ -93,22 +85,23 @@ export const FOOTER_COLUMNS = [
     ],
   },
   {
-    title: "Solutions",
+    title: "Explore",
     links: [
-      { label: "By Industry", href: "/solutions#industry" },
-      { label: "By Use Case", href: "/solutions#use-case" },
-      { label: "By Role", href: "/solutions#role" },
+      { label: "Solutions", href: "/solutions" },
+      { label: "Why Fidar", href: "/why-fidar" },
+      { label: "Trust Center", href: "/trust-center" },
     ],
   },
   {
     title: "Company",
     links: [
-      { label: "Why Fidar", href: "/why-fidar" },
-      { label: "Trust Center", href: "/trust-center" },
-      { label: "About & Careers", href: "/company" },
+      { label: "About Fidar", href: "/company" },
+      { label: "The team", href: "/company#team" },
+      { label: "Careers", href: "/company#careers" },
+      { label: "Partners", href: "/company#partners" },
     ],
   },
 ] as const;
 
 export const FOOTER_BLURB =
-  "The cryptographic trust fabric for the agentic enterprise. Built by fraud fighters, for a world where machines can act.";
+  "The cryptographic trust fabric for the agentic enterprise. Identity. Trust. Governance. Built for humans and AI.";

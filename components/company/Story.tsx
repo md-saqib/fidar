@@ -12,7 +12,7 @@ import { Eyebrow, Shell } from "../ui";
 const STORY = {
   eyebrow: "Our Story",
   headline: "Machines would act. Agents would decide. The security model needed to evolve.",
-  body: "Fidar started by solving one of the hardest problems in fraud prevention: distinguishing a genuine customer from a malicious actor across digital channels. As AI agents began accessing data, calling tools and making decisions on their own, it became clear that the same discipline — cryptographic proof of identity, applied continuously — was needed for machines too. Identi5, Authi5 and Agenti5 are the result: one cryptographic trust fabric, built for both.",
+  body: "Fidar started by solving one of the hardest problems in fraud prevention: distinguishing a genuine customer from a malicious actor across digital channels. As AI agents began accessing data, calling tools and making decisions on their own, it became clear that the same discipline — cryptographic proof of identity, applied continuously — was needed for employees, applications and machines too. Veri5, Identi5, Gatei5 and Agenti5 are the result: four security planes on one cryptographic trust fabric.",
   missionLabel: "Our Mission",
   mission:
     "Make every digital identity verifiable, every action governable, and every interaction trustworthy.",

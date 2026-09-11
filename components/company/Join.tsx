@@ -6,14 +6,16 @@ import { ArrowLink, Shell } from "../ui";
 
 const JOIN = [
   {
+    id: "careers",
     title: "Careers",
     body: "We're building the identity layer for the agentic enterprise, with teams across cryptography, identity engineering, fraud research and product design.",
-    cta: { label: "View open roles", href: "mailto:connect@fidar.ai" },
+    cta: { label: "View open roles", href: "mailto:connect@fidar.ai?subject=Careers" },
   },
   {
+    id: "partners",
     title: "Partners",
-    body: "We work with system integrators, banking infrastructure providers and identity consultancies to bring the trust fabric to their clients.",
-    cta: { label: "Become a partner", href: "mailto:connect@fidar.ai" },
+    body: "We work with system integrators, banking infrastructure providers and identity consultancies to bring the trust fabric to their clients. Lead the passwordless shift with us.",
+    cta: { label: "Request a partner briefing", href: "mailto:connect@fidar.ai?subject=Partnership" },
   },
 ] as const;
 
@@ -32,6 +34,8 @@ export default function Join() {
           {JOIN.map((j, i) => (
             <motion.div
               key={j.title}
+              id={j.id}
+              className="scroll-mt-28"
               initial={reduced ? false : { opacity: 0, y: 40, rotateX: -10 }}
               whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
               viewport={{ once: true, amount: 0.3 }}

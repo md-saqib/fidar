@@ -163,7 +163,7 @@ export default function Veri5Page() {
       <PageClosing
         eyebrow="Book a Demo"
         headline="Establish trust in the customer, the device and the transaction — not a reusable secret."
-        secondary={{ label: "Banking use cases", href: "/solutions" }}
+        secondary={{ label: "Banking use cases", href: "/solutions#banking" }}
       />
     </>
   );

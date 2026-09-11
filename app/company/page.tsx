@@ -1,7 +1,9 @@
+import Facts from "@/components/company/Facts";
 import Join from "@/components/company/Join";
 import Manifesto from "@/components/company/Manifesto";
 import Offices from "@/components/company/Offices";
 import Story from "@/components/company/Story";
+import Team from "@/components/company/Team";
 import PageClosing from "@/components/PageClosing";
 import PageHero from "@/components/PageHero";
 import { pageMetadata } from "@/lib/seo";
@@ -13,7 +15,7 @@ const COMPANY_HERO = {
   sub: "Fidar was founded by fraud and security professionals who saw a fundamental shift coming: identity was no longer going to be only about people.",
   ctas: [
     { label: "Book a Demo", href: "/book-a-demo", variant: "primary" as const },
-    { label: "Careers & Partnerships", href: "mailto:connect@fidar.ai", variant: "ghost" as const },
+    { label: "Careers & partners", href: "#careers", variant: "ghost" as const },
   ],
 };
 
@@ -37,6 +39,10 @@ export default function CompanyPage() {
 
       {/* the story, with the mission rising against it */}
       <Story />
+
+      <Facts />
+
+      <Team />
 
       <Manifesto />
 

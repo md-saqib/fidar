@@ -40,7 +40,7 @@ const COMPARE = [
     cat: "Fidar",
     title: "The cryptographic trust fabric",
     rows: [
-      "One architecture for human and agent identity",
+      "One architecture for people, customers and agents",
       "Cryptographic identity, not just monitoring",
       "One shared, attributable audit trail",
     ],

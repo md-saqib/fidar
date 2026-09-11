@@ -9,7 +9,7 @@ const DEMO_HERO = {
   breadcrumb: [{ label: "Home", href: "/" }, { label: "Book a Demo" }],
   eyebrow: "Book a Demo",
   headline: "See the trust fabric in action.",
-  sub: "Tell us a little about your enterprise and we'll set up a walkthrough of Identi5, Agenti5 and Authi5 — tailored to your industry and stack.",
+  sub: "Tell us a little about your enterprise and we'll set up a walkthrough of Veri5, Identi5, Gatei5 and Agenti5 — tailored to your industry and stack.",
 };
 
 export const metadata = pageMetadata({
@@ -17,7 +17,7 @@ export const metadata = pageMetadata({
   path: "/book-a-demo/",
   title: "Book a Demo",
   description:
-    "See the trust fabric in action. Tell us about your enterprise and we'll set up a walkthrough of Identi5, Agenti5 and Authi5 — tailored to your industry and stack.",
+    "See the trust fabric in action. Tell us about your enterprise and we'll set up a walkthrough of Veri5, Identi5, Gatei5 and Agenti5 — tailored to your industry and stack.",
 });
 
 export default function BookADemoPage() {

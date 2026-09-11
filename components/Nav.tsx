@@ -17,7 +17,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 const GROUP_NOTES: Record<string, string> = {
   Platform: "One cryptographic core. Four security planes, each solving a different trust problem.",
-  Solutions: "The same fabric, cut three ways — by industry, by use case, by the role that owns it.",
+  Solutions: "Banking authentication, workforce identity, legacy access or AI agents — start where the risk is, on one architecture.",
   "Why Fidar": "What changes when identity, access and agency finally share one proof layer.",
   "Trust Center": "The architecture, the certifications, and how the cryptography is governed.",
   Company: "Who is building this, where they are, and who they are hiring.",

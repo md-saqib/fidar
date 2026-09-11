@@ -109,6 +109,9 @@ export default function Offices() {
                     <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
                       {o.region}
                     </p>
+                    {"address" in o && (
+                      <p className="mt-3 text-[13px] leading-snug text-mute">{o.address}</p>
+                    )}
                   </div>
 
                   <div

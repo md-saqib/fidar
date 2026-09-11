@@ -1,23 +1,25 @@
 import PageClosing from "@/components/PageClosing";
 import PageHero from "@/components/PageHero";
-import LensStage from "@/components/solutions/LensStage";
-import SolutionsBrowser from "@/components/solutions/SolutionsBrowser";
+import AttackVectors from "@/components/solutions/AttackVectors";
+import BankingJourneys from "@/components/solutions/BankingJourneys";
+import EntryPoints from "@/components/solutions/EntryPoints";
+import Industries from "@/components/solutions/Industries";
 import { pageMetadata } from "@/lib/seo";
 
 const SOLUTIONS_HERO = {
   breadcrumb: [{ label: "Home", href: "/" }, { label: "Solutions" }],
   eyebrow: "Solutions",
-  headline: "Security for the industries, use cases and people where trust matters most.",
-  sub: "Every deployment starts from the same cryptographic fabric, shaped around your industry's regulatory reality, the problem you are solving, and what you are accountable for.",
+  headline: "Trust problems. Purpose-built answers.",
+  sub: "Fidar creates different entry points into one architecture — so banks, enterprises and AI teams can solve the problem they have today without creating another isolated stack.",
   ctas: [
     { label: "Book a Demo", href: "/book-a-demo", variant: "primary" as const },
-    { label: "See the architecture", href: "/platform", variant: "ghost" as const },
+    { label: "Banking use cases", href: "#banking", variant: "ghost" as const },
   ],
 };
 
 const SOLUTIONS_CLOSING = {
-  eyebrow: "Book a Demo",
-  headline: "Tell us your industry, your use case, or your role. We'll show you the fabric built for it.",
+  eyebrow: "Where is your trust problem?",
+  headline: "Tell us where trust is breaking down. We'll show you the right Fidar entry point.",
 } as const;
 
 export const metadata = pageMetadata({
@@ -25,7 +27,7 @@ export const metadata = pageMetadata({
   path: "/solutions/",
   title: "Solutions",
   description:
-    "Fidar shaped around your industry's regulatory reality, the identity problem you are solving, and what you are accountable for — banking, healthcare, government, CISOs, IAM leaders and more.",
+    "Account takeover, digital banking, 3DS payments, cardless ATMs, contact centers, workforce governance, legacy Zero Trust and AI agents — different entry points into one cryptographic trust fabric.",
 });
 
 export default function SolutionsPage() {
@@ -33,9 +35,14 @@ export default function SolutionsPage() {
     <>
       <PageHero {...SOLUTIONS_HERO} />
 
-      <LensStage />
+      <EntryPoints />
 
-      <SolutionsBrowser />
+      <BankingJourneys />
+
+      <AttackVectors />
+
+      <Industries />
+
       <PageClosing {...SOLUTIONS_CLOSING} />
     </>
   );

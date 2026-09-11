@@ -5,9 +5,10 @@ import { useState } from "react";
 import { CONTACT_EMAIL, submitDemo, type DemoRequest } from "@/lib/submitDemo";
 
 const INTERESTS = [
+  "Veri5 — High-Assurance Customer Authentication",
   "Identi5 — Human Identity & Governance",
+  "Gatei5 — Zero Trust Access",
   "Agenti5 — Agentic Identity & Governance",
-  "Authi5 — Phishing-Resistant Authentication",
   "The full trust fabric",
 ] as const;
 

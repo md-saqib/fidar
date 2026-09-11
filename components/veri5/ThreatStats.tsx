@@ -71,7 +71,7 @@ function Digit({
 }
 
 /** rolls the digits, fades the punctuation — "$1.3T" keeps its shape throughout */
-function RollingValue({
+export function RollingValue({
   value,
   play,
   reduced,
