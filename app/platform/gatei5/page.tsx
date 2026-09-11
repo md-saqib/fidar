@@ -6,7 +6,6 @@ import BeatSequence from "@/components/platform/BeatSequence";
 import ProductHero from "@/components/platform/ProductHero";
 import ProductShowcase from "@/components/platform/ProductShowcase";
 import SceneStages from "@/components/platform/SceneStages";
-import StatBand from "@/components/platform/StatBand";
 import StatementBanner from "@/components/platform/StatementBanner";
 import { pageMetadata } from "@/lib/seo";
 
@@ -17,12 +16,6 @@ export const metadata = pageMetadata({
   description:
     "Zero Trust access enforcement for modern, cloud, legacy and OT environments — verifying identity, device posture and policy before access is granted, without changing application code.",
 });
-
-const STATS = [
-  { value: "7", caption: "Context signals weighed on every access decision", ramp: 0 },
-  { value: "6", caption: "Access paths behind one gateway — web to OT", ramp: 2 },
-  { value: "0", caption: "Lines of application code changed", ramp: 4 },
-] as const;
 
 const VERIFY = {
   eyebrow: "Continuous verification",
@@ -163,8 +156,6 @@ export default function Gatei5Page() {
         <GateStage className="mx-auto w-full max-w-160" />
       </ProductHero>
 
-      <StatBand eyebrow="One gateway, every path" stats={STATS} />
-
       <SceneStages {...VERIFY} />
 
       <ProductShowcase figure="gatei5" {...GATE} />
@@ -180,10 +171,7 @@ export default function Gatei5Page() {
         cta={{ label: "Discuss Gatei5", href: "/book-a-demo" }}
       />
 
-      <PageClosing
-        eyebrow="Book a Demo"
-        headline="Secure web, SaaS, legacy, RDP, SSH and OT access — without touching application code."
-      />
+      <PageClosing eyebrow="Book a Demo" headline="Secure web, SaaS, legacy, RDP, SSH and OT access — without touching application code." />
     </>
   );
 }
