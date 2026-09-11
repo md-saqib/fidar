@@ -1,27 +1,12 @@
 import NumberedGrid from "@/components/NumberedGrid";
 import PageClosing from "@/components/PageClosing";
-import PageHero from "@/components/PageHero";
 import Chapters from "@/components/platform/Chapters";
 import CoreOrbit from "@/components/platform/CoreOrbit";
 import FabricStack from "@/components/platform/FabricStack";
 import PlaneArchitecture from "@/components/platform/PlaneArchitecture";
+import PlatformHero from "@/components/platform/PlatformHero";
 import StatementBanner from "@/components/platform/StatementBanner";
 import { pageMetadata } from "@/lib/seo";
-
-const PLATFORM_HERO = {
-  breadcrumb: [{ label: "Home", href: "/" }, { label: "Platform" }],
-  eyebrow: "The Fidar Platform",
-  headline: "One cryptographic core. Four security planes.",
-  sub: "Fidar is a trust architecture — not another security silo. Veri5, Identi5, Gatei5 and Agenti5 solve different problems while sharing identity, policy, cryptography and proof.",
-  ctas: [
-    { label: "Book a Demo", href: "/book-a-demo", variant: "primary" as const },
-    {
-      label: "Visit the Trust Center",
-      href: "/trust-center",
-      variant: "ghost" as const,
-    },
-  ],
-};
 
 const PRIMITIVES = {
   eyebrow: "Shared trust primitives",
@@ -77,7 +62,7 @@ export const metadata = pageMetadata({
 export default function PlatformPage() {
   return (
     <>
-      <PageHero {...PLATFORM_HERO} />
+      <PlatformHero />
 
       <PlaneArchitecture />
 
