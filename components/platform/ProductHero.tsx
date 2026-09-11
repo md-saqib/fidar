@@ -68,7 +68,7 @@ export default function ProductHero({
                 initial={reduced ? false : { opacity: 0, y: 22 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.9, delay: 0.2, ease: EASE }}
-                className="-mx-[0.1em] block px-[0.1em] font-display type-hero type-strong brand-text"
+                className="block font-display type-hero type-strong brand-text"
               >
                 {name}
               </motion.span>

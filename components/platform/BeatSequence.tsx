@@ -69,7 +69,7 @@ function Stage({ progress, eyebrow, headline, lead, beats }: Props & { progress:
             </span>
 
             <h3
-              className="brand-text -mx-[0.08em] mt-5 px-[0.08em] font-display leading-[1.06] tracking-[-0.04em]"
+              className="brand-text mt-5 font-display leading-[1.06] tracking-[-0.04em]"
               style={{ fontSize: "clamp(1.75rem, min(3.6vw, 6svh), 3.25rem)" }}
             >
               {b.label}

@@ -198,13 +198,14 @@ html.lenis body {
 
 /* ---------- type helpers ---------- */
 
+/* inline padding: negative tracking pushes the last glyph past the box, where the clipped gradient can't reach */
 .thread-text {
   background: linear-gradient(100deg, var(--human) 0%, var(--agent) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  padding-bottom: 0.2em;
-  margin-bottom: -0.2em;
+  padding: 0 0.1em 0.2em;
+  margin: 0 -0.1em -0.2em;
 }
 
 .brand-text {
@@ -213,8 +214,8 @@ html.lenis body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  padding-bottom: 0.2em;
-  margin-bottom: -0.2em;
+  padding: 0 0.1em 0.2em;
+  margin: 0 -0.1em -0.2em;
 }
 
 .brand-edge {

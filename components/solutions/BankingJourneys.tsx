@@ -260,7 +260,7 @@ export default function BankingJourneys() {
                   Use case {String(active + 1).padStart(2, "0")} · {j.tab}
                 </p>
                 <h3 className="mt-4 font-display type-head">
-                  <span className="brand-text -mx-[0.06em] px-[0.06em]">{j.title}</span>
+                  <span className="brand-text">{j.title}</span>
                   <span className="mt-1 block text-ink">{j.tagline}</span>
                 </h3>
 

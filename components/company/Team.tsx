@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { useCallback, useRef, useState } from "react";
 import DepthCard from "../motion/DepthCard";
 import Reveal from "../motion/Reveal";
-import SplitText from "../motion/SplitText";
+import SplitText, { LineReveal } from "../motion/SplitText";
 import { Eyebrow, Shell } from "../ui";
 import TeamDossier, { type Rect } from "./TeamDossier";
 import { PEOPLE, TEAM_INTRO, type Person } from "./team-data";
@@ -113,7 +113,10 @@ export default function Team() {
           <Reveal>
             <Eyebrow>The team</Eyebrow>
             <h2 className="mt-5 font-display type-head">
-              <SplitText text="Problem solvers. Innovators. Fraud fighters." />
+              <SplitText text={"We are problem solvers.\nWe are innovators."} />
+              <span className="block">
+                <LineReveal text="We are trust builders." delay={0.35} className="brand-text" />
+              </span>
             </h2>
           </Reveal>
           <Reveal delay={150}>

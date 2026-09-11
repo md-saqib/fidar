@@ -45,7 +45,7 @@ function Digit({
   return (
     <span
       aria-hidden
-      className="relative inline-block h-[1.05em] overflow-hidden align-bottom tabular-nums"
+      className="relative inline-block h-[1.05em] overflow-x-visible overflow-y-clip align-bottom tabular-nums"
     >
       {/* an invisible copy holds the column at the width of its own glyph */}
       <span className="invisible block leading-[1.05]">{value}</span>

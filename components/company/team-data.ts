@@ -12,7 +12,7 @@ export type Person = {
 };
 
 export const TEAM_INTRO =
-  "We are problem solvers. We are innovators. We are fraud fighters. Driven by a conviction to protect people and institutions, we build innovative technologies that redefine prevention and restore digital trust.";
+  "Driven by a shared commitment to protect people and institutions, we build breakthrough technologies that secure identities, govern actions and strengthen trust in an increasingly autonomous world.";
 
 export const PEOPLE: readonly Person[] = [
   {

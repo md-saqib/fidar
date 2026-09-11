@@ -63,7 +63,7 @@ export default function SplitText({
       className={`inline-block ${className}`}
     >
       {renderLines((w) => (
-        <span aria-hidden className="inline-block overflow-hidden pb-[0.45em] mb-[-0.45em]">
+        <span aria-hidden className="-mx-[0.1em] inline-block overflow-hidden px-[0.1em] pb-[0.45em] mb-[-0.45em]">
           <motion.span
             variants={{
               hidden: { y: "110%", opacity: 0 },
@@ -106,7 +106,7 @@ export function LineReveal({
       initial="hidden"
       {...play}
       variants={{ hidden: {}, show: {} }}
-      className="inline-block overflow-hidden pb-[0.45em] mb-[-0.45em]"
+      className="-mx-[0.1em] inline-block overflow-hidden px-[0.1em] pb-[0.45em] mb-[-0.45em]"
     >
       <motion.span
         variants={{

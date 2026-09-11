@@ -3,6 +3,7 @@ import Manifesto from "@/components/company/Manifesto";
 import Offices from "@/components/company/Offices";
 import Story from "@/components/company/Story";
 import Team from "@/components/company/Team";
+import VisionMission from "@/components/company/VisionMission";
 import PageClosing from "@/components/PageClosing";
 import PageHero from "@/components/PageHero";
 import { pageMetadata } from "@/lib/seo";
@@ -36,8 +37,10 @@ export default function CompanyPage() {
     <>
       <PageHero {...COMPANY_HERO} />
 
-      {/* the story, with the mission rising against it */}
+      {/* the profile, with the name's meaning rising against it */}
       <Story />
+
+      <VisionMission />
 
       <Facts />
 
