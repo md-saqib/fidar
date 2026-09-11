@@ -16,12 +16,14 @@ export default function StatementBanner({
   headline,
   body,
   cta,
+  wide = false,
   className = "",
 }: {
   eyebrow: string;
   headline: string;
   body?: string;
   cta?: { label: string; href: string };
+  wide?: boolean;
   className?: string;
 }) {
   const ref = useRef<HTMLElement>(null);
@@ -101,7 +103,7 @@ export default function StatementBanner({
           </motion.svg>
 
           <div
-            className="relative max-w-3xl text-white"
+            className={`relative text-white ${wide ? "" : "max-w-3xl"}`}
             style={
               {
                 "--ink": "#ffffff",

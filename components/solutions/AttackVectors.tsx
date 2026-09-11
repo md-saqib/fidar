@@ -87,7 +87,7 @@ export default function AttackVectors() {
                 <path d="m8.5 12 2.4 2.4 4.6-4.9" stroke="var(--verify)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
               <div>
-                <p className="font-display text-base font-bold tracking-[-0.02em] lg:text-lg">{HEAD.callout}</p>
+                <p className="font-display text-base font-bold capitalize tracking-[-0.02em] lg:text-lg">{HEAD.callout}</p>
                 <p className="mt-1.5 text-sm leading-relaxed text-mute">{HEAD.calloutBody}</p>
               </div>
             </div>

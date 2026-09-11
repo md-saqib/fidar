@@ -26,17 +26,25 @@ export default function SplitText({
   trigger?: Trigger;
 }) {
   const reduced = useReducedMotion();
-  const words = text.split(" ");
+  const lines = text.split("\n").map((l) => l.split(" ").filter(Boolean));
+
+  const renderLines = (renderWord: (w: string) => React.ReactNode) =>
+    lines.map((words, li) => (
+      <Fragment key={li}>
+        {li > 0 && <br />}
+        {words.map((w, i) => (
+          <Fragment key={i}>
+            {renderWord(w)}
+            {i < words.length - 1 ? " " : ""}
+          </Fragment>
+        ))}
+      </Fragment>
+    ));
 
   if (reduced) {
     return (
       <span className={className}>
-        {words.map((w, i) => (
-          <Fragment key={i}>
-            <span className={wordClassName}>{w}</span>
-            {i < words.length - 1 ? " " : ""}
-          </Fragment>
-        ))}
+        {renderLines((w) => <span className={wordClassName}>{w}</span>)}
       </span>
     );
   }
@@ -48,7 +56,7 @@ export default function SplitText({
 
   return (
     <motion.span
-      aria-label={text}
+      aria-label={text.replace(/\n/g, " ")}
       initial="hidden"
       {...play}
       variants={{
@@ -57,21 +65,18 @@ export default function SplitText({
       }}
       className={`inline-block ${className}`}
     >
-      {words.map((w, i) => (
-        <Fragment key={i}>
-          <span aria-hidden className="inline-block overflow-hidden pb-[0.45em] mb-[-0.45em]">
-            <motion.span
-              variants={{
-                hidden: { y: "110%", opacity: 0 },
-                show: { y: "0%", opacity: 1, transition: { duration: 0.9, ease: EASE } },
-              }}
-              className={`inline-block ${wordClassName}`}
-            >
-              {w}
-            </motion.span>
-          </span>
-          {i < words.length - 1 ? " " : ""}
-        </Fragment>
+      {renderLines((w) => (
+        <span aria-hidden className="inline-block overflow-hidden pb-[0.45em] mb-[-0.45em]">
+          <motion.span
+            variants={{
+              hidden: { y: "110%", opacity: 0 },
+              show: { y: "0%", opacity: 1, transition: { duration: 0.9, ease: EASE } },
+            }}
+            className={`inline-block ${wordClassName}`}
+          >
+            {w}
+          </motion.span>
+        </span>
       ))}
     </motion.span>
   );

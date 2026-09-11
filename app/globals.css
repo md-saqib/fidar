@@ -158,6 +158,18 @@ html.lenis body {
 
 /* ---------- headings ---------- */
 
+/* in base so utilities like `uppercase` still win */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-transform: capitalize;
+  }
+}
+
 /* one spec per level, so weight, tracking and leading travel with the size */
 .type-hero,
 .type-display {

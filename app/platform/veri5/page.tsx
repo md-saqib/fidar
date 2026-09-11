@@ -45,7 +45,7 @@ const TRIANGLE = {
 
 const DEFENCE = {
   eyebrow: "The controls underneath",
-  headline: "Six independent signals, resolved into one decision.",
+  headline: "Six independent signals, \nresolved into one decision.",
   items: [
     {
       num: "Cryptography",
@@ -119,7 +119,7 @@ const ADVANTAGE = {
     {
       num: "02",
       title: "Eliminate friction",
-      body: "Remove passwords and OTP-heavy journeys from everyday customer authentication.",
+      body: "Eliminate passwords and OTP-heavy journeys from everyday customer authentication.",
     },
     {
       num: "03",
@@ -153,9 +153,8 @@ export default function Veri5Page() {
 
       <StatementBanner
         eyebrow="Why authentication must change"
-        headline="Render stolen data useless. Eliminate friction. Build trust."
+        headline={"Render stolen data useless.\nEliminate friction. Build trust."}
         body="Attackers no longer need to guess credentials — they can buy them, phish them, intercept OTPs, hijack sessions or automate account takeover. Veri5 shifts the security boundary from “what does the customer know?” to “can this customer, device and interaction be trusted right now?”"
-        cta={{ label: "Explore a Veri5 PoC", href: "/book-a-demo" }}
       />
 
       <NumberedGrid {...ADVANTAGE} columns={4} className="bg-canvas-2" />

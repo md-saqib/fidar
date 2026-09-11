@@ -14,7 +14,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 const HEAD = {
   eyebrow: "Multi-layered defense",
-  headline: "Fraud is complex. Your defense must be stronger.",
+  headline: "Fraud is complex. \nYour defense must be stronger.",
   lead: "Fidar layers device intelligence, behavior, cryptography and AI to block threats everywhere.",
 };
 

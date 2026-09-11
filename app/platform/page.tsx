@@ -74,8 +74,9 @@ export default function PlatformPage() {
 
       <StatementBanner
         eyebrow="The Fidar thesis"
-        headline="Every digital identity should be verifiable. Every permission should have a purpose. Every consequential action should be attributable."
+        headline={"Every digital identity should be verifiable.\nEvery permission should have a purpose.\nEvery consequential action should be attributable."}
         body="That is how trust moves from a security feature to foundational infrastructure."
+        wide
       />
 
       <CoreOrbit />

@@ -126,7 +126,7 @@ function Detail({ industry }: { industry: (typeof INDUSTRIES)[number] }) {
                 href={p.href}
                 className="group/chip inline-flex items-baseline gap-2 rounded-full border border-line-2 px-3.5 py-1.5 transition-colors duration-300 hover:border-ink/40"
               >
-                <span className="font-display text-sm font-bold tracking-[-0.02em]" style={{ color: tint }}>
+                <span className="font-display text-sm font-bold capitalize tracking-[-0.02em]" style={{ color: tint }}>
                   {p.label}
                 </span>
                 <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-faint">{p.plane}</span>

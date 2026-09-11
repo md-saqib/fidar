@@ -278,7 +278,7 @@ function Lane({
     <div>
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <span className="flex items-baseline gap-2.5">
-          <span className="font-display text-base font-bold tracking-[-0.02em]">{name}</span>
+          <span className="font-display text-base font-bold capitalize tracking-[-0.02em]">{name}</span>
           <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">{sub}</span>
         </span>
         <span

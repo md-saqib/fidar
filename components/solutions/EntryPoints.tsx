@@ -127,7 +127,7 @@ export default function EntryPoints() {
                             className="group/row flex items-start gap-4 px-6 py-5 transition-colors duration-300 hover:bg-panel lg:px-7"
                           >
                             <span className="min-w-0 flex-1">
-                              <span className="block font-display text-base font-bold tracking-[-0.02em] text-ink">
+                              <span className="block font-display text-base font-bold capitalize tracking-[-0.02em] text-ink">
                                 {u.title}
                               </span>
                               <span className="mt-1.5 block text-sm leading-relaxed text-mute">{u.body}</span>

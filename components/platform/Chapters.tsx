@@ -1,13 +1,8 @@
 "use client";
 
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "motion/react";
-import { useRef } from "react";
 import { usePinnedMotion } from "@/lib/useMediaQuery";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useRef } from "react";
 import DepthCard from "../motion/DepthCard";
 import Reveal, { RevealGroup, RevealItem } from "../motion/Reveal";
 import SplitText from "../motion/SplitText";
@@ -20,14 +15,13 @@ const CHAPTERS = [
     tag: "Customer authentication",
     ramp: 0,
     name: "Veri5",
-    tagline:
-      "Phishing-resistant customer authentication for banking, wallets and payments.",
+    tagline: "Phishing-resistant customer authentication for banking, wallets and payments.",
     lede: "Verify the real customer, the trusted device and the intended transaction before trust is granted — not a reusable secret that anyone can phish, buy or replay.",
     href: "/platform/veri5",
     modules: [
       {
         num: "Module 01",
-        title: "The Triangle of Trust",
+        title: "The Triangle Of Trust",
         body: "Bind the user, the trusted device and the verified application into one authenticated interaction.",
         items: [
           "The real customer, not a correct credential",
@@ -38,26 +32,15 @@ const CHAPTERS = [
       },
       {
         num: "Module 02",
-        title: "Multi-layered defense",
+        title: "Multi-Layered Defense",
         body: "Cryptography, device integrity and behavior read together rather than in sequence.",
-        items: [
-          "PQC-secure architecture",
-          "Device integrity",
-          "Behavioral intelligence",
-          "Location & perimeter intelligence",
-          "Transaction trust",
-        ],
+        items: ["PQC-secure architecture", "Device integrity", "Behavioral intelligence", "Location & perimeter intelligence", "Transaction trust"],
       },
       {
         num: "Module 03",
         title: "Built around the banking journey",
         body: "Protection at the touchpoints that actually carry consequence, from login to payment.",
-        items: [
-          "Digital banking",
-          "3DS 2.0 payment journeys",
-          "Call-centre verification",
-          "Cardless, PIN-less interactions",
-        ],
+        items: ["Digital banking", "3DS 2.0 payment journeys", "Call-centre verification", "Cardless, PIN-less interactions"],
       },
     ],
     differenceTitle: "Stop account takeover at the authentication boundary.",
@@ -83,8 +66,7 @@ const CHAPTERS = [
     tag: "Workforce identity",
     ramp: 1,
     name: "Identi5",
-    tagline:
-      "Human identity and governance — IAM, IGA, lifecycle and access policy.",
+    tagline: "Human identity and governance — IAM, IGA, lifecycle and access policy.",
     lede: "Know who has access, why they have it, and whether they should still have it — with approvals, entitlements and certifications in one operating model.",
     href: "/platform/identi5",
     modules: [
@@ -92,22 +74,13 @@ const CHAPTERS = [
         num: "Module 01",
         title: "Identity & access management",
         body: "One control plane for workforce identity, from the login to the leaver.",
-        items: [
-          "SSO & identity provider",
-          "Phishing-resistant MFA",
-          "Identity lifecycle",
-          "Certification & revocation",
-        ],
+        items: ["SSO & identity provider", "Phishing-resistant MFA", "Identity lifecycle", "Certification & revocation"],
       },
       {
         num: "Module 02",
         title: "Identity governance & administration",
         body: "From “who has access?” to “why do they have it?” — reviewed continuously rather than once a year.",
-        items: [
-          "Access requests & approvals",
-          "Continuous reviews",
-          "Segregation of duties",
-        ],
+        items: ["Access requests & approvals", "Continuous reviews", "Segregation of duties"],
       },
       {
         num: "Module 03",
@@ -153,32 +126,19 @@ const CHAPTERS = [
         num: "Module 01",
         title: "Zero Trust Access Gateway",
         body: "A secure reverse-proxy entry point that hides backends and evaluates identity and policy before connection.",
-        items: [
-          "Unified SSO & strong authentication",
-          "Context-aware policy",
-          "Session visibility & audit",
-        ],
+        items: ["Unified SSO & strong authentication", "Context-aware policy", "Session visibility & audit"],
       },
       {
         num: "Module 02",
         title: "Access without implicit trust",
         body: "From network access to application-level least privilege, decided per request.",
-        items: [
-          "Continuous device trust",
-          "Identity, role, posture, network, location and time",
-          "Third-party and contractor access, time-bound",
-        ],
+        items: ["Continuous device trust", "Identity, role, posture, network, location and time", "Third-party and contractor access, time-bound"],
       },
       {
         num: "Module 03",
         title: "Legacy modernization",
         body: "Put old applications behind modern trust controls without touching their code.",
-        items: [
-          "Web and SaaS",
-          "Legacy client-server",
-          "RDP and SSH",
-          "OT access paths",
-        ],
+        items: ["Web and SaaS", "Legacy client-server", "RDP and SSH", "OT access paths"],
       },
     ],
     differenceTitle: "Every access request earns its trust, continuously.",
@@ -204,8 +164,7 @@ const CHAPTERS = [
     tag: "Agent autonomy",
     ramp: 4,
     name: "Agenti5",
-    tagline:
-      "Agentic identity, runtime governance, action proof and optimization.",
+    tagline: "Agentic identity, runtime governance, action proof and optimization.",
     lede: "Know which agent is acting, under whose authority, against which policy — and hold signed, attributable proof of what it actually did.",
     href: "/platform/agenti5",
     modules: [
@@ -219,24 +178,13 @@ const CHAPTERS = [
         num: "Module 02",
         title: "At the moment of action",
         body: "Identity moves to where the consequence is — the tool call, not the login.",
-        items: [
-          "An identity for every agent",
-          "Authority, verified before the tool call",
-          "Policy at runtime",
-          "Signed, attributable proof",
-        ],
+        items: ["An identity for every agent", "Authority, verified before the tool call", "Policy at runtime", "Signed, attributable proof"],
       },
       {
         num: "Module 03",
         title: "Runtime governance",
         body: "Built for agent behavior, not just human behavior.",
-        items: [
-          "Injection Shield",
-          "DLP & tokenization",
-          "Shadow AI sensor",
-          "Deception canaries",
-          "Token budgets & provider optimization",
-        ],
+        items: ["Injection Shield", "DLP & tokenization", "Shadow AI sensor", "Deception canaries", "Token budgets & provider optimization"],
       },
     ],
     differenceTitle: "Every consequential action deserves a proof.",
@@ -261,13 +209,7 @@ const CHAPTERS = [
 
 const rampVar = (i: number) => `var(--brand-${i + 1})`;
 
-function Chapter({
-  chapter,
-  index,
-}: {
-  chapter: (typeof CHAPTERS)[number];
-  index: number;
-}) {
+function Chapter({ chapter, index }: { chapter: (typeof CHAPTERS)[number]; index: number }) {
   const ref = useRef<HTMLElement>(null);
   const pinned = usePinnedMotion();
   const reduced = useReducedMotion();
@@ -305,20 +247,13 @@ function Chapter({
         {chapter.name}
       </motion.span>
 
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{ background: wash }}
-      />
+      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: wash }} />
 
       <Shell className="relative">
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <div className="flex items-start gap-5">
-              <div
-                aria-hidden
-                className="relative mt-2 hidden h-24 w-px bg-line lg:block"
-              >
+              <div aria-hidden className="relative mt-2 hidden h-24 w-px bg-line lg:block">
                 <motion.span
                   style={{
                     scaleY: pinned ? railScale : 1,
@@ -329,25 +264,16 @@ function Chapter({
               </div>
 
               <div>
-                <span
-                  className="font-mono text-[11px] uppercase tracking-[0.2em]"
-                  style={{ color: accent }}
-                >
+                <span className="font-mono text-[11px] uppercase tracking-[0.2em]" style={{ color: accent }}>
                   {chapter.tag}
                 </span>
                 <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.02] tracking-[-0.04em]">
                   <SplitText text={chapter.name} />
                 </h2>
-                <p className="mt-5 max-w-md text-sm text-mute lg:text-base">
-                  {chapter.tagline}
-                </p>
-                <p className="mt-6 max-w-md text-sm leading-relaxed text-mute">
-                  {chapter.lede}
-                </p>
+                <p className="mt-5 max-w-md text-sm text-mute lg:text-base">{chapter.tagline}</p>
+                <p className="mt-6 max-w-md text-sm leading-relaxed text-mute">{chapter.lede}</p>
                 <div className="mt-8">
-                  <ArrowLink href={chapter.href}>
-                    Explore {chapter.name}
-                  </ArrowLink>
+                  <ArrowLink href={chapter.href}>Explore {chapter.name}</ArrowLink>
                 </div>
               </div>
             </div>
@@ -364,33 +290,17 @@ function Chapter({
                     lift={10}
                     className="rounded-2xl border border-line bg-canvas-2 p-6 transition-colors duration-500 hover:border-line-2"
                   >
-                    <div
-                      data-depth
-                      className="relative grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-8"
-                    >
+                    <div data-depth className="relative grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-8">
                       <div>
-                        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-faint">
-                          {m.num}
-                        </span>
-                        <h3 className="mt-3 font-display text-lg leading-snug tracking-[-0.02em]">
-                          {m.title}
-                        </h3>
-                        <p className="mt-2.5 text-sm leading-relaxed text-mute">
-                          {m.body}
-                        </p>
+                        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-faint">{m.num}</span>
+                        <h3 className="mt-3 font-display text-lg leading-snug tracking-[-0.02em]">{m.title}</h3>
+                        <p className="mt-2.5 text-sm leading-relaxed text-mute">{m.body}</p>
                       </div>
                       {m.items.length > 0 && (
                         <ul className="space-y-2 border-t border-line pt-4 md:border-l md:border-t-0 md:pl-7 md:pt-0">
                           {m.items.map((it) => (
-                            <li
-                              key={it}
-                              className="flex gap-2.5 text-[13px] leading-relaxed text-mute"
-                            >
-                              <span
-                                aria-hidden
-                                className="mt-[0.45rem] h-1 w-1 shrink-0 rounded-full"
-                                style={{ background: accent }}
-                              />
+                            <li key={it} className="flex gap-2.5 text-[13px] leading-relaxed text-mute">
+                              <span aria-hidden className="mt-[0.45rem] h-1 w-1 shrink-0 rounded-full" style={{ background: accent }} />
                               {it}
                             </li>
                           ))}
@@ -403,20 +313,11 @@ function Chapter({
             </RevealGroup>
 
             <Reveal className="mt-10">
-              <DepthCard
-                glow={accent}
-                intensity={3}
-                lift={8}
-                className="rounded-2xl border border-line bg-canvas/80 p-7 backdrop-blur-sm lg:p-8"
-              >
+              <DepthCard glow={accent} intensity={3} lift={8} className="rounded-2xl border border-line bg-canvas/80 p-7 backdrop-blur-sm lg:p-8">
                 <div data-depth>
                   <Eyebrow>The difference</Eyebrow>
-                  <h3 className="mt-5 font-display text-xl leading-snug tracking-[-0.025em] lg:text-2xl">
-                    {chapter.differenceTitle}
-                  </h3>
-                  <p className="mt-4 text-sm leading-relaxed text-mute">
-                    {chapter.differenceBody}
-                  </p>
+                  <h3 className="mt-5 font-display text-xl leading-snug tracking-[-0.025em] lg:text-2xl">{chapter.differenceTitle}</h3>
+                  <p className="mt-4 text-sm leading-relaxed text-mute">{chapter.differenceBody}</p>
 
                   <ul className="mt-7 grid gap-x-8 gap-y-5 border-t border-line pt-6 sm:grid-cols-2">
                     {chapter.points.map((p) => (
@@ -427,13 +328,9 @@ function Chapter({
                             className="h-1.5 w-1.5 shrink-0 rounded-full transition-transform duration-300 group-hover/point:scale-150"
                             style={{ background: accent }}
                           />
-                          <h4 className="font-display text-[15px] font-bold tracking-[-0.015em]">
-                            {p.title}
-                          </h4>
+                          <h4 className="font-display text-[15px] font-bold tracking-[-0.015em]">{p.title}</h4>
                         </div>
-                        <p className="mt-1.5 pl-4 text-[13px] leading-relaxed text-mute">
-                          {p.body}
-                        </p>
+                        <p className="mt-1.5 pl-4 text-[13px] leading-relaxed text-mute">{p.body}</p>
                       </li>
                     ))}
                   </ul>

@@ -12,7 +12,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 export default function PlaneArchitecture({
   eyebrow = "How Fidar fits",
-  headline = "One trust architecture. Different trust problems.",
+  headline = "One trust architecture.\nDifferent trust problems.",
   lead = "Customers, employees and AI agents require different controls. Fidar gives each a purpose-built security plane without fragmenting the trust model underneath.",
   className = "",
 }: {

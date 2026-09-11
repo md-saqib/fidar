@@ -300,7 +300,7 @@ export default function BankingJourneys() {
                     >
                       <span className="mt-0.5 font-mono text-[11px] text-faint">{String(i + 1).padStart(2, "0")}</span>
                       <span>
-                        <span className="block font-display text-base font-bold tracking-[-0.02em]">{c.title}</span>
+                        <span className="block font-display text-base font-bold capitalize tracking-[-0.02em]">{c.title}</span>
                         <span className="mt-1.5 block text-sm leading-relaxed text-mute">{c.body}</span>
                       </span>
                     </motion.li>
