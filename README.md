@@ -15,21 +15,6 @@ npm run build
 Vercel, as a normal Next build — `npm run build`, nothing to configure beyond
 the environment below. It deploys from `main`.
 
-GitHub Pages is a secondary preview target, built by
-[.github/workflows/deploy.yml](.github/workflows/deploy.yml). It is the only
-thing that sets `GITHUB_PAGES=true`, which is what switches
-[next.config.mjs](next.config.mjs) over to a static export into `out/` with a
-`/fidar` basePath for project-page hosting. Vercel never sees any of that: it
-gets a plain server build at the root of its own domain.
-
-There is a third mode, `EXPORT=true` — a static export with no basePath, used
-only by the share-card tooling below.
-
-Because the two targets disagree about URL prefixes, every asset in `public/`
-is referenced through [lib/asset.ts](lib/asset.ts) rather than by a
-root-relative path — `basePath` only rewrites Next's own `_next/*` URLs. On
-Vercel that helper is a no-op.
-
 ## Environment
 
 Nothing is required; the site builds with all of it unset. See
@@ -53,9 +38,8 @@ themselves out of the same nav and duplicating it would only give the site four 
 with itself about where `/platform` is. It sits beside [lib/seo.ts](lib/seo.ts), which holds the
 site name and canonical URL for the same reason.
 
-The client's static mock is kept untouched in [client-mock/](client-mock/) as the source of record.
-It is outside `app/`, so it never enters the build; the Pages workflow copies it to `/original/` so
-the two can be compared on one deploy.
+The client's reference material is kept in [client-mock/](client-mock/) as the source of record.
+It is outside `app/`, so it never enters the build.
 
 ### Site map
 
@@ -68,7 +52,8 @@ Platform dropdown inside the menu.
 | `/` | hero only — sections land one at a time |
 | `/platform` | built |
 | `/platform/veri5` · `/identi5` · `/gatei5` · `/agenti5` | hero, plane rail and CTA; body sections pending |
-| `/solutions` · `/why-fidar` · `/trust-center` · `/company` · `/book-a-demo` | built against the *previous* content source, pending rework |
+| `/solutions` · `/why-fidar` · `/trust-center` · `/company` | built against the client's mock and decks |
+| `/book-a-demo` | built against the *previous* content source, pending rework |
 
 ## Design system
 
@@ -154,17 +139,9 @@ progress is read off a MotionValue rather than state, so scrolling triggers no R
 
 ## Share cards and icons
 
-```bash
-EXPORT=true npm run build && npm run og && EXPORT=true npm run build
-```
-
-`EXPORT=true` is required: a plain build is a Vercel server build and produces no `out/`, and the
-Pages build carries a `/fidar` basePath that a root-served `out/` cannot resolve, so the captures
-would come out unstyled. See the note in [next.config.mjs](next.config.mjs).
-
-In PowerShell: `$env:EXPORT="true"; npm run build`.
-
-[scripts/og.mjs](scripts/og.mjs) drives headless Chrome over the static export in `out/`. Each card
+[scripts/og.mjs](scripts/og.mjs) drives headless Chrome over a static export in `out/`, which a
+plain Vercel build no longer produces — it needs pointing at a running server before it can be
+rerun; the committed cards in `public/og/` are what ships until then. Each card
 is a real 1200x630 capture of that page's own hero, so a card can never drift from the page it links
 to — add each new route to `PAGES` as it ships, and to `PageKey` in [lib/seo.ts](lib/seo.ts). The
 second build is what copies the fresh PNGs into `out/`.
@@ -172,19 +149,6 @@ second build is what copies the fresh PNGs into `out/`.
 The favicons (`app/icon.png`, `app/apple-icon.png`, `public/favicon.png`) come from the same run,
 rendered from the brand mark's own SVG at the exact size each one needs rather than resampled from a
 raster source. Set `CHROME_PATH` if Chrome lives somewhere unusual.
-
-## Deploy
-
-`.github/workflows/deploy.yml` builds with `GITHUB_PAGES=true` and publishes `out/` to GitHub Pages.
-That flag switches on the `/fidar` basePath for project-page hosting; any path into `public/` must
-go through `asset()` in [lib/asset.ts](lib/asset.ts), because Next only rewrites its own `_next/*`
-URLs.
-
-To verify the prefixed build locally:
-
-```bash
-GITHUB_PAGES=true npm run build
-```
 
 ## Demo form
 

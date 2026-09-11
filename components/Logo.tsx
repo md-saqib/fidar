@@ -1,4 +1,3 @@
-import { asset } from "@/lib/asset";
 
 /** the artwork's intrinsic box, so the browser reserves the right space */
 const W = 1464;
@@ -26,7 +25,7 @@ export default function Logo({
     return (
       <img
         {...common}
-        src={asset(tone === "dark" ? "/fidar-white.png" : "/fidar.png")}
+        src={tone === "dark" ? "/fidar-white.png" : "/fidar.png"}
         alt="Fidar"
         className={className}
       />
@@ -37,13 +36,13 @@ export default function Logo({
     <>
       <img
         {...common}
-        src={asset("/fidar.png")}
+        src="/fidar.png"
         alt="Fidar"
         className={`${className} dark:hidden`}
       />
       <img
         {...common}
-        src={asset("/fidar-white.png")}
+        src="/fidar-white.png"
         alt=""
         aria-hidden
         className={`${className} hidden dark:block`}

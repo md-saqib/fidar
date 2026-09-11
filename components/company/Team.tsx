@@ -2,7 +2,6 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { useCallback, useRef, useState } from "react";
-import { asset } from "@/lib/asset";
 import DepthCard from "../motion/DepthCard";
 import Reveal from "../motion/Reveal";
 import SplitText from "../motion/SplitText";
@@ -46,7 +45,7 @@ function Card({
       >
         <span ref={frameRef} className="relative block aspect-square w-full overflow-hidden rounded-xl bg-panel-2">
           <img
-            src={asset(p.photo)}
+            src={p.photo}
             alt=""
             width={720}
             height={720}

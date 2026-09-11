@@ -1,5 +1,4 @@
 import Facts from "@/components/company/Facts";
-import Join from "@/components/company/Join";
 import Manifesto from "@/components/company/Manifesto";
 import Offices from "@/components/company/Offices";
 import Story from "@/components/company/Story";
@@ -15,7 +14,7 @@ const COMPANY_HERO = {
   sub: "Fidar was founded by fraud and security professionals who saw a fundamental shift coming: identity was no longer going to be only about people.",
   ctas: [
     { label: "Book a Demo", href: "/book-a-demo", variant: "primary" as const },
-    { label: "Careers & partners", href: "#careers", variant: "ghost" as const },
+    { label: "Meet the team", href: "#team", variant: "ghost" as const },
   ],
 };
 
@@ -48,8 +47,6 @@ export default function CompanyPage() {
 
       {/* four cities, each showing its own local time */}
       <Offices />
-
-      <Join />
 
       <PageClosing {...COMPANY_CLOSING} />
     </>

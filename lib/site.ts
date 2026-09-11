@@ -97,8 +97,6 @@ export const FOOTER_COLUMNS = [
     links: [
       { label: "About Fidar", href: "/company" },
       { label: "The team", href: "/company#team" },
-      { label: "Careers", href: "/company#careers" },
-      { label: "Partners", href: "/company#partners" },
     ],
   },
 ] as const;

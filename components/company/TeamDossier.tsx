@@ -2,7 +2,6 @@
 
 import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion } from "motion/react";
 import { useEffect, useLayoutEffect, useRef } from "react";
-import { asset } from "@/lib/asset";
 import { setScrollLocked } from "@/lib/lenis";
 import { PEOPLE, type Person } from "./team-data";
 
@@ -97,8 +96,9 @@ export default function TeamDossier({
                   type="button"
                   onClick={onClose}
                   aria-label="Close profile"
-                  className="ml-1 flex h-9 w-9 items-center justify-center rounded-full border border-line-2 text-mute transition-colors hover:border-ink/40 hover:text-ink"
+                  className="ml-1 flex h-9 items-center gap-2.5 rounded-full border border-line-2 bg-canvas-2 pl-4 pr-3.5 font-mono text-[10px] uppercase tracking-[0.18em] text-ink transition-colors hover:border-ink/40"
                 >
+                  Close
                   <span aria-hidden className="relative block h-3 w-3">
                     <span className="absolute left-0 top-1/2 h-px w-3 rotate-45 bg-current" />
                     <span className="absolute left-0 top-1/2 h-px w-3 -rotate-45 bg-current" />
@@ -219,7 +219,7 @@ function Portrait({ person, origin }: { person: Person; origin: Rect | null }) {
       style={{ x, y, scale, transformOrigin: "top left" }}
       className="relative aspect-square w-full max-w-[240px] overflow-hidden rounded-2xl bg-panel-2"
     >
-      <img src={asset(person.photo)} alt={person.name} width={720} height={720} className="h-full w-full object-cover" />
+      <img src={person.photo} alt={person.name} width={720} height={720} className="h-full w-full object-cover" />
     </motion.div>
   );
 }

@@ -20,7 +20,7 @@ const GROUP_NOTES: Record<string, string> = {
   Solutions: "Banking authentication, workforce identity, legacy access or AI agents — start where the risk is, on one architecture.",
   "Why Fidar": "What changes when identity, access and agency finally share one proof layer.",
   "Trust Center": "The architecture, the certifications, and how the cryptography is governed.",
-  Company: "Who is building this, where they are, and who they are hiring.",
+  Company: "Who is building this, what they believe, and where they work.",
 };
 
 type Child = {

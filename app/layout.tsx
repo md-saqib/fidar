@@ -3,7 +3,6 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import Footer from "@/components/Footer";
 import Grain from "@/components/motion/Grain";
 import Nav from "@/components/Nav";
-import { asset } from "@/lib/asset";
 import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/seo";
 import { DEFAULT_THEME, THEME_COLOR, THEME_KEY } from "@/lib/theme";
 import Providers from "./providers";
@@ -74,7 +73,7 @@ export default function RootLayout({
             __html: `(function(){var t='${DEFAULT_THEME}';try{var s=localStorage.getItem('${THEME_KEY}');if(s==='dark'||s==='light')t=s}catch(e){}document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'${THEME_COLOR.light}':'${THEME_COLOR.dark}')})()`,
           }}
         />
-        <link rel="preload" as="video" type="video/mp4" href={asset("/hero.mp4")} />
+        <link rel="preload" as="video" type="video/mp4" href="/hero.mp4" />
       </head>
       <body className="bg-canvas font-sans text-ink antialiased">
         <a

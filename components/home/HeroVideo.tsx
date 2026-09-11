@@ -9,7 +9,6 @@ import {
   type MotionValue,
 } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { asset } from "@/lib/asset";
 import { markHeroVideoReady, watchVideoReady } from "@/lib/heroVideo";
 import { usePointerFine } from "@/lib/useMediaQuery";
 
@@ -232,7 +231,7 @@ export default function HeroVideo({
             <video
               ref={videoRef}
               data-hero-video
-              src={asset("/hero.mp4")}
+              src="/hero.mp4"
               muted
               loop
               playsInline
