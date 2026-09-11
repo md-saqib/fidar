@@ -1,0 +1,101 @@
+"use client";
+
+import { motion, useReducedMotion } from "motion/react";
+import { DEMO_HREF } from "@/lib/site";
+import { useTheme } from "@/lib/useTheme";
+import Breadcrumb from "../Breadcrumb";
+import Reveal from "../motion/Reveal";
+import SplitText from "../motion/SplitText";
+import { Button, Eyebrow, Shell } from "../ui";
+
+const EASE = [0.16, 1, 0.3, 1] as const;
+
+export default function ProductHero({
+  name,
+  eyebrow,
+  line,
+  body,
+  secondary,
+  children,
+}: {
+  name: string;
+  eyebrow: string;
+  line: string;
+  body: string;
+  secondary: { label: string; href: string };
+  children: React.ReactNode;
+}) {
+  const reduced = useReducedMotion();
+  const dark = useTheme() === "dark";
+
+  // --hero-room is the height left inside the padding; visuals size to it so the hero never runs past one screen
+  return (
+    <section
+      data-dark-stage={dark ? "" : undefined}
+      className="stage-surface relative flex min-h-svh items-center overflow-hidden border-b border-line pb-16 pt-28 [--hero-room:999rem] lg:pb-20 lg:pt-30 lg:[--hero-room:calc(100svh_-_12.5rem)]"
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(52rem 32rem at 82% 6%, color-mix(in srgb, var(--brand-2) var(--wash-1), transparent), transparent 66%), radial-gradient(38rem 28rem at 0% 100%, color-mix(in srgb, var(--brand-5) var(--wash-2), transparent), transparent 64%)",
+        }}
+      />
+
+      <Shell className="relative">
+        <div className="grid items-center gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14">
+          <div>
+            <Breadcrumb
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Platform", href: "/platform" },
+                { label: name },
+              ]}
+            />
+
+            <motion.div
+              initial={reduced ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.12, ease: EASE }}
+              className="mt-8"
+            >
+              <Eyebrow>{eyebrow}</Eyebrow>
+            </motion.div>
+
+            <h1 className="mt-4">
+              <motion.span
+                initial={reduced ? false : { opacity: 0, y: 22 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.9, delay: 0.2, ease: EASE }}
+                className="-mx-[0.1em] block px-[0.1em] font-display type-hero type-strong brand-text"
+              >
+                {name}
+              </motion.span>
+              <span className="mt-2 block font-display type-head text-ink">
+                <SplitText text={line} trigger="mount" delay={0.44} />
+              </span>
+            </h1>
+
+            <Reveal delay={520} className="mt-6 max-w-xl">
+              <p className="text-sm leading-relaxed text-mute lg:text-base">{body}</p>
+            </Reveal>
+
+            <Reveal delay={620} className="mt-8">
+              <div className="flex flex-wrap items-center gap-3">
+                <Button href={DEMO_HREF}>Book a Demo</Button>
+                <Button href={secondary.href} variant="ghost">
+                  {secondary.label}
+                </Button>
+              </div>
+            </Reveal>
+          </div>
+
+          <Reveal mode="fade" delay={240}>
+            {children}
+          </Reveal>
+        </div>
+      </Shell>
+    </section>
+  );
+}

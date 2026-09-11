@@ -404,6 +404,20 @@ html.lenis body {
   animation: pulse-ring 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
+/* an autoplay timer; pausing the animation pauses the timer, since its end drives the next step */
+@keyframes fill-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.animate-fill-x {
+  transform-origin: left;
+  animation: fill-x var(--fill-duration, 6s) linear forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   /* before paint, rather than from the effect that also removes it */
   .loader-curtain {

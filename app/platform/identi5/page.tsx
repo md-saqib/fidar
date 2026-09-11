@@ -1,8 +1,11 @@
 import NumberedGrid from "@/components/NumberedGrid";
 import PageClosing from "@/components/PageClosing";
-import PageHero from "@/components/PageHero";
-import PlaneSwitch from "@/components/platform/PlaneSwitch";
+import AccessOrbit from "@/components/identi5/AccessOrbit";
+import { PROVISION, REQUEST, REVIEW, REVOKE, SOD } from "@/components/identi5/shaders";
+import BeatSequence from "@/components/platform/BeatSequence";
+import ProductHero from "@/components/platform/ProductHero";
 import ProductShowcase from "@/components/platform/ProductShowcase";
+import SceneStages from "@/components/platform/SceneStages";
 import StatementBanner from "@/components/platform/StatementBanner";
 import { pageMetadata } from "@/lib/seo";
 
@@ -13,6 +16,54 @@ export const metadata = pageMetadata({
   description:
     "A unified IAM and identity governance layer for workforce access — SSO, phishing-resistant MFA, lifecycle, provisioning, access reviews and policy-driven governance.",
 });
+
+const GOVERNANCE = {
+  eyebrow: "Identity Governance & Administration",
+  headline: "From “who has access?” to “why do they have it?”",
+  lead: "Bring approvals, entitlements, certifications and continuous review into the same identity operating model.",
+  stages: [
+    {
+      tag: "PROVISION",
+      readout: "provisioning",
+      value: "POLICY-BASED",
+      frag: PROVISION,
+      title: "Access that arrives with the role",
+      body: "Joiner events provision exactly what the role defines — on day one, without a ticket someone has to remember to raise.",
+    },
+    {
+      tag: "REQUEST",
+      readout: "approval chain",
+      value: "3 / 3 SIGNED",
+      frag: REQUEST,
+      title: "Access requests with a reason",
+      body: "Structured request and approval workflows for applications, roles and entitlements — every grant keeps the approval that produced it.",
+    },
+    {
+      tag: "REVIEW",
+      readout: "entitlements certified",
+      value: 12408,
+      frag: REVIEW,
+      title: "Continuous reviews",
+      body: "Revalidate access against role, risk, usage, ownership and business context — continuously, rather than once a year.",
+    },
+    {
+      tag: "SOD",
+      readout: "toxic combinations",
+      value: "BLOCKED",
+      frag: SOD,
+      title: "Segregation of duties",
+      body: "Detect and prevent toxic access combinations — the approver who can also pay — before they become control failures.",
+    },
+    {
+      tag: "REVOKE",
+      readout: "leaver access",
+      value: "WITHDRAWN",
+      frag: REVOKE,
+      title: "Access that leaves with the person",
+      body: "Mover and leaver events withdraw what the role no longer justifies, with the revocation recorded as evidence.",
+    },
+  ],
+} as const;
 
 const CONTROL_PLANE = {
   eyebrow: "Identity & access management",
@@ -41,26 +92,18 @@ const CONTROL_PLANE = {
   ],
 } as const;
 
-const GOVERNANCE = {
-  eyebrow: "Identity Governance & Administration",
-  headline: "From “who has access?” to “why do they have it?”",
-  lead: "Bring approvals, entitlements, certifications and continuous review into the same identity operating model.",
-  items: [
-    {
-      num: "01",
-      title: "Access requests",
-      body: "Structured request and approval workflows for applications, roles and entitlements.",
-    },
-    {
-      num: "02",
-      title: "Continuous reviews",
-      body: "Revalidate access based on role, risk, usage, ownership and business context.",
-    },
-    {
-      num: "03",
-      title: "Segregation of duties",
-      body: "Detect and prevent toxic access combinations before they become control failures.",
-    },
+const LIFE = {
+  eyebrow: "Entitlements with a reason",
+  headline: "Every grant keeps its own record, from request to revocation.",
+  lead: "Approvals, certifications and revocations are recorded as they happen — so an audit reads the history instead of reconstructing it.",
+  beats: [
+    { label: "Requested", note: "A person, a role or a system asks for access — through a structured workflow, not an email." },
+    { label: "Approved", note: "The owner and the policy agree, and the approval is attached to the grant it produced." },
+    { label: "Provisioned", note: "Access lands in the application automatically, bounded by role and, where it should be, by time." },
+    { label: "Used", note: "Usage is observed, so a review can tell access that is needed from access that is merely held." },
+    { label: "Reviewed", note: "Revalidated against role, risk, usage and ownership — continuously rather than once a year." },
+    { label: "Revoked", note: "When the reason ends, so does the access. Mover and leaver events withdraw it without waiting for a ticket." },
+    { label: "Evidenced", note: "Every step above, recorded as it happened and ready for audit." },
   ],
 } as const;
 
@@ -104,26 +147,23 @@ const OPERATING_MODEL = {
 export default function Identi5Page() {
   return (
     <>
-      <PageHero
-        breadcrumb={[
-          { label: "Home", href: "/" },
-          { label: "Platform", href: "/platform" },
-          { label: "Identi5" },
-        ]}
-        eyebrow="Identi5 · Human Identity & Governance"
-        headline="Know who has access. Govern why."
-        sub="A unified IAM and identity governance layer for workforce access — spanning SSO, phishing-resistant MFA, lifecycle, provisioning, access reviews and policy-driven governance."
-        ctas={[
-          { label: "Book a Demo", href: "/book-a-demo", variant: "primary" },
-          { label: "See the platform", href: "/platform", variant: "ghost" },
-        ]}
-      />
+      <ProductHero
+        name="Identi5"
+        eyebrow="Human identity & governance"
+        line="Know who has access. Govern why."
+        body="A unified IAM and identity governance layer for workforce access — spanning SSO, phishing-resistant MFA, lifecycle, provisioning, access reviews and policy-driven governance."
+        secondary={{ label: "See the platform", href: "/platform" }}
+      >
+        <AccessOrbit className="mx-auto w-full max-w-160" />
+      </ProductHero>
+
+      <SceneStages {...GOVERNANCE} />
 
       <ProductShowcase figure="identi5" {...CONTROL_PLANE} />
 
-      <NumberedGrid {...GOVERNANCE} columns={3} />
+      <BeatSequence {...LIFE} />
 
-      <NumberedGrid {...OPERATING_MODEL} columns={3} className="bg-canvas-2" />
+      <NumberedGrid {...OPERATING_MODEL} columns={3} />
 
       <StatementBanner
         eyebrow="Cryptographic agility"
@@ -132,12 +172,7 @@ export default function Identi5Page() {
         cta={{ label: "Visit the Trust Center", href: "/trust-center" }}
       />
 
-      <PlaneSwitch current="Identi5" />
-
-      <PageClosing
-        eyebrow="Book a Demo"
-        headline="Bring approvals, entitlements and certifications into one identity operating model."
-      />
+      <PageClosing eyebrow="Book a Demo" headline="Bring approvals, entitlements and certifications into one identity operating model." />
     </>
   );
 }

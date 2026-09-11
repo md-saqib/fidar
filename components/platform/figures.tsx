@@ -313,7 +313,7 @@ function Identi5Figure({ active, reduced }: { active: number; reduced?: boolean 
         />
         <circle cx="142" cy="71" r="13" fill={`url(#${id}-ramp)`} opacity="0.9" />
         <text x="166" y="66" className="font-mono" fontSize="9.5" letterSpacing="1" fill="var(--ink)">
-          S. ROY
+          EMP-20417
         </text>
         <text x="166" y="80" className="font-mono" fontSize="7.5" letterSpacing="0.8" fill="var(--faint)">
           FINANCE · JOINER

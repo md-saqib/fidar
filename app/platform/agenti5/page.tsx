@@ -1,9 +1,13 @@
 import NumberedGrid from "@/components/NumberedGrid";
 import PageClosing from "@/components/PageClosing";
-import PageHero from "@/components/PageHero";
-import FlowRail from "@/components/platform/FlowRail";
-import PlaneSwitch from "@/components/platform/PlaneSwitch";
+import AgentOrbit from "@/components/agenti5/AgentOrbit";
+import { AUTHENTICATE, DISCOVER, GOVERN, IDENTIFY, OPTIMIZE } from "@/components/agenti5/shaders";
+import BeatSequence from "@/components/platform/BeatSequence";
+import ProductHero from "@/components/platform/ProductHero";
 import ProductShowcase from "@/components/platform/ProductShowcase";
+import SceneStages from "@/components/platform/SceneStages";
+import StatBand from "@/components/platform/StatBand";
+import StatementBanner from "@/components/platform/StatementBanner";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -11,37 +15,85 @@ export const metadata = pageMetadata({
   path: "/platform/agenti5/",
   title: "Agenti5",
   description:
-    "Discover, identify, authenticate, govern and optimize AI agents across the enterprise — with Zero Trust policy and attributable proof at the moment of action.",
+    "The Agentic Trust Center — discover, identify, authenticate, govern and optimize AI agents across the enterprise, with Zero Trust policy and attributable proof at the moment of action.",
 });
 
-const PILLARS = {
-  eyebrow: "Five pillars",
-  headline: "From shadow AI to governed autonomy.",
+const STATS = [
+  { value: "82:1", caption: "Non-human to human identities today", ramp: 0 },
+  { value: "1.3B", caption: "AI agents expected by 2028", ramp: 2 },
+  { value: "60 – 85%", caption: "Less token spend, with Optimize", ramp: 4 },
+] as const;
+
+const STACK = {
+  eyebrow: "The agentic stack",
+  headline: "AI changed. The security model didn’t.",
+  lead: "Employees don’t act alone anymore — they collaborate with AI. AI acts, decides, retrieves, connects and executes. Yet almost every AI interaction today happens without identity.",
+  beats: [
+    { label: "Human", note: "Employees and operators — the only layer most security was ever designed around." },
+    { label: "AI agent", note: "Autonomous execution, acting on someone’s behalf and very often with their access." },
+    { label: "Runtime", note: "Execution and orchestration, where one request quietly becomes many steps." },
+    { label: "LLM", note: "Model reasoning that decides what happens next — and can be talked out of its own guardrails." },
+    { label: "Tools & APIs", note: "Integrations and connectors: the point where a decision becomes a capability." },
+    { label: "Systems", note: "Internal data and enterprise systems, reached through every layer above." },
+    { label: "Action", note: "Executed and logged. With Agenti5, attributable to an identity, an authority and a policy." },
+  ],
+} as const;
+
+const THREATS = {
+  eyebrow: "The new attack surface",
+  headline: "Your infrastructure has Zero Trust. Your AI doesn’t.",
   items: [
+    { num: "01", title: "Jailbreaks", body: "Models talked out of their own guardrails, one clever prompt at a time." },
+    { num: "02", title: "Prompt injection", body: "Instructions smuggled inside content an agent was only supposed to read." },
+    { num: "03", title: "Browser data leakage", body: "Copilots with tabs open to everything, and no boundary on what leaves." },
+    { num: "04", title: "Shadow agents", body: "Agents nobody registered, running with access nobody reviewed." },
+  ],
+} as const;
+
+const PILLARS = {
+  eyebrow: "Meet Agenti5",
+  headline: "From shadow AI to governed autonomy.",
+  lead: "Five controls that turn autonomous AI from an unmanaged surface into governed infrastructure.",
+  stages: [
     {
-      num: "01",
-      title: "Discover",
-      body: "Find sanctioned, unknown and shadow AI agents, MCP connections, tools, owners and activity.",
+      tag: "DISCOVER",
+      readout: "agents discovered",
+      value: 184,
+      frag: DISCOVER,
+      title: "Find every agent.",
+      body: "Discover authorized and shadow agents across the enterprise — with their MCP connections, tools, owners, access, capabilities and risk.",
     },
     {
-      num: "02",
-      title: "Identify",
-      body: "Give each agent a unique identity, owner, purpose, environment, capability profile and lifecycle.",
+      tag: "IDENTIFY",
+      readout: "identity",
+      value: "CRYPTOGRAPHIC",
+      frag: IDENTIFY,
+      title: "Give every agent an identity.",
+      body: "Issue a unique, cryptographic identity tied to each agent’s owner, purpose, permissions, environment and trust context.",
     },
     {
-      num: "03",
-      title: "Authenticate",
-      body: "Verify agent identity, credential, provenance and authority before it reaches systems or tools.",
+      tag: "AUTHENTICATE",
+      readout: "verification",
+      value: "CONTINUOUS",
+      frag: AUTHENTICATE,
+      title: "Verify before they act.",
+      body: "Cryptographically authenticate and continuously verify every agent — credential, provenance and authority — before granting access or allowing actions.",
     },
     {
-      num: "04",
-      title: "Govern",
-      body: "Enforce least privilege, human approval, DLP, kill controls, runtime policy and audit.",
+      tag: "GOVERN",
+      readout: "every outcome",
+      value: "SIGNED",
+      frag: GOVERN,
+      title: "Control every decision. Prove every action.",
+      body: "Enforce least privilege, human approval, DLP, kill controls and runtime policy — with an immutable record of every action, decision and outcome.",
     },
     {
-      num: "05",
-      title: "Optimize",
-      body: "Manage token budgets, reduce unnecessary model usage and improve how agents select providers and execute workloads.",
+      tag: "OPTIMIZE",
+      readout: "token reduction",
+      value: "UP TO 85%",
+      frag: OPTIMIZE,
+      title: "Make every token count.",
+      body: "Optimize structured data and prompts in real time, reducing unnecessary token consumption and AI cost by up to 60–85%.",
     },
   ],
 } as const;
@@ -70,20 +122,6 @@ const AT_ACTION = {
       title: "Signed, attributable proof",
       body: "Which agent acted, under whose authority, against which policy and with what result — recorded as a cryptographic proof rather than reconstructed from logs.",
     },
-  ],
-} as const;
-
-const SIGNING = {
-  eyebrow: "Action signing",
-  headline: "Every consequential action deserves a proof.",
-  lead: "Agenti5 moves identity to the moment of action — so the enterprise can prove which agent acted, under whose authority, against which policy and with what result.",
-  steps: [
-    { label: "Agent ID", note: "A unique, owned identity — not a shared key." },
-    { label: "Authority", note: "What this agent has been permitted to do." },
-    { label: "Policy", note: "Evaluated against the specific call being made." },
-    { label: "Tool call", note: "The action itself, brokered rather than blind." },
-    { label: "Decision", note: "Allow, block, or escalate to a human." },
-    { label: "Proof", note: "A signed, attributable record of all five." },
   ],
 } as const;
 
@@ -127,35 +165,36 @@ const RUNTIME = {
 export default function Agenti5Page() {
   return (
     <>
-      <PageHero
-        breadcrumb={[
-          { label: "Home", href: "/" },
-          { label: "Platform", href: "/platform" },
-          { label: "Agenti5" },
-        ]}
-        eyebrow="Agenti5 · Agentic Identity & Governance"
-        headline="Give every AI agent an identity. Give every action accountability."
-        sub="Discover, identify, authenticate, govern and optimize AI agents across the enterprise — with Zero Trust policy and attributable proof at the moment of action."
-        ctas={[
-          { label: "Book a Demo", href: "/book-a-demo", variant: "primary" },
-          { label: "See the platform", href: "/platform", variant: "ghost" },
-        ]}
-      />
+      <ProductHero
+        name="Agenti5"
+        eyebrow="The Agentic Trust Center"
+        line="Trust every AI agent. Verify every AI action."
+        body="As AI agents become autonomous workers, Agenti5 ensures every identity is verified, every action is governed and every decision is accountable. Because AI without trust is just automation without control."
+        secondary={{ label: "See the platform", href: "/platform" }}
+      >
+        <AgentOrbit className="mx-auto w-full max-w-176" />
+      </ProductHero>
 
-      <NumberedGrid {...PILLARS} columns={3} />
+      <StatBand eyebrow="The AI workforce is here" stats={STATS} />
+
+      <BeatSequence {...STACK} />
+
+      <NumberedGrid {...THREATS} columns={4} />
+
+      <SceneStages {...PILLARS} />
 
       <ProductShowcase figure="agenti5" {...AT_ACTION} />
 
-      <FlowRail {...SIGNING} className="bg-canvas-2" />
+      <NumberedGrid {...RUNTIME} columns={3} className="bg-canvas-2" />
 
-      <NumberedGrid {...RUNTIME} columns={3} />
-
-      <PlaneSwitch current="Agenti5" />
-
-      <PageClosing
-        eyebrow="Book a Demo"
-        headline="Prove which agent acted, under whose authority, against which policy and with what result."
+      <StatementBanner
+        eyebrow="A different layer of the stack"
+        headline="Traditional security protects applications. Agenti5 protects decisions."
+        body="Agenti5 moves identity to the moment of action — so the enterprise can prove which agent acted, under whose authority, against which policy and with what result."
+        cta={{ label: "Run an Agenti5 PoC", href: "/book-a-demo" }}
       />
+
+      <PageClosing eyebrow="Book a Demo" headline="Build trust into what acts next." />
     </>
   );
 }

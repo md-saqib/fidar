@@ -1,9 +1,12 @@
 import NumberedGrid from "@/components/NumberedGrid";
 import PageClosing from "@/components/PageClosing";
-import PageHero from "@/components/PageHero";
-import FlowRail from "@/components/platform/FlowRail";
-import PlaneSwitch from "@/components/platform/PlaneSwitch";
+import GateStage from "@/components/gatei5/GateStage";
+import { CONTEXT, GATEWAY, IDENTITY, POSTURE, SESSION } from "@/components/gatei5/shaders";
+import BeatSequence from "@/components/platform/BeatSequence";
+import ProductHero from "@/components/platform/ProductHero";
 import ProductShowcase from "@/components/platform/ProductShowcase";
+import SceneStages from "@/components/platform/SceneStages";
+import StatBand from "@/components/platform/StatBand";
 import StatementBanner from "@/components/platform/StatementBanner";
 import { pageMetadata } from "@/lib/seo";
 
@@ -14,6 +17,60 @@ export const metadata = pageMetadata({
   description:
     "Zero Trust access enforcement for modern, cloud, legacy and OT environments — verifying identity, device posture and policy before access is granted, without changing application code.",
 });
+
+const STATS = [
+  { value: "7", caption: "Context signals weighed on every access decision", ramp: 0 },
+  { value: "6", caption: "Access paths behind one gateway — web to OT", ramp: 2 },
+  { value: "0", caption: "Lines of application code changed", ramp: 4 },
+] as const;
+
+const VERIFY = {
+  eyebrow: "Continuous verification",
+  headline: "Trust is decided before the connection — and for as long as it lasts.",
+  lead: "Identity, device posture and context are evaluated before a backend is ever reachable, then re-evaluated for the life of the session.",
+  stages: [
+    {
+      tag: "IDENTITY",
+      readout: "federation",
+      value: "SSO · MFA · STEP-UP",
+      frag: IDENTITY,
+      title: "Who is asking",
+      body: "Modern federation, with strong authentication and step-up added to applications that never supported them natively.",
+    },
+    {
+      tag: "POSTURE",
+      readout: "posture checks",
+      value: "6 / 6 PASS",
+      frag: POSTURE,
+      title: "What they are asking from",
+      body: "OS, patch posture, firewall, encryption, AV and device integrity — evaluated before a connection exists.",
+    },
+    {
+      tag: "CONTEXT",
+      readout: "signals weighed",
+      value: "07",
+      frag: CONTEXT,
+      title: "Where, when and how sensitive",
+      body: "Network, location, time and application sensitivity weighed for each access decision, rather than once per session.",
+    },
+    {
+      tag: "GATEWAY",
+      readout: "exposed backends",
+      value: "0",
+      frag: GATEWAY,
+      title: "One door, backends hidden",
+      body: "A secure reverse-proxy entry point evaluates identity and policy before connection — the application is never on the network the request came from.",
+    },
+    {
+      tag: "SESSION",
+      readout: "session state",
+      value: "RE-EVALUATING",
+      frag: SESSION,
+      title: "Trust that can be withdrawn",
+      body: "Brokered sessions are re-evaluated continuously. Posture that fails mid-session ends the session.",
+    },
+  ],
+} as const;
 
 const GATE = {
   eyebrow: "Access without implicit trust",
@@ -39,6 +96,20 @@ const GATE = {
       title: "Continuous device trust",
       body: "Continuously evaluate OS, patch posture, firewall, encryption, AV and device integrity. Posture that fails mid-session ends the session.",
     },
+  ],
+} as const;
+
+const LEGACY_FLOW = {
+  eyebrow: "Legacy modernization",
+  headline: "Put old applications behind modern trust controls.",
+  lead: "Gatei5 can secure web, SaaS, legacy client-server, RDP, SSH and OT access paths without requiring application code changes.",
+  beats: [
+    { label: "User / vendor", note: "Whoever is asking — an employee, a partner or a contractor — starts at the same front door." },
+    { label: "Device check", note: "Posture is evaluated before a connection exists, not after one is already open." },
+    { label: "Gatei5", note: "The single entry point. Backends stay hidden from the network the request came from." },
+    { label: "Policy", note: "Identity, role, context and application sensitivity, weighed for this request rather than this week." },
+    { label: "Session", note: "Brokered, bounded and continuously re-evaluated — and ended the moment posture fails." },
+    { label: "Application", note: "Modern, legacy or OT — reached through the gate, and left entirely unchanged." },
   ],
 } as const;
 
@@ -79,43 +150,28 @@ const CAPABILITIES = {
   ],
 } as const;
 
-const LEGACY_FLOW = {
-  eyebrow: "Legacy modernization",
-  headline: "Put old applications behind modern trust controls.",
-  lead: "Gatei5 can secure web, SaaS, legacy client-server, RDP, SSH and OT access paths without requiring application code changes.",
-  steps: [
-    { label: "User / vendor", note: "Whoever is asking — employee, partner or contractor." },
-    { label: "Device check", note: "Posture evaluated before a connection exists." },
-    { label: "Gatei5", note: "The single entry point; backends stay hidden." },
-    { label: "Policy", note: "Identity, role, context and sensitivity, per request." },
-    { label: "Session", note: "Brokered, bounded and continuously re-evaluated." },
-    { label: "Application", note: "Modern, legacy or OT — unchanged." },
-  ],
-} as const;
-
 export default function Gatei5Page() {
   return (
     <>
-      <PageHero
-        breadcrumb={[
-          { label: "Home", href: "/" },
-          { label: "Platform", href: "/platform" },
-          { label: "Gatei5" },
-        ]}
-        eyebrow="Gatei5 · Zero Trust Access"
-        headline="One trusted front door for every application."
-        sub="Runtime access enforcement for modern, cloud, legacy and OT environments — verifying identity, device posture and policy before access is granted."
-        ctas={[
-          { label: "Book a Demo", href: "/book-a-demo", variant: "primary" },
-          { label: "See the platform", href: "/platform", variant: "ghost" },
-        ]}
-      />
+      <ProductHero
+        name="Gatei5"
+        eyebrow="Zero Trust access"
+        line="One trusted front door for every application."
+        body="Runtime access enforcement for modern, cloud, legacy and OT environments — verifying identity, device posture and policy before access is granted."
+        secondary={{ label: "See the platform", href: "/platform" }}
+      >
+        <GateStage className="mx-auto w-full max-w-160" />
+      </ProductHero>
+
+      <StatBand eyebrow="One gateway, every path" stats={STATS} />
+
+      <SceneStages {...VERIFY} />
 
       <ProductShowcase figure="gatei5" {...GATE} />
 
-      <NumberedGrid {...CAPABILITIES} columns={3} />
+      <BeatSequence {...LEGACY_FLOW} />
 
-      <FlowRail {...LEGACY_FLOW} className="bg-canvas-2" />
+      <NumberedGrid {...CAPABILITIES} columns={3} />
 
       <StatementBanner
         eyebrow="Legacy, without the rewrite"
@@ -123,8 +179,6 @@ export default function Gatei5Page() {
         body="Web, SaaS, legacy client-server, RDP, SSH and OT paths all sit behind the same identity, device and policy controls — enforced at the door rather than added to the code."
         cta={{ label: "Discuss Gatei5", href: "/book-a-demo" }}
       />
-
-      <PlaneSwitch current="Gatei5" />
 
       <PageClosing
         eyebrow="Book a Demo"
