@@ -354,27 +354,33 @@ function Chapter({
           </div>
 
           <div>
-            <RevealGroup className="grid gap-3 sm:grid-cols-2">
+            {/* one full-width row per module, so any count reads as a sequence rather than a grid with a gap */}
+            <RevealGroup className="grid gap-3">
               {chapter.modules.map((m) => (
                 <RevealItem key={m.title}>
                   <DepthCard
                     glow={accent}
-                    intensity={5}
-                    lift={12}
-                    className="h-full rounded-2xl border border-line bg-canvas-2 p-6 transition-colors duration-500 hover:border-line-2"
+                    intensity={4}
+                    lift={10}
+                    className="rounded-2xl border border-line bg-canvas-2 p-6 transition-colors duration-500 hover:border-line-2"
                   >
-                    <div data-depth className="relative flex h-full flex-col">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-faint">
-                        {m.num}
-                      </span>
-                      <h3 className="mt-4 font-display text-lg leading-snug tracking-[-0.02em]">
-                        {m.title}
-                      </h3>
-                      <p className="mt-3 text-sm leading-relaxed text-mute">
-                        {m.body}
-                      </p>
+                    <div
+                      data-depth
+                      className="relative grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-8"
+                    >
+                      <div>
+                        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-faint">
+                          {m.num}
+                        </span>
+                        <h3 className="mt-3 font-display text-lg leading-snug tracking-[-0.02em]">
+                          {m.title}
+                        </h3>
+                        <p className="mt-2.5 text-sm leading-relaxed text-mute">
+                          {m.body}
+                        </p>
+                      </div>
                       {m.items.length > 0 && (
-                        <ul className="mt-5 space-y-2 border-t border-line pt-4">
+                        <ul className="space-y-2 border-t border-line pt-4 md:border-l md:border-t-0 md:pl-7 md:pt-0">
                           {m.items.map((it) => (
                             <li
                               key={it}
