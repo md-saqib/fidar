@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from "motion/react";
 import DepthCard from "./motion/DepthCard";
 import Reveal from "./motion/Reveal";
 import SplitText from "./motion/SplitText";
-import { Eyebrow, Shell } from "./ui";
+import { Eyebrow, Highlight, Shell } from "./ui";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -24,9 +24,12 @@ export default function NumberedGrid({
   lead,
   items,
   columns = 3,
+  highlight = false,
   className = "",
 }: {
   eyebrow: string;
+  /** render the eyebrow as a gradient kicker instead of the mono label */
+  highlight?: boolean;
   headline: string;
   /** the paragraph under the head, where the section needs one */
   lead?: string;
@@ -43,7 +46,7 @@ export default function NumberedGrid({
     <section className={`relative overflow-hidden border-b border-line py-20 lg:py-28 ${className}`}>
       <Shell>
         <Reveal className="max-w-3xl">
-          <Eyebrow>{eyebrow}</Eyebrow>
+          {highlight ? <Highlight>{eyebrow}</Highlight> : <Eyebrow>{eyebrow}</Eyebrow>}
           <h2 className="mt-5 max-w-2xl font-display type-head">
             <SplitText text={headline} />
           </h2>

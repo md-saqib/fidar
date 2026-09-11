@@ -21,7 +21,7 @@ import useStageIndex from "@/lib/useStageIndex";
 import { useTheme } from "@/lib/useTheme";
 import Reveal from "../motion/Reveal";
 import ScrambleText from "../motion/ScrambleText";
-import SplitText from "../motion/SplitText";
+import SplitText, { LineReveal } from "../motion/SplitText";
 import { ArrowLink, Eyebrow, Shell } from "../ui";
 
 const PLANES = [
@@ -277,11 +277,7 @@ function SectionHead({ onStage = false }: { onStage?: boolean }) {
             <SplitText text={HEAD.line1} />
           </span>
           <span className="block">
-            <SplitText
-              text={HEAD.line2}
-              delay={0.15}
-              wordClassName="brand-text"
-            />
+            <LineReveal text={HEAD.line2} delay={0.15} className="brand-text" />
           </span>
         </h2>
       </div>

@@ -10,7 +10,6 @@ export type Trigger = "mount" | "view";
 export default function SplitText({
   text,
   className = "",
-  wordClassName = "",
   delay = 0,
   stagger = 0.055,
   once = true,
@@ -18,8 +17,6 @@ export default function SplitText({
 }: {
   text: string;
   className?: string;
-  /** applied per word — use for gradient fills, which break on a shared parent */
-  wordClassName?: string;
   delay?: number;
   stagger?: number;
   once?: boolean;
@@ -44,7 +41,7 @@ export default function SplitText({
   if (reduced) {
     return (
       <span className={className}>
-        {renderLines((w) => <span className={wordClassName}>{w}</span>)}
+        {renderLines((w) => w)}
       </span>
     );
   }
@@ -72,7 +69,7 @@ export default function SplitText({
               hidden: { y: "110%", opacity: 0 },
               show: { y: "0%", opacity: 1, transition: { duration: 0.9, ease: EASE } },
             }}
-            className={`inline-block ${wordClassName}`}
+            className="inline-block"
           >
             {w}
           </motion.span>

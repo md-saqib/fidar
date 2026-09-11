@@ -81,7 +81,7 @@ const DEFENCE = {
 } as const;
 
 const JOURNEY = {
-  eyebrow: "Protecting every touchpoint",
+  eyebrow: "Protecting Every Touchpoint",
   headline: "Built around the banking journey.",
   items: [
     {
@@ -149,7 +149,7 @@ export default function Veri5Page() {
 
       <NumberedGrid {...DEFENCE} columns={3} />
 
-      <NumberedGrid {...JOURNEY} columns={4} />
+      <NumberedGrid {...JOURNEY} columns={4} highlight />
 
       <StatementBanner
         eyebrow="Why authentication must change"

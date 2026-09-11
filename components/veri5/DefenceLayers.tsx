@@ -7,13 +7,13 @@ import { useEffect, useState } from "react";
 import Pinned from "../motion/Pinned";
 import Reveal from "../motion/Reveal";
 import SplitText from "../motion/SplitText";
-import { Eyebrow, Shell } from "../ui";
+import { Highlight, Shell } from "../ui";
 import DefenceScene from "./DefenceScene";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 const HEAD = {
-  eyebrow: "Multi-layered defense",
+  title: "The Fidar Multi-Layered Defense Stack",
   headline: "Fraud is complex. \nYour defense must be stronger.",
   lead: "Fidar layers device intelligence, behavior, cryptography and AI to block threats everywhere.",
 };
@@ -61,7 +61,7 @@ function Stage({ progress }: { progress: MotionValue<number> }) {
     <Shell className="grid h-full w-full items-center gap-10 py-[clamp(3.5rem,8svh,5.5rem)] lg:grid-cols-[1fr_minmax(0,0.82fr)] lg:gap-16">
       {/* the words: the section's own, then the layer being read under them */}
       <div className="min-w-0">
-        <Eyebrow>{HEAD.eyebrow}</Eyebrow>
+        <Highlight>{HEAD.title}</Highlight>
         <h2 className="mt-4 font-display leading-[1.06] tracking-[-0.04em]" style={{ fontSize: "clamp(1.5rem, min(2.7vw, 5svh), 2.4rem)" }}>
           <SplitText text={HEAD.headline} />
         </h2>
@@ -131,7 +131,7 @@ function Stack() {
   return (
     <Shell className="py-20">
       <Reveal className="max-w-2xl">
-        <Eyebrow>{HEAD.eyebrow}</Eyebrow>
+        <Highlight>{HEAD.title}</Highlight>
         <h2 className="mt-5 font-display type-head">
           <SplitText text={HEAD.headline} />
         </h2>

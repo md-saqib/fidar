@@ -36,6 +36,21 @@ export function Eyebrow({
   );
 }
 
+/** Gradient kicker that takes the eyebrow's place when a section's label must stand out. */
+export function Highlight({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <p className={`font-display text-xl font-bold tracking-[-0.03em] lg:text-2xl ${className}`}>
+      <span className="brand-text">{children}</span>
+    </p>
+  );
+}
+
 type ButtonProps = {
   href: string;
   children: React.ReactNode;

@@ -2,6 +2,7 @@
 
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { useRef } from "react";
+import { LineReveal } from "../motion/SplitText";
 import { Eyebrow, Shell } from "../ui";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -138,6 +139,10 @@ export default function ThreatStats() {
         <Reveal>
           <Eyebrow>The scale of the problem</Eyebrow>
         </Reveal>
+
+        <h2 className="mt-5 max-w-3xl font-display type-head">
+          <LineReveal text={"Fraud is not inevitable.\nIt’s a design failure."} className="brand-text whitespace-pre-line" />
+        </h2>
 
         <dl className="mt-12 grid sm:grid-cols-3 lg:mt-16">
           {STATS.map((stat, i) => (
