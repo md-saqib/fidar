@@ -166,7 +166,7 @@ export default function Gatei5Page() {
 
       <StatementBanner
         eyebrow="Legacy, without the rewrite"
-        headline="The application does not have to change for the trust model to."
+        headline="The Application Does Not Have To Change For The Trust Model"
         body="Web, SaaS, legacy client-server, RDP, SSH and OT paths all sit behind the same identity, device and policy controls — enforced at the door rather than added to the code."
         cta={{ label: "Discuss Gatei5", href: "/book-a-demo" }}
       />

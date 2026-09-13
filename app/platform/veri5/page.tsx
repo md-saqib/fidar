@@ -44,6 +44,43 @@ const TRIANGLE = {
   ],
 } as const;
 
+const PRIMITIVES = {
+  eyebrow: "Shared trust primitives",
+  headline: "The same proof layer, \napplied differently.",
+  items: [
+    {
+      num: "Identity",
+      title: "Cryptographic identity",
+      body: "Bind identities to trustworthy credentials, devices, applications or agent provenance.",
+    },
+    {
+      num: "Access",
+      title: "Authentication & authorization",
+      body: "Establish who or what is acting, then evaluate whether the requested access or action is permitted.",
+    },
+    {
+      num: "Policy",
+      title: "Policy-driven governance",
+      body: "Translate enterprise policy into enforceable controls across humans, applications and autonomous systems.",
+    },
+    {
+      num: "Evidence",
+      title: "Verifiable proof",
+      body: "Create an attributable record of identity, authority, decision and consequential action.",
+    },
+    {
+      num: "Cryptography",
+      title: "Algorithm agility",
+      body: "Design cryptographic dependencies so enterprises can evolve toward post-quantum algorithms without identity re-platforming.",
+    },
+    {
+      num: "Ecosystem",
+      title: "Integration-first",
+      body: "Work with existing IdPs, SIEMs, applications, APIs, cloud platforms and security controls rather than replacing the entire stack.",
+    },
+  ],
+} as const;
+
 const DEFENCE = {
   eyebrow: "The controls underneath",
   headline: "Six independent signals, \nresolved into one decision.",
@@ -145,6 +182,8 @@ export default function Veri5Page() {
       <DefenceLayers />
 
       <ProductShowcase figure="veri5" {...TRIANGLE} />
+
+      <NumberedGrid {...PRIMITIVES} columns={6} />
 
       <TrustSequence />
 

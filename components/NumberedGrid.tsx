@@ -13,9 +13,11 @@ type Item = { num: string; title: string; body: string };
 
 /** how many cards sit across at `lg`. Below that it is always one or two. */
 const COLS = {
+  1: "sm:grid-cols-1",
   2: "sm:grid-cols-2",
   3: "sm:grid-cols-2 lg:grid-cols-3",
   4: "sm:grid-cols-2 lg:grid-cols-4",
+  6: "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6",
 } as const;
 
 export default function NumberedGrid({
@@ -38,7 +40,7 @@ export default function NumberedGrid({
   lead?: string;
   items: readonly Item[];
   /** cards across at `lg` — four is for short, label-length titles */
-  columns?: 2 | 3 | 4;
+  columns?: 1 | 2 | 3 | 4 | 6;
   className?: string;
 }) {
   const reduced = useReducedMotion();
@@ -53,22 +55,13 @@ export default function NumberedGrid({
           <h2 className="mt-5 max-w-2xl font-display type-head">
             <SplitText text={headline} />
           </h2>
-          {lead && (
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-mute lg:text-lg">
-              {lead}
-            </p>
-          )}
+          {lead && <p className="mt-5 max-w-2xl text-base leading-relaxed text-mute lg:text-lg">{lead}</p>}
         </Reveal>
 
-        <div
-          className={`mt-12 grid gap-3 lg:gap-4 ${COLS[columns]}`}
-          style={{ perspective: "1400px" }}
-        >
+        <div className={`mt-12 grid gap-3 lg:gap-4 ${COLS[columns]}`} style={{ perspective: "1400px" }}>
           {items.map((item, i) => {
             const t = items.length > 1 ? i / (items.length - 1) : 0;
-            const accent = `color-mix(in srgb, var(--agent) ${Math.round(
-              t * 100,
-            )}%, var(--human))`;
+            const accent = `color-mix(in srgb, var(--agent) ${Math.round(t * 100)}%, var(--human))`;
             // only a real index earns the ghost numeral; a word would just be noise
             const isIndex = /^\d+$/.test(item.num);
 
@@ -102,29 +95,19 @@ export default function NumberedGrid({
 
                   <div data-depth className="relative">
                     <div className="flex items-baseline gap-3">
-                      <span
-                        className={`font-mono ${
-                          isIndex
-                            ? "text-[11px]"
-                            : "text-[10px] uppercase tracking-[0.18em]"
-                        }`}
-                        style={{ color: accent }}
-                      >
+                      <span className={`font-mono ${isIndex ? "text-[11px]" : "text-[10px] uppercase tracking-[0.18em]"}`} style={{ color: accent }}>
                         {item.num}
                       </span>
                       <span
                         aria-hidden
                         className="h-px flex-1 origin-left scale-x-0 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
                         style={{
-                          background:
-                            "linear-gradient(90deg, var(--human), var(--agent))",
+                          background: "linear-gradient(90deg, var(--human), var(--agent))",
                         }}
                       />
                     </div>
 
-                    <h3 className="mt-4 font-display text-base font-bold leading-snug tracking-[-0.02em] lg:text-lg">
-                      {item.title}
-                    </h3>
+                    <h3 className="mt-4 font-display text-base font-bold leading-snug tracking-[-0.02em] lg:text-lg">{item.title}</h3>
                     <p className="mt-3 text-sm leading-relaxed text-mute">{item.body}</p>
                   </div>
                 </DepthCard>
