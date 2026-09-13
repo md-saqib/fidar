@@ -2,6 +2,7 @@ import NumberedGrid from "@/components/NumberedGrid";
 import PageClosing from "@/components/PageClosing";
 import ProductShowcase from "@/components/platform/ProductShowcase";
 import StatementBanner from "@/components/platform/StatementBanner";
+import AiPowered from "@/components/veri5/AiPowered";
 import DefenceLayers from "@/components/veri5/DefenceLayers";
 import ThreatStats from "@/components/veri5/ThreatStats";
 import TrustSequence from "@/components/veri5/TrustSequence";
@@ -147,7 +148,7 @@ export default function Veri5Page() {
 
       <TrustSequence />
 
-      <NumberedGrid {...DEFENCE} columns={3} />
+      <NumberedGrid {...DEFENCE} columns={3} footer={<AiPowered />} />
 
       <NumberedGrid {...JOURNEY} columns={4} highlight />
 

@@ -25,8 +25,11 @@ export default function NumberedGrid({
   items,
   columns = 3,
   highlight = false,
+  footer,
   className = "",
 }: {
+  /** anything that closes the section under the cards */
+  footer?: React.ReactNode;
   eyebrow: string;
   /** render the eyebrow as a gradient kicker instead of the mono label */
   highlight?: boolean;
@@ -129,6 +132,8 @@ export default function NumberedGrid({
             );
           })}
         </div>
+
+        {footer}
       </Shell>
     </section>
   );
