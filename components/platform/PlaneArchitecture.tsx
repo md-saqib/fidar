@@ -1,14 +1,16 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
-import { useRef } from "react";
 import { AUDIENCES, PRODUCTS, productsFor } from "@/lib/site";
 import Reveal from "../motion/Reveal";
 import SplitText from "../motion/SplitText";
 import { ArrowLink, Eyebrow, Shell } from "../ui";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
+
+const RAMP = ["var(--brand-1)", "var(--brand-3)", "var(--brand-5)"] as const;
+const THREADS = [50, 150, 250];
 
 export default function PlaneArchitecture({
   eyebrow = "How Fidar fits",
@@ -21,16 +23,7 @@ export default function PlaneArchitecture({
   lead?: string;
   className?: string;
 }) {
-  const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
-
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start 72%", "end 78%"],
-  });
-
-  const threads = useTransform(scrollYProgress, [0.15, 0.6], [0, 1]);
-  const rail = useTransform(scrollYProgress, [0.5, 0.9], [0, 1]);
 
   /** the ramp stop a plane owns, by its position in the four */
   const rampOf = (label: string) =>
@@ -38,7 +31,6 @@ export default function PlaneArchitecture({
 
   return (
     <section
-      ref={ref}
       className={`relative overflow-hidden border-b border-line py-20 lg:py-28 ${className}`}
     >
       <Shell>
@@ -119,64 +111,29 @@ export default function PlaneArchitecture({
             })}
           </div>
 
-          <div className="relative mt-14 hidden h-24 lg:block">
-            <svg
-              aria-hidden
-              viewBox="0 0 1200 96"
-              preserveAspectRatio="none"
-              className="absolute inset-0 h-full w-full overflow-visible"
-            >
-              <defs>
-                <linearGradient id="arch-ramp" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="var(--brand-1)" />
-                  <stop offset="35%" stopColor="var(--brand-2)" />
-                  <stop offset="70%" stopColor="var(--brand-4)" />
-                  <stop offset="100%" stopColor="var(--brand-5)" />
-                </linearGradient>
-              </defs>
-
-              {/* one thread per plane, from roughly where its name sits */}
-              {[130, 470, 640, 1010].map((x, i) => (
-                <motion.path
+          {/* column centres on a 300-wide box, so each thread leaves from under its column */}
+          <div aria-hidden className="relative mt-10 hidden lg:block">
+            <svg viewBox="0 0 300 64" preserveAspectRatio="none" className="h-16 w-full" fill="none">
+              {THREADS.map((x, i) => (
+                <path
                   key={x}
-                  d={`M${x} 0 C${x} 44, 600 40, 600 76`}
-                  stroke={`var(--brand-${i + 1})`}
-                  strokeOpacity="0.55"
-                  strokeWidth="1.2"
-                  fill="none"
-                  style={{ pathLength: reduced ? 1 : threads }}
+                  d={`M ${x} 0 C ${x} 40, 150 24, 150 64`}
+                  stroke={RAMP[i]}
+                  strokeWidth="1.25"
+                  vectorEffect="non-scaling-stroke"
                 />
               ))}
-
-              <motion.line
-                x1="0"
-                y1="76"
-                x2="1200"
-                y2="76"
-                stroke="url(#arch-ramp)"
-                strokeWidth="2"
-                vectorEffect="non-scaling-stroke"
-                style={{ pathLength: reduced ? 1 : rail }}
-              />
-              <motion.circle
-                cx="600"
-                cy="76"
-                r="5"
-                fill="var(--brand-3)"
-                style={{
-                  scale: reduced ? 1 : rail,
-                  transformBox: "fill-box",
-                  transformOrigin: "center",
-                }}
-              />
             </svg>
           </div>
 
-          <Reveal delay={120} className="mt-10 lg:mt-4">
-            <p className="text-base text-mute lg:text-lg">
-              All four run on one cryptographic core.{" "}
+          <Reveal delay={120} className="mt-10 flex justify-center lg:mt-0">
+            <div className="inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-2 rounded-full border border-line-2 bg-canvas-2 px-5 py-3">
+              <span className="inline-flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-ink">
+                <span aria-hidden className="h-2 w-2 rounded-full" style={{ background: "var(--brand-gradient)" }} />
+                One cryptographic core
+              </span>
               <ArrowLink href="/platform">See how the proof layer works</ArrowLink>
-            </p>
+            </div>
           </Reveal>
         </div>
       </Shell>
