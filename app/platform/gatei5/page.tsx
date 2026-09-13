@@ -108,7 +108,7 @@ const LEGACY_FLOW = {
 
 const CAPABILITIES = {
   eyebrow: "One trusted front door",
-  headline: "Every access request earns its trust, continuously.",
+  headline: "Every access request \nearns its trust, continuously.",
   items: [
     {
       num: "Gateway",

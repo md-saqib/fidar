@@ -16,6 +16,7 @@ export default function ProductHero({
   line,
   body,
   secondary,
+  site,
   children,
 }: {
   name: string;
@@ -23,6 +24,8 @@ export default function ProductHero({
   line: string;
   body: string;
   secondary: { label: string; href: string };
+  /** the product's own website, opened in a new tab */
+  site?: string;
   children: React.ReactNode;
 }) {
   const reduced = useReducedMotion();
@@ -89,6 +92,34 @@ export default function ProductHero({
                 </Button>
               </div>
             </Reveal>
+
+            {site && (
+              <Reveal delay={720} className="mt-6">
+                <a
+                  href={site}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="group inline-flex items-center gap-3 rounded-full border border-line bg-canvas-2/60 py-1.5 pl-2 pr-4 text-sm text-mute backdrop-blur transition-colors duration-300 hover:border-line-2 hover:text-ink"
+                >
+                  <span className="relative flex h-6 w-6 items-center justify-center rounded-full" style={{ background: "var(--brand-gradient)" }}>
+                    {!reduced && (
+                      <span aria-hidden className="animate-ping-soft absolute inset-0 rounded-full" style={{ background: "var(--brand-gradient)" }} />
+                    )}
+                    <svg aria-hidden viewBox="0 0 16 16" className="relative h-3 w-3 text-white" fill="none" stroke="currentColor" strokeWidth="1.6">
+                      <circle cx="8" cy="8" r="6.2" />
+                      <path d="M1.8 8h12.4M8 1.8c1.8 1.9 2.6 3.9 2.6 6.2S9.8 12.3 8 14.2M8 1.8C6.2 3.7 5.4 5.7 5.4 8s.8 4.3 2.6 6.2" />
+                    </svg>
+                  </span>
+                  <span>
+                    Visit <span className="font-medium text-ink">{new URL(site).hostname.replace(/^www\./, "")}</span>
+                  </span>
+                  <span aria-hidden className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                    ↗
+                  </span>
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+              </Reveal>
+            )}
           </div>
 
           <Reveal mode="fade" delay={240}>

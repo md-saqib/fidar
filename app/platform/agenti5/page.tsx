@@ -127,7 +127,7 @@ const AT_ACTION = {
 
 const RUNTIME = {
   eyebrow: "Runtime governance",
-  headline: "Built for agent behavior, not just human behavior.",
+  headline: "Built for agent behavior, \nnot just human behavior.",
   items: [
     {
       num: "Prompts",
@@ -171,6 +171,7 @@ export default function Agenti5Page() {
         line="Trust every AI agent. Verify every AI action."
         body="As AI agents become autonomous workers, Agenti5 ensures every identity is verified, every action is governed and every decision is accountable. Because AI without trust is just automation without control."
         secondary={{ label: "See the platform", href: "/platform" }}
+        site="https://agenti5.ai/"
       >
         <AgentOrbit className="mx-auto w-full max-w-176" />
       </ProductHero>
