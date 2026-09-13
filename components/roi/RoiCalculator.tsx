@@ -139,22 +139,24 @@ export default function RoiCalculator({ roi, open, onClose }: { roi: RoiModel; o
             </div>
           </header>
 
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 top-0 h-[48rem]"
+            style={{
+              background:
+                "radial-gradient(60% 55% at 22% 30%, color-mix(in srgb, var(--brand-2) var(--wash-1), transparent), transparent 72%), radial-gradient(50% 50% at 88% 45%, color-mix(in srgb, var(--brand-5) var(--wash-2), transparent), transparent 72%)",
+              maskImage: "linear-gradient(to bottom, black 55%, transparent)",
+              WebkitMaskImage: "linear-gradient(to bottom, black 55%, transparent)",
+            }}
+          />
+
           <motion.div
             initial={reduced ? false : { y: 24 }}
             animate={{ y: 0 }}
             transition={{ duration: 0.7, ease: EASE }}
-            className="mx-auto max-w-[88rem] px-4 pb-32 lg:px-10 lg:pb-20"
+            className="relative mx-auto max-w-[88rem] px-4 pb-32 lg:px-10 lg:pb-20"
           >
             <section className="relative grid gap-8 py-10 lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-center lg:gap-12 lg:py-14">
-              <div
-                aria-hidden
-                className="pointer-events-none absolute inset-x-0 -top-20 bottom-0 -z-10"
-                style={{
-                  background:
-                    "radial-gradient(40rem 22rem at 20% 30%, color-mix(in srgb, var(--brand-2) var(--wash-1), transparent), transparent 70%), radial-gradient(34rem 20rem at 90% 60%, color-mix(in srgb, var(--brand-5) var(--wash-2), transparent), transparent 70%)",
-                }}
-              />
-
               <div>
                 <p className="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-mute">
                   <span aria-hidden className="h-1.5 w-1.5 rounded-full" style={{ background: "var(--brand-gradient)" }} />
