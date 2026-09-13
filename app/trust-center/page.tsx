@@ -1,6 +1,7 @@
 import NumberedGrid from "@/components/NumberedGrid";
 import PageClosing from "@/components/PageClosing";
 import PageHero from "@/components/PageHero";
+import VerifyConsole from "@/components/hero/VerifyConsole";
 import CryptoVault from "@/components/trust/CryptoVault";
 import QuantumTimeline from "@/components/trust/QuantumTimeline";
 import RoadmapRail from "@/components/trust/RoadmapRail";
@@ -9,7 +10,8 @@ import { pageMetadata } from "@/lib/seo";
 const TRUST_HERO = {
   breadcrumb: [{ label: "Home", href: "/" }, { label: "Trust Center" }],
   eyebrow: "Trust Center",
-  headline: "Trust should be verifiable, not just promised.",
+  headline: "Trust should be verifiable,",
+  accent: "not just promised.",
   sub: "Security is architecture, controls and evidence — not a claim on a page. Fidar's cryptographic core is algorithm-agile, so as standards evolve toward post-quantum, your trust fabric evolves with them.",
   ctas: [
     { label: "Talk to Our Security Team", href: "/book-a-demo", variant: "primary" as const },
@@ -71,7 +73,7 @@ export const metadata = pageMetadata({
 export default function TrustCenterPage() {
   return (
     <>
-      <PageHero {...TRUST_HERO} />
+      <PageHero {...TRUST_HERO} visual={<VerifyConsole />} />
 
       <QuantumTimeline />
 

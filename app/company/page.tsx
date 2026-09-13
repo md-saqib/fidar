@@ -5,12 +5,14 @@ import Team from "@/components/company/Team";
 import VisionMission from "@/components/company/VisionMission";
 import PageClosing from "@/components/PageClosing";
 import PageHero from "@/components/PageHero";
+import OfficeOrbit from "@/components/hero/OfficeOrbit";
 import { pageMetadata } from "@/lib/seo";
 
 const COMPANY_HERO = {
   breadcrumb: [{ label: "Home", href: "/" }, { label: "Company" }],
   eyebrow: "Company",
-  headline: "Built for a world where machines can act.",
+  headline: "Built for a world",
+  accent: "where machines can act.",
   sub: "Fidar was founded by fraud and security professionals who saw a fundamental shift coming: identity was no longer going to be only about people.",
   ctas: [
     { label: "Book a Demo", href: "/book-a-demo", variant: "primary" as const },
@@ -34,7 +36,7 @@ export const metadata = pageMetadata({
 export default function CompanyPage() {
   return (
     <>
-      <PageHero {...COMPANY_HERO} />
+      <PageHero {...COMPANY_HERO} visual={<OfficeOrbit />} />
 
       {/* the profile, with the name's meaning rising against it */}
       <Story />

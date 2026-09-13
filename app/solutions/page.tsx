@@ -1,5 +1,6 @@
 import PageClosing from "@/components/PageClosing";
 import PageHero from "@/components/PageHero";
+import EntryMap from "@/components/hero/EntryMap";
 import AttackVectors from "@/components/solutions/AttackVectors";
 import BankingJourneys from "@/components/solutions/BankingJourneys";
 import EntryPoints from "@/components/solutions/EntryPoints";
@@ -9,7 +10,8 @@ import { pageMetadata } from "@/lib/seo";
 const SOLUTIONS_HERO = {
   breadcrumb: [{ label: "Home", href: "/" }, { label: "Solutions" }],
   eyebrow: "Solutions",
-  headline: "Trust problems. Purpose-built answers.",
+  headline: "Trust problems.",
+  accent: "Purpose-built answers.",
   sub: "Fidar creates different entry points into one architecture — so banks, enterprises and AI teams can solve the problem they have today without creating another isolated stack.",
   ctas: [
     { label: "Book a Demo", href: "/book-a-demo", variant: "primary" as const },
@@ -33,7 +35,7 @@ export const metadata = pageMetadata({
 export default function SolutionsPage() {
   return (
     <>
-      <PageHero {...SOLUTIONS_HERO} />
+      <PageHero {...SOLUTIONS_HERO} visual={<EntryMap />} />
 
       <EntryPoints />
 
