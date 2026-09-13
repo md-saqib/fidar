@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
 import { useTheme } from "@/lib/useTheme";
+import { motion, useReducedMotion } from "motion/react";
 import Breadcrumb, { type Crumb } from "./Breadcrumb";
 import Reveal from "./motion/Reveal";
 import SplitText, { LineReveal } from "./motion/SplitText";
@@ -22,7 +22,7 @@ export default function PageHero({
   compact = false,
 }: {
   breadcrumb: readonly Crumb[];
-  eyebrow: string;
+  eyebrow?: string;
   headline: string;
   /** the closing line, revealed in the brand ramp */
   accent?: string;
@@ -54,8 +54,7 @@ export default function PageHero({
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-[0.14]"
         style={{
-          backgroundImage:
-            "linear-gradient(var(--room-line) 1px, transparent 1px), linear-gradient(90deg, var(--room-line) 1px, transparent 1px)",
+          backgroundImage: "linear-gradient(var(--room-line) 1px, transparent 1px), linear-gradient(90deg, var(--room-line) 1px, transparent 1px)",
           backgroundSize: "72px 72px",
           maskImage: "radial-gradient(55% 62% at 76% 45%, black 0%, transparent 78%)",
           WebkitMaskImage: "radial-gradient(55% 62% at 76% 45%, black 0%, transparent 78%)",
@@ -67,14 +66,16 @@ export default function PageHero({
           <div>
             <Breadcrumb items={breadcrumb} />
 
-            <motion.div
-              initial={reduced ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.1, ease: EASE }}
-              className="mt-8"
-            >
-              <Eyebrow>{eyebrow}</Eyebrow>
-            </motion.div>
+            {eyebrow && (
+              <motion.div
+                initial={reduced ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.1, ease: EASE }}
+                className="mt-8"
+              >
+                <Eyebrow>{eyebrow}</Eyebrow>
+              </motion.div>
+            )}
 
             <h1 className="mt-5 max-w-4xl font-display type-display">
               <span className="block">

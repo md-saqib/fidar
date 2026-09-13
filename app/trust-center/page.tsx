@@ -9,13 +9,12 @@ import { pageMetadata } from "@/lib/seo";
 
 const TRUST_HERO = {
   breadcrumb: [{ label: "Home", href: "/" }, { label: "Trust Center" }],
-  eyebrow: "Trust Center",
-  headline: "Trust should be verifiable,",
-  accent: "not just promised.",
-  sub: "Security is architecture, controls and evidence — not a claim on a page. Fidar's cryptographic core is algorithm-agile, so as standards evolve toward post-quantum, your trust fabric evolves with them.",
+  headline: "Trust should be verifiable.",
+  accent: "Examine the foundations.",
+  sub: "Explore Fidar’s approach to security, privacy and cryptographic resilience. Discuss the controls and evidence relevant to your deployment.",
   ctas: [
-    { label: "Talk to Our Security Team", href: "/book-a-demo", variant: "primary" as const },
-    { label: "Standards & certifications", href: "#standards", variant: "ghost" as const },
+    { label: "Talk to our security team", href: "/book-a-demo", variant: "primary" as const },
+    { label: "Explore review materials", href: "#standards", variant: "ghost" as const },
   ],
 };
 
