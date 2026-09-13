@@ -54,10 +54,12 @@ const FRAG = scene(/* glsl */ `
     float spec = pow(max(dot(reflect(-L, n), vec3(0.0, 0.0, 1.0)), 0.0), 24.0);
     vec3 tone = ramp(0.5 + 0.45 * sin(ang + uTime * 0.18));
     vec3 rim = tone * (0.1 + diff * 0.45) + ramp(0.75) * mesh * bevel * (0.3 + flick * 0.6);
-    rim += vec3(1.0, 0.95, 1.0) * spec * 0.45;
+    // on paper the gradient is pigment: pale cells, saturated hex edges
+    vec3 inkRim = tone * (0.26 + diff * 0.3) + ramp(0.8) * mesh * bevel * (0.55 + flick * 0.35);
+    rim = mix(rim, inkRim, uPaper);
+    rim += vec3(1.0, 0.95, 1.0) * spec * mix(0.45, 0.22, uPaper);
     col += rim * band;
-    // on paper the rim's opacity follows its light, so it tints rather than greys
-    a += band * mix(0.5 + diff * 0.3, 0.1, uPaper);
+    a += band * mix(0.5 + diff * 0.3, 0.22 + bevel * 0.18, uPaper);
 
     float edges = glow(r - HOLE, 0.0045) + glow(r - RIM, 0.0045) * 0.6;
     col += ramp(0.9) * edges * 0.8;

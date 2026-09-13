@@ -14,7 +14,7 @@ const HOME_CLOSING = {
 
 const LIFECYCLE = {
   eyebrow: "From login to action",
-  headline: "Identity no longer stops at people.",
+  headline: "Identity no longer stops \nat people.",
   lead: "The modern enterprise is powered by customers, employees, devices, workloads and autonomous AI. Fidar establishes trust before access, during interaction and at the moment of action.",
   steps: [
     { label: "Discover", note: "Find every actor — including the ones nobody registered." },
