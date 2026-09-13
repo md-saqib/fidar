@@ -109,7 +109,7 @@ const LIFE = {
 
 const OPERATING_MODEL = {
   eyebrow: "One operating model",
-  headline: "Identity that keeps its own record.",
+  headline: "Identity that keeps \nits own record.",
   items: [
     {
       num: "Lifecycle",
@@ -167,7 +167,7 @@ export default function Identi5Page() {
 
       <StatementBanner
         eyebrow="Cryptographic agility"
-        headline="Identity architecture that can evolve with cryptography."
+        headline="Identity architecture \nthat can evolve with cryptography."
         body="Identi5 is designed around algorithm agility, so the enterprise can move toward post-quantum cryptographic standards without rebuilding the identity layer from scratch."
         cta={{ label: "Visit the Trust Center", href: "/trust-center" }}
       />

@@ -18,7 +18,7 @@ export default function StatementBanner({
   eyebrow?: string;
   headline: string;
   body?: string;
-  cta?: { label: string; href: string };
+  cta?: { label: string; href: string; target?: React.HTMLAttributeAnchorTarget };
   wide?: boolean;
   /** a bold headline sized to fill the whole banner */
   emphasis?: boolean;
@@ -103,7 +103,7 @@ export default function StatementBanner({
             )}
 
             <h2
-              className={emphasis ? "mt-7 font-display  leading-[0.98] tracking-[-0.05em]" : "mt-6 font-display type-head"}
+              className={emphasis ? "mt-7 font-display leading-[0.98] tracking-[-0.05em]" : "mt-6 font-display type-head"}
               style={emphasis ? { fontSize: "clamp(2.25rem, 5.6vw, 6rem)" } : undefined}
             >
               <SplitText text={headline} />
@@ -118,7 +118,7 @@ export default function StatementBanner({
             {cta && (
               <Reveal delay={220}>
                 <div className="mt-9">
-                  <Button href={cta.href} variant="ghost">
+                  <Button href={cta.href} target={cta.target} variant="ghost">
                     {cta.label}
                   </Button>
                 </div>

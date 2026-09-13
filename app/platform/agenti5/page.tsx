@@ -191,7 +191,7 @@ export default function Agenti5Page() {
         eyebrow="A different layer of the stack"
         headline="Traditional security protects applications. Agenti5 protects decisions."
         body="Agenti5 moves identity to the moment of action — so the enterprise can prove which agent acted, under whose authority, against which policy and with what result."
-        cta={{ label: "Run an Agenti5 PoC", href: "/book-a-demo" }}
+        cta={{ label: "Run an Agenti5 PoC", href: "https://agenti5.ai/", target: "_blank" }}
       />
 
       <PageClosing eyebrow="Book a Demo" headline="Build trust into what acts next." />

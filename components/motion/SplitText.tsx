@@ -23,7 +23,8 @@ export default function SplitText({
   trigger?: Trigger;
 }) {
   const reduced = useReducedMotion();
-  const lines = text.split("\n").map((l) => l.split(" ").filter(Boolean));
+  // a JSX attribute string keeps "\n" as two literal characters, so accept both forms
+  const lines = text.split(/\n|\\n/).map((l) => l.split(" ").filter(Boolean));
 
   const renderLines = (renderWord: (w: string) => React.ReactNode) =>
     lines.map((words, li) => (
@@ -53,7 +54,7 @@ export default function SplitText({
 
   return (
     <motion.span
-      aria-label={text.replace(/\n/g, " ")}
+      aria-label={text.replace(/\n|\\n/g, " ")}
       initial="hidden"
       {...play}
       variants={{

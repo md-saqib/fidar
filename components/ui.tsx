@@ -55,6 +55,7 @@ type ButtonProps = {
   href: string;
   children: React.ReactNode;
   variant?: "primary" | "ghost";
+  target?: React.HTMLAttributeAnchorTarget;
   className?: string;
 };
 
@@ -62,6 +63,7 @@ export function Button({
   href,
   children,
   variant = "primary",
+  target,
   className = "",
 }: ButtonProps) {
   const base =
@@ -92,21 +94,26 @@ export function Button({
   );
 
   const external = href.startsWith("http") || href.startsWith("mailto:");
+  const newTab = target ? target === "_blank" : href.startsWith("http");
 
   return (
     <Magnetic strength={0.25}>
       {external ? (
         <a
           href={href}
-          target={href.startsWith("http") ? "_blank" : undefined}
-          rel={href.startsWith("http") ? "noreferrer noopener" : undefined}
-         
+          target={newTab ? "_blank" : target}
+          rel={newTab ? "noreferrer noopener" : undefined}
           className={`${base} ${styles} ${className}`}
         >
           {inner}
         </a>
       ) : (
-        <Link href={href} className={`${base} ${styles} ${className}`}>
+        <Link
+          href={href}
+          target={target}
+          rel={newTab ? "noreferrer noopener" : undefined}
+          className={`${base} ${styles} ${className}`}
+        >
           {inner}
         </Link>
       )}
