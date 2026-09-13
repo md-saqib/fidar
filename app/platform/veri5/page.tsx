@@ -2,6 +2,7 @@ import NumberedGrid from "@/components/NumberedGrid";
 import PageClosing from "@/components/PageClosing";
 import ProductShowcase from "@/components/platform/ProductShowcase";
 import StatementBanner from "@/components/platform/StatementBanner";
+import RoiEntry from "@/components/roi/RoiEntry";
 import AiPowered from "@/components/veri5/AiPowered";
 import DefenceLayers from "@/components/veri5/DefenceLayers";
 import ThreatStats from "@/components/veri5/ThreatStats";
@@ -178,6 +179,8 @@ export default function Veri5Page() {
       <Veri5Hero />
 
       <ThreatStats />
+
+      <RoiEntry />
 
       <DefenceLayers />
 

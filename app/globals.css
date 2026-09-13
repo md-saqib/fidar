@@ -524,3 +524,78 @@ html.lenis body {
     grid-template-columns: repeat(var(--flow-n, 1), minmax(0, 1fr));
   }
 }
+
+/* ROI calculator */
+.roi-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+.roi-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid var(--brand-3);
+  box-shadow: 0 2px 10px -2px color-mix(in srgb, var(--brand-3) 70%, transparent);
+  transition: transform 0.2s;
+}
+.roi-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+.roi-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid var(--brand-3);
+}
+.roi-range:focus-visible {
+  outline: 2px solid var(--brand-3);
+  outline-offset: 6px;
+}
+
+/* only the open calculator prints, full length, folders open */
+@media print {
+  body.roi-open > *:not(#roi-root) {
+    display: none !important;
+  }
+  html,
+  body.roi-open {
+    overflow: visible !important;
+    height: auto !important;
+    background: #fff !important;
+  }
+  body.roi-open #roi-root {
+    position: static !important;
+    overflow: visible !important;
+    height: auto !important;
+    opacity: 1 !important;
+  }
+  body.roi-open #roi-root * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .roi-noprint {
+    display: none !important;
+  }
+  .roi-bar {
+    position: static !important;
+    backdrop-filter: none !important;
+  }
+  #roi-root aside {
+    position: static !important;
+  }
+  .roi-break {
+    break-before: page;
+  }
+  #roi-root section,
+  #roi-root article,
+  #roi-root li {
+    break-inside: avoid;
+  }
+}
