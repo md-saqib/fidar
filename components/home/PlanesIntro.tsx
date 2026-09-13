@@ -7,7 +7,7 @@ import PlaneHub from "../platform/PlaneHub";
 import { Eyebrow, Shell } from "../ui";
 
 const HEAD = {
-  eyebrow: "How Fidar fits",
+  eyebrow: "Fidar Trust Fabric",
   line1: "One trust architecture.",
   line2: "Different trust problems.",
   description:
@@ -34,8 +34,7 @@ export default function PlanesIntro() {
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-[0.14]"
         style={{
-          backgroundImage:
-            "linear-gradient(var(--room-line) 1px, transparent 1px), linear-gradient(90deg, var(--room-line) 1px, transparent 1px)",
+          backgroundImage: "linear-gradient(var(--room-line) 1px, transparent 1px), linear-gradient(90deg, var(--room-line) 1px, transparent 1px)",
           backgroundSize: "72px 72px",
           maskImage: "radial-gradient(70% 55% at 50% 72%, black 0%, transparent 78%)",
           WebkitMaskImage: "radial-gradient(70% 55% at 50% 72%, black 0%, transparent 78%)",
@@ -60,9 +59,7 @@ export default function PlanesIntro() {
 
           <div className="lg:pb-2">
             <Reveal delay={200}>
-              <p className="max-w-xl text-sm leading-relaxed text-mute lg:text-base">
-                {HEAD.description}
-              </p>
+              <p className="max-w-xl text-sm leading-relaxed text-mute lg:text-base">{HEAD.description}</p>
             </Reveal>
           </div>
         </div>

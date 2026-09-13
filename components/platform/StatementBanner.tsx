@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import Reveal from "../motion/Reveal";
 import SplitText from "../motion/SplitText";
@@ -17,13 +12,16 @@ export default function StatementBanner({
   body,
   cta,
   wide = false,
+  emphasis = false,
   className = "",
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   headline: string;
   body?: string;
   cta?: { label: string; href: string };
   wide?: boolean;
+  /** a bold headline sized to fill the whole banner */
+  emphasis?: boolean;
   className?: string;
 }) {
   const ref = useRef<HTMLElement>(null);
@@ -39,10 +37,7 @@ export default function StatementBanner({
   const arcScale = useTransform(scrollYProgress, [0, 1], [1.18, 0.92]);
 
   return (
-    <section
-      ref={ref}
-      className={`border-b border-line py-16 lg:py-24 ${className}`}
-    >
+    <section ref={ref} className={`border-b border-line py-16 lg:py-24 ${className}`}>
       <Shell>
         <div
           className="relative isolate overflow-hidden rounded-[clamp(1.25rem,2.6vw,2.25rem)] px-6 py-14 sm:px-10 sm:py-16 lg:px-16 lg:py-20"
@@ -63,8 +58,7 @@ export default function StatementBanner({
             aria-hidden
             className="pointer-events-none absolute inset-0 -z-10"
             style={{
-              background:
-                "radial-gradient(120% 140% at 8% 100%, rgba(9,5,20,0.55) 0%, transparent 58%)",
+              background: "radial-gradient(120% 140% at 8% 100%, rgba(9,5,20,0.55) 0%, transparent 58%)",
             }}
           />
 
@@ -72,11 +66,7 @@ export default function StatementBanner({
             aria-hidden
             viewBox="0 0 200 200"
             fill="none"
-            style={
-              reduced
-                ? undefined
-                : { y: drift, scale: arcScale }
-            }
+            style={reduced ? undefined : { y: drift, scale: arcScale }}
             className="pointer-events-none absolute -right-16 top-1/2 -z-10 h-[130%] -translate-y-1/2 opacity-60"
           >
             {[92, 74, 56, 38].map((r, i) => (
@@ -92,18 +82,11 @@ export default function StatementBanner({
                 transform={`rotate(${-40 - i * 12} 100 100)`}
               />
             ))}
-            <motion.circle
-              cx="100"
-              cy="100"
-              r="20"
-              fill="rgba(255,255,255,0.10)"
-              style={{ scale: reduced ? 1 : drawIn }}
-              className="origin-center"
-            />
+            <motion.circle cx="100" cy="100" r="20" fill="rgba(255,255,255,0.10)" style={{ scale: reduced ? 1 : drawIn }} className="origin-center" />
           </motion.svg>
 
           <div
-            className={`relative text-white ${wide ? "" : "max-w-3xl"}`}
+            className={`relative text-white ${wide || emphasis ? "" : "max-w-3xl"}`}
             style={
               {
                 "--ink": "#ffffff",
@@ -113,19 +96,22 @@ export default function StatementBanner({
               } as React.CSSProperties
             }
           >
-            <Reveal mode="fade">
-              <Eyebrow>{eyebrow}</Eyebrow>
-            </Reveal>
+            {eyebrow && (
+              <Reveal mode="fade">
+                <Eyebrow>{eyebrow}</Eyebrow>
+              </Reveal>
+            )}
 
-            <h2 className="mt-6 font-display type-head">
+            <h2
+              className={emphasis ? "mt-7 font-display  leading-[0.98] tracking-[-0.05em]" : "mt-6 font-display type-head"}
+              style={emphasis ? { fontSize: "clamp(2.25rem, 5.6vw, 6rem)" } : undefined}
+            >
               <SplitText text={headline} />
             </h2>
 
             {body && (
               <Reveal delay={140}>
-                <p className="mt-6 max-w-xl text-base leading-relaxed text-mute lg:text-lg">
-                  {body}
-                </p>
+                <p className="mt-6 max-w-xl text-base leading-relaxed text-mute lg:text-lg">{body}</p>
               </Reveal>
             )}
 

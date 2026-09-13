@@ -10,7 +10,7 @@ import { pageMetadata } from "@/lib/seo";
 
 const PRIMITIVES = {
   eyebrow: "Shared trust primitives",
-  headline: "The same proof layer, applied differently.",
+  headline: "The same proof layer, \napplied differently.",
   items: [
     {
       num: "Identity",
@@ -47,8 +47,7 @@ const PRIMITIVES = {
 
 const PLATFORM_CLOSING = {
   eyebrow: "Book a Demo",
-  headline:
-    "See the fabric connect a login and an agent action in the same trace.",
+  headline: "See the fabric connect a login and an agent action in the same trace.",
 } as const;
 
 export const metadata = pageMetadata({
@@ -74,7 +73,9 @@ export default function PlatformPage() {
 
       <StatementBanner
         eyebrow="The Fidar thesis"
-        headline={"Every digital identity should be verifiable.\nEvery permission should have a purpose.\nEvery consequential action should be attributable."}
+        headline={
+          "Every digital identity should be verifiable.\nEvery permission should have a purpose.\nEvery consequential action should be attributable."
+        }
         body="That is how trust moves from a security feature to foundational infrastructure."
         wide
       />

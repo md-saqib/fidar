@@ -82,7 +82,7 @@ const DEFENCE = {
 
 const JOURNEY = {
   eyebrow: "Protecting Every Touchpoint",
-  headline: "Built around the banking journey.",
+  headline: "Built around the \nbanking journey.",
   items: [
     {
       num: "01",
@@ -109,7 +109,7 @@ const JOURNEY = {
 
 const ADVANTAGE = {
   eyebrow: "The Veri5 advantage",
-  headline: "Stop account takeover at the authentication boundary.",
+  headline: "Stop account takeover \nat the authentication boundary.",
   items: [
     {
       num: "01",
@@ -151,11 +151,7 @@ export default function Veri5Page() {
 
       <NumberedGrid {...JOURNEY} columns={4} highlight />
 
-      <StatementBanner
-        eyebrow="Why authentication must change"
-        headline={"Render stolen data useless.\nEliminate friction. Build trust."}
-        body="Attackers no longer need to guess credentials — they can buy them, phish them, intercept OTPs, hijack sessions or automate account takeover. Veri5 shifts the security boundary from “what does the customer know?” to “can this customer, device and interaction be trusted right now?”"
-      />
+      <StatementBanner headline={"Render stolen data useless.\nEliminate friction. Build trust."} emphasis />
 
       <NumberedGrid {...ADVANTAGE} columns={4} className="bg-canvas-2" />
 

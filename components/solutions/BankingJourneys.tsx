@@ -10,7 +10,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 const HEAD = {
   eyebrow: "Banking & payments",
-  headline: "Four banking journeys, rebuilt on proof.",
+  headline: "For banking journeys, \nrebuilt on proof.",
   lead: "Passwords and OTPs give way to device-bound passkeys. Every login, payment and beneficiary change is cryptographically tied to the customer's device — continuous, silent re-authentication with no phishable secrets.",
 } as const;
 
@@ -171,8 +171,7 @@ export default function BankingJourneys() {
         aria-hidden
         className="pointer-events-none absolute inset-0"
         style={{
-          background:
-            "radial-gradient(48rem 28rem at 100% 0%, color-mix(in srgb, var(--brand-2) var(--wash-2), transparent), transparent 66%)",
+          background: "radial-gradient(48rem 28rem at 100% 0%, color-mix(in srgb, var(--brand-2) var(--wash-2), transparent), transparent 66%)",
         }}
       />
 
@@ -215,10 +214,7 @@ export default function BankingJourneys() {
                   onClick={() => setActive(i)}
                   className="group relative flex items-baseline gap-3 px-4 pb-4 pt-2 text-left lg:px-1"
                 >
-                  <span
-                    className="font-mono text-[11px] transition-colors duration-300"
-                    style={{ color: on ? "var(--brand)" : "var(--faint)" }}
-                  >
+                  <span className="font-mono text-[11px] transition-colors duration-300" style={{ color: on ? "var(--brand)" : "var(--faint)" }}>
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span
@@ -343,7 +339,9 @@ export default function BankingJourneys() {
 function Replaces({ from, to, reduced }: { from: readonly string[]; to: string; reduced: boolean }) {
   return (
     <div className="mt-7 flex flex-wrap items-center gap-2">
-      <span className="sr-only">Replaces {from.join(" and ")} with {to}.</span>
+      <span className="sr-only">
+        Replaces {from.join(" and ")} with {to}.
+      </span>
       {from.map((f, i) => (
         <span
           key={f}
@@ -359,7 +357,9 @@ function Replaces({ from, to, reduced }: { from: readonly string[]; to: string; 
           />
         </span>
       ))}
-      <span aria-hidden className="px-1 text-faint">→</span>
+      <span aria-hidden className="px-1 text-faint">
+        →
+      </span>
       <motion.span
         aria-hidden
         initial={reduced ? false : { opacity: 0, x: -6 }}
