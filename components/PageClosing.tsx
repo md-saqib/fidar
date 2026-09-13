@@ -14,12 +14,14 @@ const DEFAULT_SECONDARY = { label: "Explore the architecture", href: "/platform"
 export default function PageClosing({
   eyebrow,
   headline,
+  lead,
   cta = "Book a Demo",
   href = DEMO_HREF,
   secondary = DEFAULT_SECONDARY,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   headline: string;
+  lead?: string;
   cta?: string;
   href?: string;
   /** the quieter second action, or `null` on a page that is already there */
@@ -78,13 +80,21 @@ export default function PageClosing({
 
           <div className="relative grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
             <div className="lg:col-span-7">
-              <Reveal>
-                <Eyebrow>{eyebrow}</Eyebrow>
-              </Reveal>
+              {eyebrow && (
+                <Reveal>
+                  <Eyebrow className="mb-6">{eyebrow}</Eyebrow>
+                </Reveal>
+              )}
 
-              <h2 className="mt-6 font-display type-head">
+              <h2 className="font-display type-head">
                 <SplitText text={headline} />
               </h2>
+
+              {lead && (
+                <Reveal delay={160}>
+                  <p className="mt-5 text-base text-mute lg:text-lg">{lead}</p>
+                </Reveal>
+              )}
             </div>
 
             <Reveal delay={220} className="lg:col-span-5">
