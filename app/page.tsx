@@ -1,5 +1,6 @@
 import Hero from "@/components/home/Hero";
 import Planes from "@/components/home/Planes";
+import PlanesIntro from "@/components/home/PlanesIntro";
 import ProofChain from "@/components/home/ProofChain";
 import PageClosing from "@/components/PageClosing";
 import FlowRail from "@/components/platform/FlowRail";
@@ -36,6 +37,8 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+
+      <PlanesIntro />
 
       <Planes />
 

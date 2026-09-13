@@ -4,7 +4,6 @@ import {
   motion,
   useInView,
   useMotionValue,
-  useMotionTemplate,
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
@@ -21,8 +20,7 @@ import useStageIndex from "@/lib/useStageIndex";
 import { useTheme } from "@/lib/useTheme";
 import Reveal from "../motion/Reveal";
 import ScrambleText from "../motion/ScrambleText";
-import SplitText, { LineReveal } from "../motion/SplitText";
-import { ArrowLink, Eyebrow, Shell } from "../ui";
+import { ArrowLink, Shell } from "../ui";
 
 const PLANES = [
   {
@@ -110,19 +108,8 @@ const snapToPlane = (t: number) => {
   return i + (Math.sign(d) * Math.min(1, Math.abs(d) * 2) ** 2.2) / 2;
 };
 
-/** The section's own words. One definition, read by both layouts. */
-const HEAD = {
-  eyebrow: "How Fidar fits",
-  line1: "One trust architecture.",
-  line2: "Different trust problems.",
-  description:
-    "Customers, employees and AI agents require different controls. Fidar gives each a purpose-built security plane without fragmenting the trust model underneath.",
-};
-
 const DWELL_SVH = 92;
 const RUNOUT_SVH = 44;
-
-const OPENING_OUT = 0.085;
 
 export default function Planes() {
   const trackRef = useRef<HTMLElement>(null);
@@ -254,45 +241,6 @@ export default function Planes() {
   );
 }
 
-function SectionHead({ onStage = false }: { onStage?: boolean }) {
-  return (
-    <div
-      className={
-        onStage ? "grid max-w-[46rem] grid-cols-1 gap-5" : "pb-9 pt-24"
-      }
-    >
-      <div>
-        <Reveal mode="fade">
-          <Eyebrow>{HEAD.eyebrow}</Eyebrow>
-        </Reveal>
-        <h2
-          className="mt-4 font-display type-head"
-          style={
-            onStage
-              ? { fontSize: "clamp(1.75rem, min(3.4vw, 6svh), 3.25rem)" }
-              : undefined
-          }
-        >
-          <span className="block">
-            <SplitText text={HEAD.line1} />
-          </span>
-          <span className="block">
-            <LineReveal text={HEAD.line2} delay={0.15} className="brand-text" />
-          </span>
-        </h2>
-      </div>
-
-      <div className={onStage ? undefined : "mt-6"}>
-        <Reveal delay={200}>
-          <p className="max-w-md text-sm leading-relaxed text-mute">
-            {HEAD.description}
-          </p>
-        </Reveal>
-      </div>
-    </div>
-  );
-}
-
 function PinnedStage({
   progress,
   focus,
@@ -311,9 +259,6 @@ function PinnedStage({
 
   return (
     <div ref={stageRef} className="sticky top-0 h-svh overflow-hidden">
-      {/* the opening beat, and its own ground, which leaves when it does */}
-      <StageOpening progress={progress} />
-
       <Shell className="relative flex h-full flex-col">
         <div className="grid min-h-0 flex-1 grid-cols-12 items-center gap-x-10 pt-[clamp(4.5rem,11svh,7rem)]">
           <div className="col-span-12 grid grid-cols-1 grid-rows-1 lg:col-span-5">
@@ -348,40 +293,6 @@ function PinnedStage({
   );
 }
 
-function StageOpening({ progress }: { progress: MotionValue<number> }) {
-  const opacity = useTransform(progress, [0.015, OPENING_OUT], [1, 0]);
-  const y = useTransform(progress, [0.015, OPENING_OUT], [0, -56]);
-  const blurPx = useTransform(progress, [0.015, OPENING_OUT], [0, 8]);
-  const filter = useMotionTemplate`blur(${blurPx}px)`;
-  const visibility = useTransform(opacity, (o) =>
-    o < 0.02 ? "hidden" : "visible",
-  );
-
-  return (
-    <motion.div
-      style={{ opacity, visibility }}
-      className="pointer-events-none absolute inset-0 z-10"
-    >
-      <div
-        aria-hidden
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(64% 60% at 2% 4%, rgba(var(--room-rgb),0.94) 0%, rgba(var(--room-rgb),0.52) 48%, rgba(var(--room-rgb),0) 100%)",
-        }}
-      />
-      <Shell className="relative flex h-full flex-col">
-        <motion.div
-          style={{ y, filter }}
-          className="pt-[clamp(5.5rem,13svh,8.5rem)]"
-        >
-          <SectionHead onStage />
-        </motion.div>
-      </Shell>
-    </motion.div>
-  );
-}
-
 function StageChapter({
   plane,
   index,
@@ -404,9 +315,7 @@ function StageChapter({
   const CLOSE_IN = 0.05;
 
   const ramps = (p: number) => ({
-    arrive: first
-      ? clamp01((p - OPENING_OUT) / 0.05)
-      : clamp01((p - (from - HALF)) / HALF),
+    arrive: first ? 1 : clamp01((p - (from - HALF)) / HALF),
     stay: last
       ? clamp01((1 - CLOSE_IN - p) / 0.04)
       : clamp01((to - HALF - p) / HALF),
@@ -744,10 +653,8 @@ function PlaneLedger({
   }, [entriesRef, onActive]);
 
   return (
-    <Shell className="pb-4">
-      <SectionHead />
-
-      <div className="mt-2">
+    <Shell className="pb-4 pt-16">
+      <div>
         {PLANES.map((plane, i) => (
           <div
             key={plane.id}
