@@ -7,7 +7,33 @@ import ProductHero from "@/components/platform/ProductHero";
 import ProductShowcase from "@/components/platform/ProductShowcase";
 import SceneStages from "@/components/platform/SceneStages";
 import StatementBanner from "@/components/platform/StatementBanner";
+import ThreatStats from "@/components/veri5/ThreatStats";
 import { pageMetadata } from "@/lib/seo";
+
+const IDENTITY_STATS = {
+  eyebrow: "The scale of the problem",
+  headline: "Too much access.\nToo little visibility.",
+  stats: [
+    {
+      value: "97%",
+      caption: "of identity attacks are password-based.",
+      source: "Microsoft Digital Defense Report 2025 / Microsoft Security",
+      ramp: 0,
+    },
+    {
+      value: "96%",
+      caption: "of organizations say human identities have more access than their roles require.",
+      source: "Palo Alto Networks, 2026 Identity Security Landscape",
+      ramp: 2,
+    },
+    {
+      value: "12 hours",
+      caption: "of additional response time per identity incident, on average, linked to disconnected identity systems.",
+      source: "Palo Alto Networks, 2026 Identity Security Landscape",
+      ramp: 4,
+    },
+  ],
+};
 
 export const metadata = pageMetadata({
   key: "identi5",
@@ -156,6 +182,8 @@ export default function Identi5Page() {
       >
         <AccessOrbit className="mx-auto w-full max-w-160" />
       </ProductHero>
+
+      <ThreatStats {...IDENTITY_STATS} />
 
       <SceneStages {...GOVERNANCE} />
 

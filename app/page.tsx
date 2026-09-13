@@ -2,6 +2,7 @@ import Hero from "@/components/home/Hero";
 import Planes from "@/components/home/Planes";
 import PlanesIntro from "@/components/home/PlanesIntro";
 import ProofChain from "@/components/home/ProofChain";
+import TrustGap from "@/components/home/TrustGap";
 import PageClosing from "@/components/PageClosing";
 import FlowRail from "@/components/platform/FlowRail";
 import { pageMetadata } from "@/lib/seo";
@@ -37,6 +38,8 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+
+      <TrustGap />
 
       <PlanesIntro />
 

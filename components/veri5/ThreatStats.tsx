@@ -8,23 +8,27 @@ import { Eyebrow, Shell } from "../ui";
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 /** each figure takes its own stop on the ramp, so the three read as a progression */
-const STATS = [
+export type Stat = { value: string; caption: string; source?: string; ramp: number };
+
+const STATS: readonly Stat[] = [
   {
     value: "$1.3T",
-    caption: "Lost globally to financial frauds every year",
+    caption: "lost globally to financial frauds every year.",
     ramp: 0,
   },
   {
-    value: "97%",
-    caption: "Of identity attacks are password-based",
+    value: "85%+",
+    caption: "of fraudulent verification attempts involved impersonation.",
+    source: "Veriff, 2026 Fraud Report findings",
     ramp: 2,
   },
   {
-    value: "2,137%",
-    caption: "Increase in deepfake attacks, year on year",
+    value: "2137%",
+    caption: "increase in deepfake fraud attempts over the last three years.",
+    source: "Signicat, The Battle Against AI-Driven Identity Fraud / press release, Feb 2025",
     ramp: 4,
   },
-] as const;
+];
 
 const rampVar = (i: number) => `var(--brand-${i + 1})`;
 
@@ -108,7 +112,7 @@ export function RollingValue({
             animate={play || reduced ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.1 + i * 0.05, ease: EASE }}
           >
-            {char}
+            {char === " " ? " " : char}
           </motion.span>
         );
       })}
@@ -116,7 +120,15 @@ export function RollingValue({
   );
 }
 
-export default function ThreatStats() {
+export default function ThreatStats({
+  eyebrow = "The scale of the problem",
+  headline = "Fraud is not inevitable.\nIt’s a design failure.",
+  stats = STATS,
+}: {
+  eyebrow?: string;
+  headline?: string;
+  stats?: readonly Stat[];
+}) {
   const ref = useRef<HTMLElement>(null);
   const play = useInView(ref, { once: true, amount: 0.3 });
   const reduced = Boolean(useReducedMotion());
@@ -137,15 +149,15 @@ export default function ThreatStats() {
 
       <Shell className="relative py-20 lg:py-28">
         <Reveal>
-          <Eyebrow>The scale of the problem</Eyebrow>
+          <Eyebrow>{eyebrow}</Eyebrow>
         </Reveal>
 
         <h2 className="mt-5 max-w-3xl font-display type-head">
-          <LineReveal text={"Fraud is not inevitable.\nIt’s a design failure."} className="brand-text whitespace-pre-line" />
+          <LineReveal text={headline} className="brand-text whitespace-pre-line" />
         </h2>
 
         <dl className="mt-12 grid sm:grid-cols-3 lg:mt-16">
-          {STATS.map((stat, i) => (
+          {stats.map((stat, i) => (
             <div
               key={stat.value}
               className={`relative py-9 sm:px-7 sm:py-0 sm:first:pl-0 sm:last:pr-0 ${
@@ -179,11 +191,22 @@ export default function ThreatStats() {
                   initial={reduced ? false : { opacity: 0, y: 14 }}
                   animate={play || reduced ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.8, delay: 0.62 + i * 0.12, ease: EASE }}
-                  className="mt-5 max-w-[20ch] text-[15px] uppercase leading-[1.5] tracking-[0.04em] text-mute"
+                  className="mt-5 max-w-md text-sm leading-relaxed text-ink lg:text-[15px]"
                 >
                   {stat.caption}
                 </motion.p>
               </dd>
+
+              {stat.source && (
+                <motion.dd
+                  initial={reduced ? false : { opacity: 0 }}
+                  animate={play || reduced ? { opacity: 1 } : {}}
+                  transition={{ duration: 0.8, delay: 0.8 + i * 0.12, ease: EASE }}
+                  className="mt-4 max-w-md font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-faint"
+                >
+                  Source · <span className="normal-case tracking-normal">{stat.source}</span>
+                </motion.dd>
+              )}
             </div>
           ))}
         </dl>

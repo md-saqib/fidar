@@ -7,7 +7,32 @@ import ProductHero from "@/components/platform/ProductHero";
 import ProductShowcase from "@/components/platform/ProductShowcase";
 import SceneStages from "@/components/platform/SceneStages";
 import StatementBanner from "@/components/platform/StatementBanner";
+import ThreatStats from "@/components/veri5/ThreatStats";
 import { pageMetadata } from "@/lib/seo";
+
+const ACCESS_STATS = {
+  eyebrow: "The scale of the problem",
+  headline: "Every door is a way in.\nMost are left unchecked.",
+  stats: [
+    {
+      value: "48%",
+      caption: "of breaches involved a third party.",
+      source: "Verizon DBIR 2026",
+      ramp: 0,
+    },
+    {
+      value: "63%",
+      caption: "of logins involved credentials already compromised elsewhere.",
+      source: "Cloudflare Threat Report 2026",
+      ramp: 2,
+    },
+    {
+      value: "31%",
+      caption: "of breaches began with vulnerability exploitation.",
+      ramp: 4,
+    },
+  ],
+};
 
 export const metadata = pageMetadata({
   key: "gatei5",
@@ -155,6 +180,8 @@ export default function Gatei5Page() {
       >
         <GateStage className="mx-auto w-full max-w-160" />
       </ProductHero>
+
+      <ThreatStats {...ACCESS_STATS} />
 
       <SceneStages {...VERIFY} />
 
