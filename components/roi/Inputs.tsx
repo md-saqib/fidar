@@ -2,6 +2,7 @@
 
 import { ENROL_MAX, ENROL_MIN, MODES, REGIONS, sourceNote, type Mode } from "./model";
 import { Segmented } from "./primitives";
+import Select from "./Select";
 import type { RoiModel } from "./useRoiModel";
 
 const ALL_OPTIONS = MODES.map((k) => ({
@@ -54,22 +55,7 @@ export default function Inputs({ roi }: { roi: RoiModel }) {
           <label htmlFor="roi-region" className={fieldLabel}>
             Region
           </label>
-          <div className="relative mt-2">
-            <select id="roi-region" value={model.region} onChange={(e) => actions.setRegion(e.target.value)} className={`${box} appearance-none pr-10`}>
-              {REGIONS.map((g) => (
-                <optgroup key={g.group} label={g.group}>
-                  {g.options.map((o) => (
-                    <option key={o.value} value={o.value}>
-                      {o.label}
-                    </option>
-                  ))}
-                </optgroup>
-              ))}
-            </select>
-            <svg aria-hidden viewBox="0 0 24 24" className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-faint" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M6 9l6 6 6-6" />
-            </svg>
-          </div>
+          <Select id="roi-region" value={model.region} onChange={actions.setRegion} groups={REGIONS} className="mt-2 bg-canvas py-3" />
           <p className="mt-1.5 font-mono text-[10px] text-faint">Rates adjusted ×{result.multiplier.toFixed(2)}</p>
         </div>
 

@@ -88,7 +88,7 @@ export default function RoiCalculator({ roi, open, onClose }: { roi: RoiModel; o
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.35 }}
-          className="roi-root fixed inset-0 z-[70] overflow-y-auto overscroll-contain bg-canvas text-ink"
+          className="roi-root fixed inset-0 z-[70] overflow-y-auto overflow-x-hidden overscroll-contain bg-canvas text-ink"
         >
           <header className="roi-bar sticky top-0 z-20 border-b border-line bg-canvas/85 backdrop-blur-xl">
             <div className="mx-auto flex max-w-[88rem] items-center justify-between gap-3 px-4 py-3 lg:px-10">
@@ -148,7 +148,7 @@ export default function RoiCalculator({ roi, open, onClose }: { roi: RoiModel; o
             <section className="relative grid gap-8 py-10 lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-center lg:gap-12 lg:py-14">
               <div
                 aria-hidden
-                className="pointer-events-none absolute -inset-x-40 -top-20 bottom-0 -z-10"
+                className="pointer-events-none absolute inset-x-0 -top-20 bottom-0 -z-10"
                 style={{
                   background:
                     "radial-gradient(40rem 22rem at 20% 30%, color-mix(in srgb, var(--brand-2) var(--wash-1), transparent), transparent 70%), radial-gradient(34rem 20rem at 90% 60%, color-mix(in srgb, var(--brand-5) var(--wash-2), transparent), transparent 70%)",

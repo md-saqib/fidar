@@ -8,6 +8,7 @@ import { Eyebrow, Shell } from "../ui";
 import { CAT_KEYS, REGIONS, costItems, money } from "./model";
 import { Tween } from "./primitives";
 import RoiCalculator from "./RoiCalculator";
+import Select from "./Select";
 import useRoiModel from "./useRoiModel";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -183,22 +184,7 @@ export default function RoiEntry() {
                           <label htmlFor="roi-quick-region" className="font-mono text-[10px] uppercase tracking-[0.18em] text-mute">
                             Region
                           </label>
-                          <select
-                            id="roi-quick-region"
-                            value={model.region}
-                            onChange={(e) => actions.setRegion(e.target.value)}
-                            className="mt-2 w-full appearance-none rounded-xl border border-line bg-panel px-3.5 py-2.5 text-sm text-ink outline-none focus:border-(--brand-3)"
-                          >
-                            {REGIONS.map((g) => (
-                              <optgroup key={g.group} label={g.group}>
-                                {g.options.map((o) => (
-                                  <option key={o.value} value={o.value}>
-                                    {o.label}
-                                  </option>
-                                ))}
-                              </optgroup>
-                            ))}
-                          </select>
+                          <Select id="roi-quick-region" value={model.region} onChange={actions.setRegion} groups={REGIONS} className="mt-2 py-2.5" />
                         </div>
                         <div>
                           <div className="flex items-baseline justify-between">
