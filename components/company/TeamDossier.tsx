@@ -179,7 +179,7 @@ export default function TeamDossier({
               <Key>Esc</Key> close
               <span className="mx-1 text-faint/40">·</span>
               <Key>←</Key>
-              <Key>→</Key> browse the team
+              <Key>→</Key> browse the Team
             </div>
           </motion.div>
         </motion.div>

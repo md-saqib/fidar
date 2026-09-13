@@ -111,7 +111,7 @@ export default function Team() {
       <Shell>
         <div className="grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end lg:gap-16">
           <Reveal>
-            <Eyebrow>The team</Eyebrow>
+            <Eyebrow>The Team</Eyebrow>
             <h2 className="mt-5 font-display type-head">
               <SplitText text={"We are problem solvers.\nWe are innovators."} />
               <span className="block">

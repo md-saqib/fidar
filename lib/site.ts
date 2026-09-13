@@ -37,8 +37,7 @@ export const AUDIENCES = ["Your customers", "Your workforce", "Your AI"] as cons
 export type Audience = (typeof AUDIENCES)[number];
 
 /** the planes belonging to one audience, in PRODUCTS order */
-export const productsFor = (audience: string) =>
-  PRODUCTS.filter((p) => p.audience === audience);
+export const productsFor = (audience: string) => PRODUCTS.filter((p) => p.audience === audience);
 
 export const NAV_LINKS = [
   {
@@ -79,10 +78,7 @@ export const SOCIALS = [
 export const FOOTER_COLUMNS = [
   {
     title: "Platform",
-    links: [
-      { label: "Overview", href: "/platform" },
-      ...PRODUCTS.map((p) => ({ label: p.label, href: p.href })),
-    ],
+    links: [{ label: "Overview", href: "/platform" }, ...PRODUCTS.map((p) => ({ label: p.label, href: p.href }))],
   },
   {
     title: "Explore",
@@ -96,10 +92,9 @@ export const FOOTER_COLUMNS = [
     title: "Company",
     links: [
       { label: "About Fidar", href: "/company" },
-      { label: "The team", href: "/company#team" },
+      { label: "The Team", href: "/company#team" },
     ],
   },
 ] as const;
 
-export const FOOTER_BLURB =
-  "The cryptographic trust fabric for the agentic enterprise. Identity. Trust. Governance. Built for humans and AI.";
+export const FOOTER_BLURB = "The cryptographic trust fabric for the agentic enterprise. Identity. Trust. Governance. Built for humans and AI.";
