@@ -19,8 +19,7 @@ export default function Founders() {
         aria-hidden
         className="pointer-events-none absolute inset-0"
         style={{
-          background:
-            "radial-gradient(40rem 30rem at 0% 20%, color-mix(in srgb, var(--brand-2) var(--wash-2), transparent), transparent 66%)",
+          background: "radial-gradient(40rem 30rem at 0% 20%, color-mix(in srgb, var(--brand-2) var(--wash-2), transparent), transparent 66%)",
         }}
       />
 
@@ -62,8 +61,8 @@ export default function Founders() {
           <div className="lg:col-span-6 lg:col-start-7">
             <Reveal>
               <p className="font-display text-[clamp(1.2rem,1.7vw,1.5rem)] leading-[1.5] tracking-[-0.02em] text-ink">
-                Fidar was founded by leaders with decades of experience across banking, fraud prevention, cybersecurity,
-                identity and regulated technology environments.
+                Fidar was founded by leaders with decades of experience across banking, fraud prevention, cybersecurity, identity and regulated
+                technology environments.
               </p>
             </Reveal>
 
@@ -85,9 +84,8 @@ export default function Founders() {
 
             <Reveal delay={120} className="mt-10">
               <p className="text-base leading-relaxed text-mute lg:text-lg">
-                We have investigated real attacks, protected complex institutions and seen where traditional controls
-                fail. That experience shapes how Fidar is designed—from breach-resilient authentication to continuous
-                governance and accountable AI action.
+                We have investigated real attacks, protected complex institutions and seen where traditional controls fail. That experience shapes how
+                Fidar is designed—from breach-resilient authentication to continuous governance and accountable AI action.
               </p>
             </Reveal>
 
@@ -102,7 +100,10 @@ export default function Founders() {
                 </span>
                 <p className="relative font-display text-[clamp(1.35rem,2.2vw,1.9rem)] leading-[1.35] tracking-[-0.03em] text-ink">
                   This is not trust designed in theory.{" "}
-                  <span className="brand-text">It is built from years of confronting identity risk in the real world.</span>
+                  <span className="brand-text">
+                    It is built from years of confronting <br />
+                    identity risk in the real world.
+                  </span>
                 </p>
               </blockquote>
             </Reveal>
