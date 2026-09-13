@@ -4,10 +4,9 @@ import { useTheme } from "@/lib/useTheme";
 import Reveal from "../motion/Reveal";
 import SplitText, { LineReveal } from "../motion/SplitText";
 import PlaneHub from "../platform/PlaneHub";
-import { Eyebrow, Shell } from "../ui";
+import { Shell } from "../ui";
 
 const HEAD = {
-  eyebrow: "Fidar Trust Fabric",
   line1: "One trust architecture.",
   line2: "Different trust problems.",
   description:
@@ -44,10 +43,7 @@ export default function PlanesIntro() {
       <Shell className="relative">
         <div className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-10 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] xl:gap-16">
           <div>
-            <Reveal mode="fade">
-              <Eyebrow>{HEAD.eyebrow}</Eyebrow>
-            </Reveal>
-            <h2 className="mt-4 font-display type-head">
+            <h2 className="font-display type-head">
               <span className="block">
                 <SplitText text={HEAD.line1} />
               </span>

@@ -241,6 +241,23 @@ export default function Planes() {
   );
 }
 
+// stays put while the four planes change beneath it
+function StageHeading({ compact = false }: { compact?: boolean }) {
+  return (
+    <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2 border-b border-line pb-[clamp(0.9rem,2svh,1.4rem)]">
+      <h2
+        className="font-display type-head"
+        style={compact ? { fontSize: "clamp(1.6rem, min(2.8vw, 5svh), 2.6rem)" } : undefined}
+      >
+        Fidar <span className="brand-text">Trust Fabric</span>
+      </h2>
+      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-faint lg:pb-1.5">
+        Four security planes · one cryptographic core
+      </p>
+    </div>
+  );
+}
+
 function PinnedStage({
   progress,
   focus,
@@ -260,7 +277,11 @@ function PinnedStage({
   return (
     <div ref={stageRef} className="sticky top-0 h-svh overflow-hidden">
       <Shell className="relative flex h-full flex-col">
-        <div className="grid min-h-0 flex-1 grid-cols-12 items-center gap-x-10 pt-[clamp(4.5rem,11svh,7rem)]">
+        <div className="shrink-0 pt-[clamp(5.5rem,12svh,7.5rem)]">
+          <StageHeading compact />
+        </div>
+
+        <div className="grid min-h-0 flex-1 grid-cols-12 items-center gap-x-10">
           <div className="col-span-12 grid grid-cols-1 grid-rows-1 lg:col-span-5">
             {PLANES.map((plane, i) => (
               <StageChapter
@@ -654,7 +675,8 @@ function PlaneLedger({
 
   return (
     <Shell className="pb-4 pt-16">
-      <div>
+      <StageHeading />
+      <div className="mt-8">
         {PLANES.map((plane, i) => (
           <div
             key={plane.id}
