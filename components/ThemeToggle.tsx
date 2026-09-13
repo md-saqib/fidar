@@ -31,7 +31,7 @@ export default function ThemeToggle() {
         theme ? `Switch to ${theme === "dark" ? "light" : "dark"} theme` : "Switch theme"
       }
       title="Switch theme"
-      className="grid h-[38px] w-[38px] place-items-center rounded-full border border-line bg-canvas/40 text-ink backdrop-blur-sm transition-colors hover:border-line-2"
+      className="grid h-[38px] w-[38px] place-items-center rounded-xl border border-line bg-canvas/40 text-ink backdrop-blur-sm transition-colors hover:border-line-2"
     >
       <span aria-hidden className="grid h-4 w-4 place-items-center">
         {/* sun — shown in light, i.e. "you are light, this makes it dark" */}

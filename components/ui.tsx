@@ -67,7 +67,7 @@ export function Button({
   className = "",
 }: ButtonProps) {
   const base =
-    "group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full px-7 py-3.5 text-sm font-medium transition-colors duration-300";
+    "group relative inline-flex items-center gap-2.5 overflow-hidden rounded-xl px-7 py-3.5 text-sm font-medium transition-colors duration-300";
 
   const styles =
     variant === "primary"

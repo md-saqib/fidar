@@ -43,12 +43,12 @@ export default function Founders() {
               <Reveal delay={260} className="mt-8">
                 <Link
                   href="/company#team"
-                  className="group inline-flex items-center gap-3 rounded-full border border-line-2 bg-canvas py-2 pl-5 pr-2 text-sm font-medium text-ink transition-colors duration-300 hover:border-ink/40"
+                  className="group inline-flex items-center gap-3 rounded-xl border border-line-2 bg-canvas py-2 pl-5 pr-2 text-sm font-medium text-ink transition-colors duration-300 hover:border-ink/40"
                 >
                   Meet the founders
                   <span
                     aria-hidden
-                    className="flex h-7 w-7 items-center justify-center rounded-full text-white transition-transform duration-300 group-hover:rotate-45"
+                    className="flex h-7 w-7 items-center justify-center rounded-lg text-white transition-transform duration-300 group-hover:rotate-45"
                     style={{ background: "var(--brand-gradient)" }}
                   >
                     ↗

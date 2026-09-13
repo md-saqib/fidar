@@ -248,7 +248,7 @@ export default function DemoForm() {
             <button
               type="submit"
               disabled={state === "sending"}
-              className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full bg-ink px-7 py-3.5 text-sm font-medium text-canvas transition-opacity disabled:opacity-50"
+              className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-xl bg-ink px-7 py-3.5 text-sm font-medium text-canvas transition-opacity disabled:opacity-50"
             >
               {/* the thread wash sweeps across on hover, under the label */}
               <span

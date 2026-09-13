@@ -284,7 +284,7 @@ export default function Nav() {
 
             <Link
               href={DEMO_HREF}
-              className="btn-brand hidden rounded-full px-5 py-2.5 text-sm font-medium sm:block"
+              className="btn-brand hidden rounded-xl px-5 py-2.5 text-sm font-medium sm:block"
             >
               Book a Demo
             </Link>
@@ -294,7 +294,7 @@ export default function Nav() {
               onClick={() => setOpen((o) => !o)}
               aria-expanded={open}
               aria-controls="site-menu"
-              className={`flex items-center gap-3 rounded-full border px-4 py-2 transition-colors ${
+              className={`flex items-center gap-3 rounded-xl border px-4 py-2 transition-colors ${
                 open
                   ? "border-line-2"
                   : "border-line bg-canvas/40 backdrop-blur-sm hover:border-line-2"
@@ -592,7 +592,7 @@ export default function Nav() {
                   <Link
                     href={DEMO_HREF}
                     onClick={() => setOpen(false)}
-                    className="btn-brand rounded-full px-4 py-2 text-sm font-medium sm:hidden"
+                    className="btn-brand rounded-xl px-4 py-2 text-sm font-medium sm:hidden"
                   >
                     Demo
                   </Link>

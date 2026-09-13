@@ -99,11 +99,11 @@ export default function ProductHero({
                   href={site}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="group inline-flex items-center gap-3 rounded-full border border-line bg-canvas-2/60 py-1.5 pl-2 pr-4 text-sm text-mute backdrop-blur transition-colors duration-300 hover:border-line-2 hover:text-ink"
+                  className="group inline-flex items-center gap-3 rounded-xl border border-line bg-canvas-2/60 py-1.5 pl-2 pr-4 text-sm text-mute backdrop-blur transition-colors duration-300 hover:border-line-2 hover:text-ink"
                 >
-                  <span className="relative flex h-6 w-6 items-center justify-center rounded-full" style={{ background: "var(--brand-gradient)" }}>
+                  <span className="relative flex h-6 w-6 items-center justify-center rounded-lg" style={{ background: "var(--brand-gradient)" }}>
                     {!reduced && (
-                      <span aria-hidden className="animate-ping-soft absolute inset-0 rounded-full" style={{ background: "var(--brand-gradient)" }} />
+                      <span aria-hidden className="animate-ping-soft absolute inset-0 rounded-lg" style={{ background: "var(--brand-gradient)" }} />
                     )}
                     <svg aria-hidden viewBox="0 0 16 16" className="relative h-3 w-3 text-white" fill="none" stroke="currentColor" strokeWidth="1.6">
                       <circle cx="8" cy="8" r="6.2" />
