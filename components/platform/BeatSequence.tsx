@@ -23,7 +23,7 @@ export default function BeatSequence(props: Props) {
   return (
     <section className="relative border-b border-line">
       {pinned ? (
-        <Pinned length={`${props.beats.length * 55 + 30}vh`}>{(progress) => <Stage progress={progress} {...props} />}</Pinned>
+        <Pinned length={`${props.beats.length * 42 + 30}vh`}>{(progress) => <Stage progress={progress} {...props} />}</Pinned>
       ) : (
         <Stack {...props} />
       )}
@@ -34,75 +34,111 @@ export default function BeatSequence(props: Props) {
 function Stage({ progress, eyebrow, headline, lead, beats }: Props & { progress: MotionValue<number> }) {
   const active = useStageIndex(progress, beats.length);
   const n = beats.length;
+  const accent = rampVar(active, n);
 
   return (
-    <Shell className="flex h-full w-full flex-col py-[clamp(3.5rem,8svh,5.5rem)]">
-      <div className="shrink-0">
+    <Shell className="grid w-full grid-cols-12 items-center gap-x-12 xl:gap-x-20">
+      <div className="col-span-5">
         <Eyebrow>{eyebrow}</Eyebrow>
-        <h2
-          className="mt-4 max-w-3xl font-display leading-[1.06] tracking-[-0.04em]"
-          style={{ fontSize: "clamp(1.5rem, min(2.7vw, 5svh), 2.4rem)" }}
-        >
+        <h2 className="mt-4 font-display leading-[1.06] tracking-[-0.04em]" style={{ fontSize: "clamp(1.6rem, min(2.6vw, 5svh), 2.5rem)" }}>
           <SplitText text={headline} />
         </h2>
-        <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-mute">{lead}</p>
-      </div>
+        <p className="mt-4 max-w-md text-[15px] leading-relaxed text-mute">{lead}</p>
 
-      <div className="relative grid flex-1 grid-cols-1 grid-rows-1 items-center">
-        {beats.map((b, i) => (
-          <motion.div
-            key={b.label}
-            aria-hidden={i !== active}
-            initial={false}
-            animate={{ opacity: i === active ? 1 : 0, y: i === active ? 0 : 16 }}
-            transition={{ duration: 0.45, ease: EASE }}
-            className="col-start-1 row-start-1 max-w-2xl"
-          >
-            <span className="flex items-center gap-4 font-mono text-[11px] tracking-[0.24em] text-faint">
-              {String(i + 1).padStart(2, "0")}
-              <span className="text-faint/50">/ {String(n).padStart(2, "0")}</span>
+        <ol className="mt-[clamp(1.5rem,4svh,2.5rem)] border-t border-line">
+          {beats.map((b, i) => (
+            <li
+              key={b.label}
+              className="relative flex items-center gap-4 border-b border-line py-[clamp(0.45rem,1.2svh,0.7rem)] pl-4 font-mono text-[11px] uppercase tracking-[0.18em] transition-colors duration-500"
+              style={{ color: i === active ? "var(--ink)" : i < active ? "var(--mute)" : "var(--faint)" }}
+            >
               <span
                 aria-hidden
-                className="h-px w-12 rounded-full"
-                style={{ background: `linear-gradient(90deg, transparent, ${rampVar(i, n)})` }}
+                className="absolute inset-y-1.5 left-0 w-[2px] rounded-full transition-opacity duration-500"
+                style={{ background: rampVar(i, n), opacity: i === active ? 1 : 0 }}
               />
-            </span>
-
-            <h3
-              className="brand-text mt-5 font-display leading-[1.06] tracking-[-0.04em]"
-              style={{ fontSize: "clamp(1.75rem, min(3.6vw, 6svh), 3.25rem)" }}
-            >
-              {b.label}
-            </h3>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-mute lg:text-[17px]">{b.note}</p>
-          </motion.div>
-        ))}
+              <span className="w-5 text-faint">{String(i + 1).padStart(2, "0")}</span>
+              <span className="flex-1">{b.label}</span>
+              <span
+                aria-hidden
+                className="h-1.5 w-1.5 rotate-45 transition-colors duration-500"
+                style={{ background: i <= active ? rampVar(i, n) : "var(--line-2)" }}
+              />
+            </li>
+          ))}
+        </ol>
       </div>
 
-      <ol className="grid shrink-0 gap-3" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
-        {beats.map((b, i) => (
-          <li key={b.label} className="relative pt-4">
-            <span
-              aria-hidden
-              className="absolute inset-x-0 top-0 h-px rounded-full transition-colors duration-500"
-              style={{ background: i <= active ? rampVar(i, n) : "var(--line-2)" }}
-            />
-            <span
-              className="block font-mono text-[10px] uppercase tracking-[0.18em] transition-colors duration-500"
-              style={{ color: i === active ? "var(--brand)" : i < active ? "var(--mute)" : "var(--faint)" }}
-            >
-              {b.label}
+      <div className="col-span-7">
+        <div className="relative flex h-[min(64svh,34rem)] flex-col overflow-hidden rounded-3xl border border-line bg-canvas-2 p-[clamp(1.75rem,4svh,3rem)]">
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-0 transition-[background] duration-700"
+            style={{
+              background: `radial-gradient(60% 70% at 85% 15%, color-mix(in srgb, ${accent} calc(22% * var(--bloom) + 8%), transparent), transparent 70%)`,
+            }}
+          />
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-0 opacity-[0.12]"
+            style={{
+              backgroundImage:
+                "linear-gradient(var(--room-line) 1px, transparent 1px), linear-gradient(90deg, var(--room-line) 1px, transparent 1px)",
+              backgroundSize: "48px 48px",
+              maskImage: "radial-gradient(70% 70% at 80% 20%, black, transparent 75%)",
+              WebkitMaskImage: "radial-gradient(70% 70% at 80% 20%, black, transparent 75%)",
+            }}
+          />
+
+          <div className="relative flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-faint">
+            <span>
+              Step {String(active + 1).padStart(2, "0")} <span className="text-faint/50">/ {String(n).padStart(2, "0")}</span>
             </span>
-          </li>
-        ))}
-      </ol>
+            <span className="flex items-center gap-2">
+              <span aria-hidden className="h-1.5 w-1.5 rounded-full" style={{ background: accent }} />
+              {eyebrow}
+            </span>
+          </div>
+
+          <div className="relative grid flex-1 grid-cols-1 grid-rows-1 items-center">
+            {beats.map((b, i) => (
+              <motion.div
+                key={b.label}
+                aria-hidden={i !== active}
+                initial={false}
+                animate={{ opacity: i === active ? 1 : 0, y: i === active ? 0 : i < active ? -16 : 16 }}
+                transition={{ duration: 0.45, ease: EASE }}
+                className="col-start-1 row-start-1"
+              >
+                <h3
+                  className="brand-text font-display leading-[0.95] tracking-[-0.05em]"
+                  style={{ fontSize: "clamp(2.5rem, min(5vw, 9svh), 4.75rem)" }}
+                >
+                  {b.label}
+                </h3>
+                <p className="mt-5 max-w-lg text-base leading-relaxed text-mute lg:text-lg">{b.note}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <ol aria-hidden className="relative grid gap-1.5" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
+            {beats.map((b, i) => (
+              <li
+                key={b.label}
+                className="h-1 rounded-full transition-colors duration-500"
+                style={{ background: i <= active ? rampVar(i, n) : "var(--line)" }}
+              />
+            ))}
+          </ol>
+        </div>
+      </div>
     </Shell>
   );
 }
 
 function Stack({ eyebrow, headline, lead, beats }: Props) {
   return (
-    <Shell className="grid gap-12 py-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:py-28">
+    <Shell className="grid gap-10 py-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:py-20">
       <Reveal>
         <Eyebrow>{eyebrow}</Eyebrow>
         <h2 className="mt-5 font-display type-head">

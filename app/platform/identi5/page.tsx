@@ -19,7 +19,7 @@ export const metadata = pageMetadata({
 
 const GOVERNANCE = {
   eyebrow: "Identity Governance & Administration",
-  headline: "From “who has access?” to “why do they have it?”",
+  headline: "From “who has access?” \nto “why do they have it?”",
   lead: "Bring approvals, entitlements, certifications and continuous review into the same identity operating model.",
   stages: [
     {
