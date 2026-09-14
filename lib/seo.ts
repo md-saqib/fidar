@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 
 export const SITE_NAME = "Fidar";
-export const SITE_TAGLINE = "The Cryptographic Trust Fabric for the Agentic Enterprise";
+export const SITE_TAGLINE = "The Trust Infrastructure for the AI Economy";
 
 /** Inlined at build time by next.config.mjs. */
-export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://fidar.ai"
-).replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://fidar.ai").replace(/\/$/, "");
 
 export type PageKey =
   | "home"
@@ -21,15 +19,7 @@ export type PageKey =
   | "gatei5"
   | "agenti5";
 
-const OG_KEYS = new Set<string>([
-  "home",
-  "platform",
-  "solutions",
-  "why-fidar",
-  "trust-center",
-  "company",
-  "book-a-demo",
-]);
+const OG_KEYS = new Set<string>(["home", "platform", "solutions", "why-fidar", "trust-center", "company", "book-a-demo"]);
 
 function ogImage(key: PageKey) {
   return OG_KEYS.has(key) ? `/og/${key}.png` : "/og/platform.png";

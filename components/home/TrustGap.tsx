@@ -97,7 +97,7 @@ export default function TrustGap() {
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.8, delay: i * 0.1, ease: EASE }}
                 style={{ transformStyle: "preserve-3d" }}
-                className={i > 0 ? "mt-12 md:mt-0" : undefined}
+                className={i > 0 ? "mt-4 md:mt-0" : undefined}
               >
                 <DepthCard
                   glow={g.color}
@@ -124,7 +124,10 @@ export default function TrustGap() {
                 </DepthCard>
               </motion.div>,
 
-              <dl key={`${g.label}-stat`} className="relative mt-6 border-t border-line px-1 pt-7 lg:mt-8 lg:pt-8">
+              <dl
+                key={`${g.label}-stat`}
+                className={`relative mt-6 border-t border-line px-1 pt-7 max-md:order-1 lg:mt-8 lg:pt-8 ${i === 0 ? "max-md:mt-12" : "max-md:mt-10"}`}
+              >
                 <motion.span
                   aria-hidden
                   initial={reduced ? false : { scaleX: 0 }}
