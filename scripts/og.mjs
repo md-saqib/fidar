@@ -116,19 +116,19 @@ const THEME_KEY = "fidar-theme";
 
 const HARNESS = (route) => `<!doctype html><meta charset="utf-8">
 <style>
-html,body{margin:0;width:${CARD_W}px;height:${CARD_H}px;overflow:hidden;background:#100a1c}
+html,body{margin:0;width:${CARD_W}px;height:${CARD_H}px;overflow:hidden;background:#fbfafd}
 #f{width:${STAGE_W}px;height:${STAGE_H}px;border:0;display:block;
   transform:scale(${CARD_W / STAGE_W});transform-origin:top left}
-#mark{position:absolute;right:56px;top:40px;z-index:9;pointer-events:none;opacity:.7}
+#mark{position:absolute;right:56px;top:40px;z-index:9;pointer-events:none;opacity:.8}
 #mark img{height:22px;width:auto;display:block}
 </style>
-<script>try { localStorage.setItem('${THEME_KEY}', 'dark'); } catch (e) {}</script>
+<script>try { localStorage.setItem('${THEME_KEY}', 'light'); } catch (e) {}</script>
 <iframe id="f" src="${route}"></iframe>
-<div id="mark"><img src="/fidar-white.png" alt=""></div>
+<div id="mark"><img src="/fidar.png" alt=""></div>
 <script>
 document.getElementById('f').onload = () => {
   const d = document.getElementById('f').contentDocument;
-  d.documentElement.dataset.theme = 'dark';
+  d.documentElement.dataset.theme = 'light';
   const css = d.createElement('style');
   css.textContent = \`
     header { display: none !important; }
@@ -143,31 +143,31 @@ document.getElementById('f').onload = () => {
 
 // a plain branded card for pages whose hero does not survive the crop; `head` carries the site's own CSS and fonts
 const CARD = ({ eyebrow, title, accent, sub }, { head, htmlClass }) => `<!doctype html>
-<html class="${htmlClass}" data-theme="dark"><head><meta charset="utf-8">${head}
+<html class="${htmlClass}" data-theme="light"><head><meta charset="utf-8">${head}
 <style>
-html,body{margin:0;width:${CARD_W}px;height:${CARD_H}px;overflow:hidden;background:#100a1c !important}
+html,body{margin:0;width:${CARD_W}px;height:${CARD_H}px;overflow:hidden;background:#fbfafd !important}
 .card{position:relative;box-sizing:border-box;width:${CARD_W}px;height:${CARD_H}px;padding:64px 72px;
-  display:flex;flex-direction:column;color:#f6f4fb;font-family:var(--font-inter),system-ui,sans-serif;
-  background:radial-gradient(760px 520px at 88% -8%,rgba(169,92,255,.34),transparent 64%),
-    radial-gradient(620px 460px at -6% 112%,rgba(229,47,117,.26),transparent 62%),#100a1c}
-.grid{position:absolute;inset:0;opacity:.09;
-  background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);
+  display:flex;flex-direction:column;color:#0d0b1a;font-family:var(--font-inter),system-ui,sans-serif;
+  background:radial-gradient(760px 520px at 88% -8%,rgba(169,92,255,.16),transparent 64%),
+    radial-gradient(620px 460px at -6% 112%,rgba(229,47,117,.11),transparent 62%),#fbfafd}
+.grid{position:absolute;inset:0;opacity:.06;
+  background-image:linear-gradient(#0d0b1a 1px,transparent 1px),linear-gradient(90deg,#0d0b1a 1px,transparent 1px);
   background-size:64px 64px;mask-image:radial-gradient(70% 80% at 80% 30%,#000,transparent 75%)}
 .logo{position:relative;height:30px;width:auto;align-self:flex-start}
 .body{position:relative;margin-top:auto}
 .eyebrow{display:flex;align-items:center;gap:12px;font:500 15px/1 var(--font-jetbrains),ui-monospace,monospace;
-  letter-spacing:.22em;text-transform:uppercase;color:rgba(246,244,251,.62)}
+  letter-spacing:.22em;text-transform:uppercase;color:#56526e}
 .dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(90deg,#8870ff,#e52f75)}
 h1{margin:26px 0 0;font-weight:500;font-size:76px;line-height:1.02;letter-spacing:-.045em}
 .accent{display:inline-block;background:linear-gradient(90deg,#8870ff,#a95cff 27%,#d34deb 58%,#e43cbb 82%,#e52f75);
   -webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
-p{margin:24px 0 0;max-width:760px;font-size:24px;line-height:1.45;color:rgba(246,244,251,.66)}
-.foot{position:relative;margin-top:44px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);
+p{margin:24px 0 0;max-width:760px;font-size:24px;line-height:1.45;color:#56526e}
+.foot{position:relative;margin-top:44px;padding-top:24px;border-top:1px solid rgba(13,11,26,.12);
   display:flex;justify-content:space-between;font:500 14px/1 var(--font-jetbrains),ui-monospace,monospace;
-  letter-spacing:.2em;text-transform:uppercase;color:rgba(246,244,251,.5)}
+  letter-spacing:.2em;text-transform:uppercase;color:#8b87a3}
 </style></head>
 <body><div class="card"><div class="grid"></div>
-<img class="logo" src="/fidar-white.png" alt="">
+<img class="logo" src="/fidar.png" alt="">
 <div class="body">
   <div class="eyebrow"><span class="dot"></span>${eyebrow}</div>
   <h1>${title}<br><span class="accent">${accent}</span></h1>
