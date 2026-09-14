@@ -178,25 +178,25 @@ export default function Veri5Page() {
     <>
       <Veri5Hero />
 
-      <RoiEntry />
-
       <ThreatStats />
+
+      <RoiEntry />
 
       <DefenceLayers />
 
-      <ProductShowcase figure="veri5" {...TRIANGLE} />
-
-      <NumberedGrid {...PRIMITIVES} columns={6} />
-
-      <TrustSequence />
-
       <NumberedGrid {...DEFENCE} columns={3} footer={<AiPowered />} />
+
+      <ProductShowcase figure="veri5" {...TRIANGLE} />
 
       <NumberedGrid {...JOURNEY} columns={4} highlight />
 
       <StatementBanner headline={"Render stolen data useless.\nEliminate friction. Build trust."} emphasis />
 
       <NumberedGrid {...ADVANTAGE} columns={4} className="bg-canvas-2" />
+
+      <NumberedGrid {...PRIMITIVES} columns={6} />
+
+      <TrustSequence />
 
       <PageClosing
         eyebrow="Book a Demo"
