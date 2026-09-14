@@ -41,8 +41,6 @@ export default function SolutionsPage() {
 
       <BankingJourneys />
 
-      <AttackVectors />
-
       <Industries />
 
       <PageClosing {...SOLUTIONS_CLOSING} />

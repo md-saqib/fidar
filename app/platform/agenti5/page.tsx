@@ -19,9 +19,9 @@ export const metadata = pageMetadata({
 });
 
 const STATS = [
-  { value: "82:1", caption: "Non-human to human identities today", ramp: 0 },
+  { value: "109:1", caption: "Machine-to-human identity ratio.", ramp: 0,  },
   { value: "1.3B", caption: "AI agents expected by 2028", ramp: 2 },
-  { value: "60 – 85%", caption: "Less token spend, with Optimize", ramp: 4 },
+  { value: "60 – 85%", caption: "Less token spend, with Optimize $670,000+ Average additional breach cost associated with Shadow AI.", ramp: 4 },
 ] as const;
 
 const STACK = {

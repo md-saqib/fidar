@@ -1,17 +1,8 @@
 "use client";
 
-import {
-  animate,
-  motion,
-  useInView,
-  useMotionValue,
-  useMotionValueEvent,
-  useReducedMotion,
-  useTransform,
-  type MotionValue,
-} from "motion/react";
-import { useEffect, useRef, useState } from "react";
 import { usePinnedMotion } from "@/lib/useMediaQuery";
+import { animate, motion, useInView, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform, type MotionValue } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import Pinned from "../motion/Pinned";
 import SplitText from "../motion/SplitText";
 import { Eyebrow, Shell } from "../ui";
@@ -21,7 +12,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 const HEAD = {
   eyebrow: "Post-quantum readiness",
   headline: "Data stolen today will be decrypted tomorrow.",
-  lead: "RSA and ECC are mathematically vulnerable to quantum algorithms, and encrypted identity data is already being harvested to read later. Fidar's core is algorithm-agile, so the cryptography can move before the deadline does.",
+  lead: "RSA and ECC are mathematically vulnerable to quantum algorithms, and encrypted identity data is already being harvested to decrypt later. Fidar's core is algorithm-agile, so the cryptography can move before the deadline does.",
 } as const;
 
 // where each event sits on the time axis, 0 → 1
@@ -64,11 +55,7 @@ export default function QuantumTimeline() {
 
   return (
     <section className="relative border-b border-line">
-      {pinned ? (
-        <Pinned length="340vh">{(progress) => <Scrubbed progress={progress} />}</Pinned>
-      ) : (
-        <Played />
-      )}
+      {pinned ? <Pinned length="340vh">{(progress) => <Scrubbed progress={progress} />}</Pinned> : <Played />}
     </section>
   );
 }
@@ -114,16 +101,11 @@ function Stage({ t, compact }: { t: MotionValue<number>; compact: boolean }) {
         aria-hidden
         className="pointer-events-none absolute inset-0"
         style={{
-          background:
-            "radial-gradient(50rem 30rem at 85% 20%, color-mix(in srgb, var(--brand-2) var(--wash-2), transparent), transparent 66%)",
+          background: "radial-gradient(50rem 30rem at 85% 20%, color-mix(in srgb, var(--brand-2) var(--wash-2), transparent), transparent 66%)",
         }}
       />
 
-      <Shell
-        className={`relative grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 ${
-          compact ? "py-[clamp(3rem,7svh,5rem)]" : "py-20"
-        }`}
-      >
+      <Shell className={`relative grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 ${compact ? "py-[clamp(3rem,7svh,5rem)]" : "py-20"}`}>
         <div>
           <Eyebrow>{HEAD.eyebrow}</Eyebrow>
           <h2
@@ -200,11 +182,7 @@ function Board({ t, phase }: { t: MotionValue<number>; phase: number }) {
           sub="RSA · ECC"
           t={t}
           track={`linear-gradient(90deg, var(--faint) 0%, var(--faint) ${MARKS.qday * 100}%, var(--danger) ${MARKS.qday * 100}%, var(--danger) 100%)`}
-          status={
-            broken
-              ? { text: "Decrypted", color: "var(--danger)" }
-              : { text: "Encrypted", color: "var(--mute)" }
-          }
+          status={broken ? { text: "Decrypted", color: "var(--danger)" } : { text: "Encrypted", color: "var(--mute)" }}
           nodes={[
             { at: MARKS.capture, kind: "lock", on: phase >= 1, tone: "var(--mute)" },
             { at: MARKS.qday, kind: "open", on: phase >= 3, tone: "var(--danger)" },

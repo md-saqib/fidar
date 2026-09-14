@@ -3,6 +3,7 @@ import PageClosing from "@/components/PageClosing";
 import ProductShowcase from "@/components/platform/ProductShowcase";
 import StatementBanner from "@/components/platform/StatementBanner";
 import RoiEntry from "@/components/roi/RoiEntry";
+import AttackVectors from "@/components/solutions/AttackVectors";
 import AiPowered from "@/components/veri5/AiPowered";
 import DefenceLayers from "@/components/veri5/DefenceLayers";
 import ThreatStats from "@/components/veri5/ThreatStats";
@@ -121,7 +122,7 @@ const DEFENCE = {
 
 const JOURNEY = {
   eyebrow: "Protecting Every Touchpoint",
-  headline: "Built around the \nbanking journey.",
+  headline: "Built around the \nbanking & Payments journey.",
   items: [
     {
       num: "01",
@@ -143,12 +144,22 @@ const JOURNEY = {
       title: "ATM & CCDM",
       body: "Use the trusted smartphone as a secure key for cardless and PIN-less interactions.",
     },
+    {
+      num: "05",
+      title: "Instant Payments",
+      body: "Secure real-time payment initiation, beneficiary additions and high-risk transfers with strong, frictionless authentication (Zero OTP)",
+    },
+    {
+      num: "06",
+      title: "Local Card Schemes",
+      body: "Enable phishing-resistant authentication for Jaywan, RuPay, mada and other domestic card schemes across digital and CNP journeys.",
+    },
   ],
 } as const;
 
 const ADVANTAGE = {
   eyebrow: "The Veri5 advantage",
-  headline: "Stop account takeover \nat the authentication boundary.",
+  headline: "Strategic Value: Where Security, Compliance and Experience Converge",
   items: [
     {
       num: "01",
@@ -188,7 +199,7 @@ export default function Veri5Page() {
 
       <ProductShowcase figure="veri5" {...TRIANGLE} />
 
-      <NumberedGrid {...JOURNEY} columns={4} highlight />
+      <NumberedGrid {...JOURNEY} columns={3} highlight />
 
       <StatementBanner headline={"Render stolen data useless.\nEliminate friction. Build trust."} emphasis />
 
@@ -197,6 +208,8 @@ export default function Veri5Page() {
       <NumberedGrid {...PRIMITIVES} columns={6} />
 
       <TrustSequence />
+
+      <AttackVectors />
 
       <PageClosing
         eyebrow="Book a Demo"

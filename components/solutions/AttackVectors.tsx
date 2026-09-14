@@ -9,7 +9,7 @@ import { Eyebrow, Shell } from "../ui";
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 const HEAD = {
-  eyebrow: "What Fidar stops",
+  eyebrow: "What Veri5 stops",
   headline: "Every major attack vector. Neutralised by design.",
   callout: "Stolen PII, passwords and OTPs have zero impact.",
   calloutBody: "Device-bound, post-quantum identity means breached data gives attackers nothing actionable.",
@@ -115,9 +115,7 @@ export default function AttackVectors() {
                   className="absolute inset-x-0 top-0 h-px origin-left bg-verify"
                 />
 
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-faint">
-                  Vector {String(i + 1).padStart(2, "0")}
-                </span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-faint">Vector {String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-3 font-display text-base font-bold leading-snug tracking-[-0.02em] lg:text-lg">{v.title}</h3>
                 <p className="mt-2.5 flex-1 text-sm leading-relaxed text-mute">{v.body}</p>
 

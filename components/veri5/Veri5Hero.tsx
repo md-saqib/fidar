@@ -1,8 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
 import { DEMO_HREF } from "@/lib/site";
 import { useTheme } from "@/lib/useTheme";
+import { motion, useReducedMotion } from "motion/react";
 import Breadcrumb from "../Breadcrumb";
 import Reveal from "../motion/Reveal";
 import SplitText from "../motion/SplitText";
@@ -11,18 +11,9 @@ import ClaimOrbit from "./ClaimOrbit";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-const CRUMBS = [
-  { label: "Home", href: "/" },
-  { label: "Platform", href: "/platform" },
-  { label: "Veri5" },
-] as const;
+const CRUMBS = [{ label: "Home", href: "/" }, { label: "Platform", href: "/platform" }, { label: "Veri5" }] as const;
 
-const CLAIMS = [
-  "Phishing-resistant",
-  "Behavioral biometrics",
-  "Post-quantum ready",
-  "Device-bound",
-] as const;
+const CLAIMS = ["Phishing-resistant", "Behavioral biometrics", "Post-quantum ready", "Device-bound"] as const;
 
 export default function Veri5Hero() {
   const reduced = useReducedMotion();
@@ -54,7 +45,7 @@ export default function Veri5Hero() {
               transition={{ duration: 0.7, delay: 0.12, ease: EASE }}
               className="mt-8"
             >
-              <Eyebrow>High-assurance customer authentication</Eyebrow>
+              <Eyebrow>Phishing-resistant customer authentication</Eyebrow>
             </motion.div>
 
             {/* the product name carries the section — everything else is support */}
@@ -74,10 +65,8 @@ export default function Veri5Hero() {
 
             <Reveal delay={520} className="mt-6 max-w-xl">
               <p className="text-sm leading-relaxed text-mute lg:text-base">
-                Veri5 establishes trust in the customer, their device and the
-                transaction itself — so a stolen credential is no longer enough to
-                take over an account, and a genuine customer is no longer made to
-                prove it with an OTP.
+                Veri5 establishes trust in the customer, their device and the transaction itself — so a stolen credential is no longer enough to take
+                over an account, and a genuine customer is no longer made to prove it with an OTP.
               </p>
             </Reveal>
 
