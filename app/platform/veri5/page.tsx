@@ -6,6 +6,8 @@ import RoiEntry from "@/components/roi/RoiEntry";
 import AttackVectors from "@/components/solutions/AttackVectors";
 import AiPowered from "@/components/veri5/AiPowered";
 import DefenceLayers from "@/components/veri5/DefenceLayers";
+import HighlightStatement from "@/components/veri5/HighlightStatement";
+import RuleHeading from "@/components/veri5/RuleHeading";
 import ThreatStats from "@/components/veri5/ThreatStats";
 import TrustSequence from "@/components/veri5/TrustSequence";
 import Veri5Hero from "@/components/veri5/Veri5Hero";
@@ -84,38 +86,45 @@ const PRIMITIVES = {
 } as const;
 
 const DEFENCE = {
-  eyebrow: "The controls underneath",
-  headline: "Six independent signals, \nresolved into one decision.",
+  eyebrow: "THE INTELLIGENCE UNDERNEATH",
+
+  headline: "Six Trust Signals. \nOne Authentication Decision.",
+
   items: [
     {
-      num: "Cryptography",
-      title: "PQC-secure architecture",
-      body: "Device-bound cryptographic identity and algorithm agility designed for the post-quantum transition.",
+      num: "DEVICE",
+      title: "Device Intelligence",
+      body: "Assess device reputation, posture, ownership and trust before authentication or high-risk actions are allowed.",
     },
+
     {
-      num: "Binding",
-      title: "Triangle of Trust",
-      body: "Cryptographically bind the user, trusted device and verified application into one authenticated interaction.",
-    },
-    {
-      num: "Device",
-      title: "Device integrity",
+      num: "INTEGRITY",
+      title: "Device Integrity",
       body: "Detect rooted, jailbroken, malware-compromised or otherwise untrusted devices before authentication succeeds.",
     },
+
     {
-      num: "Behavior",
-      title: "Behavioral biometrics",
-      body: "Use touch, keystroke and navigation patterns to identify abnormal or non-human behavior in real time.",
+      num: "LOCATION",
+      title: "Location & Perimeter Intelligence",
+      body: "Evaluate network, location and contextual signals to identify suspicious origins and anomalous location patterns.",
     },
+
     {
-      num: "Location",
-      title: "Location & perimeter intelligence",
-      body: "Evaluate network and contextual signals to identify suspicious origins and anomalous location patterns.",
+      num: "BEHAVIOR",
+      title: "Behavioral Intelligence",
+      body: "Analyse user activity, session behaviour and transaction patterns to detect abnormal activity in real time.",
     },
+
     {
-      num: "Transactions",
-      title: "Transaction trust",
-      body: "Cryptographically bind high-risk customer actions and payment events to the authenticated context.",
+      num: "BIOMETRICS",
+      title: "Behavioral Biometrics",
+      body: "Use keystroke, touch, swipe and navigation dynamics to identify abnormal, automated or non-human behaviour.",
+    },
+
+    {
+      num: "CRYPTOGRAPHY",
+      title: "PQC-Ready Cryptography",
+      body: "Use device-bound, post-quantum ready cryptographic keys to create stronger, phishing-resistant authentication.",
     },
   ],
 } as const;
@@ -126,33 +135,38 @@ const JOURNEY = {
   items: [
     {
       num: "01",
-      title: "Digital banking",
+      title: "Digital Banking",
       body: "Passwordless, phishing-resistant authentication across mobile and internet banking, account access and high-risk requests.",
     },
+
     {
       num: "02",
       title: "3DS 2.0",
-      body: "Reduce OTP dependency and authentication friction across card-not-present payment journeys.",
+      body: "Minimize OTP dependency and authentication friction across card-not-present payment journeys.",
     },
+
     {
       num: "03",
-      title: "Contact center",
+      title: "Contact Center",
       body: "Authenticate customers without relying on security questions, static PINs or easily impersonated personal data.",
     },
+
     {
       num: "04",
       title: "ATM & CCDM",
       body: "Use the trusted smartphone as a secure key for cardless and PIN-less interactions.",
     },
+
     {
       num: "05",
       title: "Instant Payments",
-      body: "Secure real-time payment initiation, beneficiary additions and high-risk transfers with strong, frictionless authentication (Zero OTP)",
+      body: "Secure real-time payment initiation, beneficiary additions and high-risk transfers with strong, frictionless, zero-OTP authentication.",
     },
+
     {
       num: "06",
       title: "Local Card Schemes",
-      body: "Enable phishing-resistant authentication for Jaywan, RuPay, mada and other domestic card schemes across digital and CNP journeys.",
+      body: "Enable phishing-resistant authentication for Jaywan, RuPay, mada and other domestic card schemes across digital and card-not-present journeys.",
     },
   ],
 } as const;
@@ -160,26 +174,42 @@ const JOURNEY = {
 const ADVANTAGE = {
   eyebrow: "The Veri5 advantage",
   headline: "Strategic Value: Where Security, Compliance and Experience Converge",
+  lead: "Veri5 replaces vulnerable passwords and OTP-heavy journeys with phishing-resistant, device-bound, cryptographic authentication, reducing fraud risk while improving customer experience, compliance, and operating cost.",
   items: [
     {
       num: "01",
-      title: "Reduce fraud risk",
-      body: "Make compromised credentials far less useful by binding trust to device, cryptography and context.",
+      title: "Reduce Fraud Risk",
+      body: "Stop account takeover, phishing, SIM-swap, OTP interception, and credential-based attacks before access is granted.",
     },
+
     {
       num: "02",
-      title: "Eliminate friction",
-      body: "Eliminate passwords and OTP-heavy journeys from everyday customer authentication.",
+      title: "Neutralise Breach Impact",
+      body: "Make stolen credentials far less actionable by binding access to trusted devices, cryptographic proof, behaviour, location, and context.",
     },
+
     {
       num: "03",
-      title: "Strengthen compliance",
-      body: "Support high-assurance authentication requirements with auditable controls and evidence.",
+      title: "Eliminate Friction",
+      body: "Deliver passwordless journeys that improve security and convenience together, so users experience less friction, not more.",
     },
+
     {
       num: "04",
-      title: "Reduce authentication cost",
-      body: "Lower dependency on OTP infrastructure and repetitive manual verification journeys.",
+      title: "Strengthen Compliance",
+      body: "Support central bank and industry authentication requirements, including PSD2, SCA, 3DS, FIDO2, and NIST-aligned controls.",
+    },
+
+    {
+      num: "05",
+      title: "Reduce Fraud & Operational Cost",
+      body: "Reduce fraud losses, telco OTP costs, manual reviews, call-center burden, and repetitive verification journeys.",
+    },
+
+    {
+      num: "06",
+      title: "Improve Digital Conversion",
+      body: "Streamline onboarding, login, payments, and high-risk actions to reduce abandonment across digital channels.",
     },
   ],
 } as const;
@@ -193,9 +223,11 @@ export default function Veri5Page() {
 
       <RoiEntry />
 
+      <HighlightStatement />
+
       <DefenceLayers />
 
-      <NumberedGrid {...DEFENCE} columns={3} footer={<AiPowered />} />
+      <NumberedGrid {...DEFENCE} columns={3} header={<RuleHeading />} footer={<AiPowered />} />
 
       <ProductShowcase figure="veri5" {...TRIANGLE} />
 
@@ -203,7 +235,7 @@ export default function Veri5Page() {
 
       <StatementBanner headline={"Render stolen data useless.\nEliminate friction. Build trust."} emphasis />
 
-      <NumberedGrid {...ADVANTAGE} columns={4} className="bg-canvas-2" />
+      <NumberedGrid {...ADVANTAGE} columns={3} className="bg-canvas-2" />
 
       <NumberedGrid {...PRIMITIVES} columns={6} />
 

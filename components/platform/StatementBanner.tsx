@@ -103,7 +103,7 @@ export default function StatementBanner({
             )}
 
             <h2
-              className={emphasis ? "mt-7 font-display leading-[0.98] tracking-[-0.05em]" : "mt-6 font-display type-head"}
+              className={`${eyebrow ? (emphasis ? "mt-7" : "mt-6") : ""} font-display ${emphasis ? "leading-[0.98] tracking-tighter" : "type-head"}`}
               style={emphasis ? { fontSize: "clamp(2.25rem, 5.6vw, 6rem)" } : undefined}
             >
               <SplitText text={headline} />

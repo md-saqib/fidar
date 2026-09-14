@@ -27,9 +27,11 @@ export default function NumberedGrid({
   items,
   columns = 3,
   highlight = false,
+  header,
   footer,
   className = "",
 }: {
+  header?: React.ReactNode;
   /** anything that closes the section under the cards */
   footer?: React.ReactNode;
   eyebrow: string;
@@ -50,6 +52,7 @@ export default function NumberedGrid({
   return (
     <section className={`relative overflow-hidden border-b border-line py-20 lg:py-28 ${className}`}>
       <Shell>
+        {header}
         <Reveal className="max-w-3xl">
           {highlight ? <Highlight>{eyebrow}</Highlight> : <Eyebrow>{eyebrow}</Eyebrow>}
           <h2 className="mt-5 max-w-2xl font-display type-head">

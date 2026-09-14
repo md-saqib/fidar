@@ -122,7 +122,7 @@ export function RollingValue({
 
 export default function ThreatStats({
   eyebrow = "The scale of the problem",
-  headline = "Fraud is not inevitable.\nIt’s a design failure.",
+  headline,
   stats = STATS,
 }: {
   eyebrow?: string;
@@ -152,11 +152,13 @@ export default function ThreatStats({
           <Eyebrow>{eyebrow}</Eyebrow>
         </Reveal>
 
-        <h2 className="mt-5 max-w-3xl font-display type-head">
-          <LineReveal text={headline} className="brand-text whitespace-pre-line" />
-        </h2>
+        {headline && (
+          <h2 className="mt-5 max-w-3xl font-display type-head">
+            <LineReveal text={headline} className="brand-text whitespace-pre-line" />
+          </h2>
+        )}
 
-        <dl className="mt-12 grid sm:grid-cols-3 lg:mt-16">
+        <dl className={`grid sm:grid-cols-3 ${headline ? "mt-12 lg:mt-16" : "mt-10 lg:mt-12"}`}>
           {stats.map((stat, i) => (
             <div
               key={stat.value}
@@ -191,7 +193,7 @@ export default function ThreatStats({
                   initial={reduced ? false : { opacity: 0, y: 14 }}
                   animate={play || reduced ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.8, delay: 0.62 + i * 0.12, ease: EASE }}
-                  className="mt-5 max-w-md text-sm leading-relaxed text-ink lg:text-[15px]"
+                  className="mt-5 max-w-md whitespace-pre-line text-sm leading-relaxed text-ink lg:text-[15px]"
                 >
                   {stat.caption}
                 </motion.p>
@@ -204,7 +206,7 @@ export default function ThreatStats({
                   transition={{ duration: 0.8, delay: 0.8 + i * 0.12, ease: EASE }}
                   className="mt-4 max-w-md font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-faint"
                 >
-                  Source · <span className="normal-case tracking-normal">{stat.source}</span>
+                  Source · <span className="whitespace-pre-line normal-case tracking-normal">{stat.source}</span>
                 </motion.dd>
               )}
             </div>

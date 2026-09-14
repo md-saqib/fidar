@@ -6,8 +6,8 @@ import BeatSequence from "@/components/platform/BeatSequence";
 import ProductHero from "@/components/platform/ProductHero";
 import ProductShowcase from "@/components/platform/ProductShowcase";
 import SceneStages from "@/components/platform/SceneStages";
-import StatBand from "@/components/platform/StatBand";
 import StatementBanner from "@/components/platform/StatementBanner";
+import ThreatStats from "@/components/veri5/ThreatStats";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -19,9 +19,14 @@ export const metadata = pageMetadata({
 });
 
 const STATS = [
-  { value: "109:1", caption: "Machine-to-human identity ratio.", ramp: 0,  },
-  { value: "1.3B", caption: "AI agents expected by 2028", ramp: 2 },
-  { value: "60 – 85%", caption: "Less token spend, with Optimize $670,000+ Average additional breach cost associated with Shadow AI.", ramp: 4 },
+  { value: "109:1", caption: "Machine-to-human identity ratio.", ramp: 0 },
+  { value: "1.3B", caption: "AI agents expected by 2028", ramp: 2, source: "Palo Alto Networks, \n2026 Identity Security Landscape" },
+  {
+    value: "60 – 85%",
+    caption: "Less token spend, with Optimize $670,000+ Average additional breach cost associated with Shadow AI.",
+    ramp: 4,
+    source: "IBM, 2025 Cost of a Data Breach Report",
+  },
 ] as const;
 
 const STACK = {
@@ -176,7 +181,7 @@ export default function Agenti5Page() {
         <AgentOrbit className="mx-auto w-full max-w-176" />
       </ProductHero>
 
-      <StatBand eyebrow="The AI workforce is here" stats={STATS} />
+      <ThreatStats eyebrow="The AI workforce is here" stats={STATS} />
 
       <BeatSequence {...STACK} />
 

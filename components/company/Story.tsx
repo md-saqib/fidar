@@ -18,7 +18,7 @@ const PROFILE = {
   nameLabel: "Our name",
   meaning: "Meaning “to trust”",
   purpose: "It reflects our purpose: to strengthen digital trust in a world where human, machine and AI identities are increasingly interconnected.",
-  closing: ["At Fidar, we protect more than identities —", "we protect the trust that powers the digital economy."],
+  closing: ["At Fidar, we protect more than identities —", "We protect the trust that powers the digital economy."],
 } as const;
 
 export default function Story() {
@@ -90,7 +90,7 @@ export default function Story() {
         </div>
 
         <Reveal mode="blur" className="mt-16 border-t border-line pt-10 lg:mt-24 lg:pt-14">
-          <p className="max-w-5xl font-display text-[clamp(1.4rem,2.8vw,2.25rem)] leading-[1.15] tracking-[-0.035em]">
+          <p className="max-w-6xl font-display text-[clamp(1.9rem,4.2vw,3.5rem)] leading-[1.1] tracking-[-0.035em]">
             <span className="block capitalize">{PROFILE.closing[0]}</span>
             <span className="block">
               <LineReveal text={PROFILE.closing[1]} delay={0.25} className="brand-text" />
