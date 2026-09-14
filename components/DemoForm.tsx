@@ -1,12 +1,12 @@
 "use client";
 
+import { CONTACT_EMAIL, submitDemo, type DemoRequest } from "@/lib/submitDemo";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
-import { CONTACT_EMAIL, submitDemo, type DemoRequest } from "@/lib/submitDemo";
 
 const INTERESTS = [
-  "Veri5 — High-Assurance Customer Authentication",
-  "Identi5 — Human Identity & Governance",
+  "Veri5 — Phishing-resistant customer Authentication",
+  "Identi5 — Enterprise Identity & Governance",
   "Gatei5 — Zero Trust Access",
   "Agenti5 — Agentic Identity & Governance",
   "The full trust fabric",
@@ -25,21 +25,10 @@ const EMPTY: DemoRequest = {
 
 const field =
   "w-full rounded-xl border border-line bg-canvas px-4 py-3 text-sm text-ink outline-none max-lg:text-base transition-[border-color,box-shadow] duration-300 placeholder:text-faint focus:border-human/50 focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--human)_12%,transparent)]";
-const label =
-  "block font-mono text-[10px] uppercase tracking-[0.18em] text-faint transition-colors duration-300 group-focus-within/f:text-human";
+const label = "block font-mono text-[10px] uppercase tracking-[0.18em] text-faint transition-colors duration-300 group-focus-within/f:text-human";
 
 /** A labelled field, with the focus colour shared by its label and its ring. */
-function Field({
-  id,
-  label: text,
-  children,
-  className = "",
-}: {
-  id: string;
-  label: string;
-  children: React.ReactNode;
-  className?: string;
-}) {
+function Field({ id, label: text, children, className = "" }: { id: string; label: string; children: React.ReactNode; className?: string }) {
   return (
     <div className={`group/f ${className}`}>
       <label className={label} htmlFor={id}>
@@ -57,14 +46,8 @@ export default function DemoForm() {
   const [error, setError] = useState<string | null>(null);
   const reduced = useReducedMotion();
 
-  const set =
-    (k: keyof DemoRequest) =>
-    (
-      e: React.ChangeEvent<
-        HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-      >,
-    ) =>
-      setData((d) => ({ ...d, [k]: e.target.value }));
+  const set = (k: keyof DemoRequest) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
+    setData((d) => ({ ...d, [k]: e.target.value }));
 
   const tracked = ["name", "email", "company", "role", "message"] as const;
   const filled = tracked.filter((k) => data[k].trim().length > 0).length;
@@ -108,13 +91,8 @@ export default function DemoForm() {
             transition={{ duration: 0.4, ease: EASE }}
             className="py-8 text-center"
           >
-            <span
-              aria-hidden
-              className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-verify"
-            >
-              {!reduced && (
-                <span className="absolute inset-0 animate-ping-soft rounded-full bg-verify/30" />
-              )}
+            <span aria-hidden className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-verify">
+              {!reduced && <span className="absolute inset-0 animate-ping-soft rounded-full bg-verify/30" />}
               <svg viewBox="0 0 12 12" className="relative h-5 w-5" fill="none">
                 <motion.path
                   d="M2 6.2 4.7 9 10 3.4"
@@ -128,12 +106,9 @@ export default function DemoForm() {
                 />
               </svg>
             </span>
-            <h2 className="mt-5 font-display text-xl font-bold tracking-[-0.025em]">
-              Request received
-            </h2>
+            <h2 className="mt-5 font-display text-xl font-bold tracking-[-0.025em]">Request received</h2>
             <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-mute">
-              We&apos;ll be in touch shortly to arrange your walkthrough. If you need us sooner,
-              email{" "}
+              We&apos;ll be in touch shortly to arrange your walkthrough. If you need us sooner, email{" "}
               <a href={`mailto:${CONTACT_EMAIL}`} className="text-human hover:underline">
                 {CONTACT_EMAIL}
               </a>
@@ -169,15 +144,7 @@ export default function DemoForm() {
                 className="pointer-events-none absolute h-0 w-0 opacity-0"
               />
               <Field id="name" label="Full name">
-                <input
-                  id="name"
-                  required
-                  autoComplete="name"
-                  value={data.name}
-                  onChange={set("name")}
-                  placeholder="Jane Doe"
-                  className={field}
-                />
+                <input id="name" required autoComplete="name" value={data.name} onChange={set("name")} placeholder="Jane Doe" className={field} />
               </Field>
               <Field id="email" label="Work email">
                 <input
@@ -217,12 +184,7 @@ export default function DemoForm() {
             </div>
 
             <Field id="interest" label="I'm interested in">
-              <select
-                id="interest"
-                value={data.interest}
-                onChange={set("interest")}
-                className={field}
-              >
+              <select id="interest" value={data.interest} onChange={set("interest")} className={field}>
                 {INTERESTS.map((i) => (
                   <option key={i} value={i}>
                     {i}
@@ -267,17 +229,11 @@ export default function DemoForm() {
                 aria-hidden
                 className="absolute inset-0 origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
                 style={{
-                  background:
-                    "linear-gradient(90deg, var(--human), var(--agent))",
+                  background: "linear-gradient(90deg, var(--human), var(--agent))",
                 }}
               />
-              <span className="relative z-10">
-                {state === "sending" ? "Sending…" : "Book a Demo"}
-              </span>
-              <span
-                aria-hidden
-                className="relative z-10 transition-transform duration-300 group-hover:translate-x-1"
-              >
+              <span className="relative z-10">{state === "sending" ? "Sending…" : "Book a Demo"}</span>
+              <span aria-hidden className="relative z-10 transition-transform duration-300 group-hover:translate-x-1">
                 →
               </span>
             </button>
