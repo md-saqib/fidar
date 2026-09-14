@@ -4,7 +4,7 @@ import { usePinnedMotion } from "@/lib/useMediaQuery";
 import useStageIndex from "@/lib/useStageIndex";
 import { motion, type MotionValue } from "motion/react";
 import { useEffect, useState } from "react";
-import Pinned from "../motion/Pinned";
+import Pinned, { useStageSeek } from "../motion/Pinned";
 import Reveal from "../motion/Reveal";
 import SplitText from "../motion/SplitText";
 import { Highlight, Shell } from "../ui";
@@ -13,7 +13,7 @@ import DefenceScene from "./DefenceScene";
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 const HEAD = {
-  title: "The Fidar Multi-Layered Defense Stack",
+  title: "Multi-Layered Defense Stack",
   headline: "Fraud is complex. \nYour defense must be stronger.",
   lead: "Fidar layers device intelligence, behavior, cryptography and AI to block threats everywhere.",
 };
@@ -56,6 +56,7 @@ export default function DefenceLayers() {
 
 function Stage({ progress }: { progress: MotionValue<number> }) {
   const active = useStageIndex(progress, LAYERS.length);
+  const seek = useStageSeek(LAYERS.length);
 
   return (
     <Shell className="grid h-full w-full items-center gap-10 py-[clamp(3.5rem,8svh,5.5rem)] lg:grid-cols-[1fr_minmax(0,0.82fr)] lg:gap-16">
@@ -103,11 +104,20 @@ function Stage({ progress }: { progress: MotionValue<number> }) {
 
           <ol className="mt-[clamp(1.5rem,4svh,2.75rem)] flex flex-wrap gap-x-3 gap-y-2">
             {LAYERS.map((layer, i) => (
-              <li
-                key={layer.title}
-                className="h-1 w-10 rounded-full transition-colors duration-500"
-                style={{ background: i <= active ? rampVar(i) : "var(--line-2)" }}
-              />
+              <li key={layer.title}>
+                <button
+                  type="button"
+                  aria-label={layer.title}
+                  aria-current={i === active ? "step" : undefined}
+                  onClick={() => seek(i)}
+                  className="group block cursor-pointer py-2"
+                >
+                  <span
+                    className="block h-1 w-10 rounded-full transition-[background,transform] duration-500 group-hover:scale-y-150"
+                    style={{ background: i <= active ? rampVar(i) : "var(--line-2)" }}
+                  />
+                </button>
+              </li>
             ))}
           </ol>
         </div>

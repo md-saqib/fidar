@@ -195,7 +195,7 @@ export default function Hero() {
                 transition={{ duration: 0.9, delay: 0.86, ease: EASE }}
                 className="mt-8 flex flex-wrap items-center gap-3"
               >
-                <Button href="/platform">Explore the Platform</Button>
+                <Button href="/platform">Explore the Platforms</Button>
                 <Button href={DEMO_HREF} variant="ghost">
                   Book a Demo
                 </Button>

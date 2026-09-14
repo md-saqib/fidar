@@ -6,7 +6,7 @@ import {
   useReducedMotion,
   type MotionValue,
 } from "motion/react";
-import Pinned from "../motion/Pinned";
+import Pinned, { useStageSeek } from "../motion/Pinned";
 import Reveal from "../motion/Reveal";
 import SplitText from "../motion/SplitText";
 import useStageIndex from "@/lib/useStageIndex";
@@ -73,6 +73,7 @@ function Body({
 }) {
   const index = useStageIndex(progress, stages.length);
   const active = pinned ? index : stages.length - 1;
+  const seek = useStageSeek(stages.length);
 
   return (
     <Shell className={pinned ? "" : "py-20 lg:py-28"}>
@@ -97,7 +98,7 @@ function Body({
                   className="relative border-t py-4 transition-colors duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] first:border-t-0 first:pt-0"
                   style={{ borderTopColor: ruled ? "var(--line)" : "transparent" }}
                 >
-                  <div className="flex items-baseline gap-4">
+                  <div className="group relative flex items-baseline gap-4">
                     <span
                       className="font-mono text-[11px] transition-colors duration-500"
                       style={{
@@ -111,10 +112,22 @@ function Body({
                       {stage.tag}
                     </span>
                     <h3
-                      className="font-display text-base font-bold tracking-[-0.02em] transition-colors duration-500 lg:text-lg"
-                      style={{ color: on ? "var(--ink)" : "var(--faint)" }}
+                      className={`font-display text-base font-bold tracking-[-0.02em] transition-colors duration-500 lg:text-lg ${
+                        on ? "text-ink" : "text-faint group-hover:text-ink"
+                      }`}
                     >
-                      {stage.title}
+                      {pinned ? (
+                        <button
+                          type="button"
+                          aria-current={on ? "step" : undefined}
+                          onClick={() => seek(i)}
+                          className="cursor-pointer text-left after:absolute after:-inset-y-2 after:inset-x-0 after:content-['']"
+                        >
+                          {stage.title}
+                        </button>
+                      ) : (
+                        stage.title
+                      )}
                     </h3>
                   </div>
 

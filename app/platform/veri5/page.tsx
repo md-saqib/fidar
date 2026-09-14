@@ -178,9 +178,9 @@ export default function Veri5Page() {
     <>
       <Veri5Hero />
 
-      <ThreatStats />
-
       <RoiEntry />
+
+      <ThreatStats />
 
       <DefenceLayers />
 

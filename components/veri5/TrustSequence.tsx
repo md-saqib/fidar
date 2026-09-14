@@ -3,7 +3,7 @@
 import { usePinnedMotion } from "@/lib/useMediaQuery";
 import useStageIndex from "@/lib/useStageIndex";
 import { motion, type MotionValue } from "motion/react";
-import Pinned from "../motion/Pinned";
+import Pinned, { useStageSeek } from "../motion/Pinned";
 import Reveal from "../motion/Reveal";
 import SplitText from "../motion/SplitText";
 import { Eyebrow, Shell } from "../ui";
@@ -32,6 +32,7 @@ export default function TrustSequence() {
 
 function Stage({ progress }: { progress: MotionValue<number> }) {
   const active = useStageIndex(progress, BEATS.length);
+  const seek = useStageSeek(BEATS.length);
   const last = BEATS.length - 1;
   const accent = rampVar(active);
 
@@ -46,23 +47,28 @@ function Stage({ progress }: { progress: MotionValue<number> }) {
 
         <ol className="mt-[clamp(1.5rem,4svh,2.5rem)] border-t border-line">
           {BEATS.map((b, i) => (
-            <li
-              key={b.label}
-              className="relative flex items-center gap-4 border-b border-line py-[clamp(0.45rem,1.2svh,0.7rem)] pl-4 font-mono text-[11px] uppercase tracking-[0.18em] transition-colors duration-500"
-              style={{ color: i === active ? "var(--ink)" : i < active ? "var(--mute)" : "var(--faint)" }}
-            >
-              <span
-                aria-hidden
-                className="absolute inset-y-1.5 left-0 w-[2px] rounded-full transition-opacity duration-500"
-                style={{ background: rampVar(i), opacity: i === active ? 1 : 0 }}
-              />
-              <span className="w-5 text-faint">{String(i + 1).padStart(2, "0")}</span>
-              <span className="flex-1">{b.label}</span>
-              <span
-                aria-hidden
-                className="h-1.5 w-1.5 rotate-45 transition-colors duration-500"
-                style={{ background: i <= active ? rampVar(i) : "var(--line-2)" }}
-              />
+            <li key={b.label} className="border-b border-line">
+              <button
+                type="button"
+                aria-current={i === active ? "step" : undefined}
+                onClick={() => seek(i)}
+                className={`relative flex w-full cursor-pointer items-center gap-4 py-[clamp(0.45rem,1.2svh,0.7rem)] pl-4 text-left font-mono text-[11px] uppercase tracking-[0.18em] transition-colors duration-500 ${
+                  i === active ? "text-ink" : i < active ? "text-mute hover:text-ink" : "text-faint hover:text-ink"
+                }`}
+              >
+                <span
+                  aria-hidden
+                  className="absolute inset-y-1.5 left-0 w-[2px] rounded-full transition-opacity duration-500"
+                  style={{ background: rampVar(i), opacity: i === active ? 1 : 0 }}
+                />
+                <span className="w-5 text-faint">{String(i + 1).padStart(2, "0")}</span>
+                <span className="flex-1">{b.label}</span>
+                <span
+                  aria-hidden
+                  className="h-1.5 w-1.5 rotate-45 transition-colors duration-500"
+                  style={{ background: i <= active ? rampVar(i) : "var(--line-2)" }}
+                />
+              </button>
             </li>
           ))}
         </ol>

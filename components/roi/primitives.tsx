@@ -139,7 +139,7 @@ export function Segmented<T extends string>({
             onClick={() => onChange(o.key)}
             className={`rounded-lg font-mono uppercase tracking-[0.14em] transition-colors duration-300 ${
               size === "sm" ? "px-2 py-1 text-[9px]" : "px-3 py-1.5 text-[10px]"
-            } ${on ? "bg-canvas-2 text-ink shadow-[0_1px_2px_rgba(13,11,26,0.12)]" : "text-faint hover:text-ink"}`}
+            } ${on ? "bg-canvas-2 text-ink shadow-[0_1px_2px_rgba(13,11,26,0.12)]" : "text-faint hover:bg-canvas-2/60 hover:text-(--brand-3)"}`}
           >
             {o.label}
           </button>

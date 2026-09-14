@@ -1,8 +1,11 @@
 "use client";
 
 import { motion, useScroll, type MotionValue } from "motion/react";
-import { useRef } from "react";
+import { createContext, useCallback, useContext, useRef, type RefObject } from "react";
+import { scrollToY } from "@/lib/lenis";
 import { usePinnedMotion } from "@/lib/useMediaQuery";
+
+const PinnedContext = createContext<RefObject<HTMLElement | null> | null>(null);
 
 export default function Pinned({
   children,
@@ -27,22 +30,39 @@ export default function Pinned({
   });
 
   return (
-    <section
-      ref={ref}
-      style={pinned ? { height: length } : undefined}
-      className={`relative ${className}`}
-    >
-      {/* the stage clips here, so callers never need overflow on the section */}
-      <div
-        className={
-          pinned
-            ? `sticky top-0 flex h-svh w-full items-center overflow-hidden ${stageClassName}`
-            : stageClassName
-        }
+    <PinnedContext.Provider value={ref}>
+      <section
+        ref={ref}
+        style={pinned ? { height: length } : undefined}
+        className={`relative ${className}`}
       >
-        {children(scrollYProgress)}
-      </div>
-    </section>
+        {/* the stage clips here, so callers never need overflow on the section */}
+        <div
+          className={
+            pinned
+              ? `sticky top-0 flex h-svh w-full items-center overflow-hidden ${stageClassName}`
+              : stageClassName
+          }
+        >
+          {children(scrollYProgress)}
+        </div>
+      </section>
+    </PinnedContext.Provider>
+  );
+}
+
+// scrolls the enclosing Pinned section to the middle of stage i, so clicks and scroll stay in sync
+export function useStageSeek(count: number) {
+  const ref = useContext(PinnedContext);
+  return useCallback(
+    (i: number) => {
+      const el = ref?.current;
+      if (!el) return;
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      const scrollable = el.offsetHeight - window.innerHeight;
+      scrollToY(top + ((i + 0.5) / count) * scrollable);
+    },
+    [ref, count],
   );
 }
 

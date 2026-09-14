@@ -4,7 +4,7 @@ import { usePinnedMotion } from "@/lib/useMediaQuery";
 import useStageIndex from "@/lib/useStageIndex";
 import { motion, type MotionValue } from "motion/react";
 import { useEffect, useState } from "react";
-import Pinned from "../motion/Pinned";
+import Pinned, { useStageSeek } from "../motion/Pinned";
 import Reveal from "../motion/Reveal";
 import SplitText from "../motion/SplitText";
 import { Eyebrow, Shell } from "../ui";
@@ -34,6 +34,7 @@ export default function SceneStages(props: Props) {
 
 function Stage({ progress, eyebrow, headline, lead, stages }: Props & { progress: MotionValue<number> }) {
   const active = useStageIndex(progress, stages.length);
+  const seek = useStageSeek(stages.length);
 
   return (
     <Shell className="grid h-full w-full items-center gap-10 py-[clamp(3.5rem,8svh,5.5rem)] lg:grid-cols-[1fr_minmax(0,0.82fr)] lg:gap-16">
@@ -78,11 +79,20 @@ function Stage({ progress, eyebrow, headline, lead, stages }: Props & { progress
 
           <ol className="mt-[clamp(1.5rem,4svh,2.75rem)] flex flex-wrap gap-x-3 gap-y-2">
             {stages.map((stage, i) => (
-              <li
-                key={stage.title}
-                className="h-1 w-10 rounded-full transition-colors duration-500"
-                style={{ background: i <= active ? rampVar(i) : "var(--line-2)" }}
-              />
+              <li key={stage.title}>
+                <button
+                  type="button"
+                  aria-label={stage.title}
+                  aria-current={i === active ? "step" : undefined}
+                  onClick={() => seek(i)}
+                  className="group block cursor-pointer py-2"
+                >
+                  <span
+                    className="block h-1 w-10 rounded-full transition-[background,transform] duration-500 group-hover:scale-y-150"
+                    style={{ background: i <= active ? rampVar(i) : "var(--line-2)" }}
+                  />
+                </button>
+              </li>
             ))}
           </ol>
         </div>
