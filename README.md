@@ -23,8 +23,9 @@ Nothing is required; the site builds with all of it unset. See
 - `NEXT_PUBLIC_SITE_URL` — absolute origin for canonicals and share cards.
   Defaults to `https://fidar.ai`. Worth setting on Vercel Preview so previews
   point at themselves.
-- `NEXT_PUBLIC_FORM_ENDPOINT` — where the demo form posts. Unset, it falls back
-  to a prefilled mailto rather than dropping the enquiry.
+- `RESEND_API_KEY` — from https://resend.com/api-keys. Required for the demo form to send.
+- `RESEND_FROM` — an address on a domain verified in Resend.
+- `DEMO_INBOX` — where demo requests land. Defaults to `connect@fidar.ai`.
 
 ## Content
 
@@ -152,7 +153,8 @@ raster source. Set `CHROME_PATH` if Chrome lives somewhere unusual.
 
 ## Demo form
 
-The site is static, so there is no server to post to. [lib/submitDemo.ts](lib/submitDemo.ts) is a
-swappable adapter: set `NEXT_PUBLIC_FORM_ENDPOINT` to a Formspree or Web3Forms endpoint and
-submissions go there. **No endpoint is configured yet** — until one is, the form composes a
-prefilled mail to `connect@fidar.ai` so nothing typed is lost.
+Sent through Resend, the same way as agenti5: [lib/submitDemo.ts](lib/submitDemo.ts) posts to
+[app/api/demo/route.ts](app/api/demo/route.ts), and both validate against
+[lib/forms/demo-request.ts](lib/forms/demo-request.ts). A hidden honeypot field drops bot
+submissions. On a static host with no API route (the GitHub Pages build strips `app/api`), the
+form falls back to a prefilled mail to `connect@fidar.ai` so nothing typed is lost.

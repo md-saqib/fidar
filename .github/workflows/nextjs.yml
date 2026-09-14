@@ -58,6 +58,9 @@ jobs:
             ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json', '**/yarn.lock') }}-
       - name: Install dependencies
         run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}
+      # a static export cannot hold API routes; the demo form falls back to mailto there
+      - name: Drop server-only routes for the static export
+        run: rm -rf app/api
       - name: Build with Next.js
         run: ${{ steps.detect-package-manager.outputs.runner }} next build
       # basePath never reaches raw /public paths like <img src="/fidar.png">, so prefix them in the export

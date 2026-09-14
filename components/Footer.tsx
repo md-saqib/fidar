@@ -71,7 +71,7 @@ export default function Footer() {
         <div className="mt-20 border-y border-line py-5">
           <Marquee baseVelocity={2} className="font-mono text-[11px] uppercase tracking-[0.28em] text-faint">
             {OFFICES.map((o) => (
-              <span key={o.city} className="flex items-center gap-[3vw]">
+              <span key={o.city} className="flex items-center gap-[3vw] max-lg:gap-6 max-lg:whitespace-nowrap">
                 {o.city}
                 <span
                   aria-hidden

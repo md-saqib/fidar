@@ -12,7 +12,7 @@ const ALL_OPTIONS = MODES.map((k) => ({
 
 const fieldLabel = "font-mono text-[10px] uppercase tracking-[0.18em] text-mute";
 const box =
-  "w-full rounded-xl border border-line bg-canvas px-3.5 py-3 text-sm text-ink outline-none transition-colors hover:border-line-2 focus:border-(--brand-3)";
+  "w-full rounded-xl border border-line bg-canvas px-3.5 py-3 text-sm text-ink outline-none transition-colors max-lg:text-base hover:border-line-2 focus:border-(--brand-3)";
 
 export default function Inputs({ roi }: { roi: RoiModel }) {
   const { model, result, actions } = roi;

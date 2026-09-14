@@ -295,7 +295,7 @@ export function ClientDialog({
               placeholder="e.g. Meridian Bank"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="mt-2 w-full rounded-xl border border-line bg-canvas px-3.5 py-3 text-sm outline-none focus:border-(--brand-3)"
+              className="mt-2 w-full rounded-xl border border-line bg-canvas px-3.5 py-3 text-sm outline-none focus:border-(--brand-3) max-lg:text-base"
             />
 
             <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.18em] text-mute">Organisation logo</p>

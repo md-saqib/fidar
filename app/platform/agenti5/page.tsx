@@ -22,8 +22,8 @@ const STATS = [
   { value: "109:1", caption: "Machine-to-human identity ratio.", ramp: 0 },
   { value: "1.3B", caption: "AI agents expected by 2028", ramp: 2, source: "Palo Alto Networks, \n2026 Identity Security Landscape" },
   {
-    value: "60 – 85%",
-    caption: "Less token spend, with Optimize $670,000+ Average additional breach cost associated with Shadow AI.",
+    value: "$670,000+",
+    caption: "Average additional breach cost associated with Shadow AI.",
     ramp: 4,
     source: "IBM, 2025 Cost of a Data Breach Report",
   },

@@ -24,7 +24,7 @@ const EMPTY: DemoRequest = {
 };
 
 const field =
-  "w-full rounded-xl border border-line bg-canvas px-4 py-3 text-sm text-ink outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-faint focus:border-human/50 focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--human)_12%,transparent)]";
+  "w-full rounded-xl border border-line bg-canvas px-4 py-3 text-sm text-ink outline-none max-lg:text-base transition-[border-color,box-shadow] duration-300 placeholder:text-faint focus:border-human/50 focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--human)_12%,transparent)]";
 const label =
   "block font-mono text-[10px] uppercase tracking-[0.18em] text-faint transition-colors duration-300 group-focus-within/f:text-human";
 
@@ -52,6 +52,7 @@ function Field({
 
 export default function DemoForm() {
   const [data, setData] = useState<DemoRequest>(EMPTY);
+  const [honeypot, setHoneypot] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState<string | null>(null);
   const reduced = useReducedMotion();
@@ -74,7 +75,7 @@ export default function DemoForm() {
     setError(null);
     setState("sending");
 
-    const res = await submitDemo(data);
+    const res = await submitDemo(data, honeypot);
     if (res.ok) {
       setState("sent");
       setData(EMPTY);
@@ -156,6 +157,17 @@ export default function DemoForm() {
             className="space-y-5"
           >
             <div className="grid gap-5 sm:grid-cols-2">
+              {/* bots fill this in; people never see it. Absolute, so it takes no grid cell and no spacing */}
+              <input
+                type="text"
+                name="website"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden
+                className="pointer-events-none absolute h-0 w-0 opacity-0"
+              />
               <Field id="name" label="Full name">
                 <input
                   id="name"

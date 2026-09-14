@@ -29,7 +29,13 @@ export default function SplitText({
   const renderLines = (renderWord: (w: string) => React.ReactNode) =>
     lines.map((words, li) => (
       <Fragment key={li}>
-        {li > 0 && <br />}
+        {/* forced breaks orphan single words on narrow phones, so there they fall back to normal wrapping */}
+        {li > 0 && (
+          <>
+            {" "}
+            <br className="max-sm:hidden" />
+          </>
+        )}
         {words.map((w, i) => (
           <Fragment key={i}>
             {renderWord(w)}

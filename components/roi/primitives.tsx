@@ -108,7 +108,7 @@ export function RateInput({
           setDraft(e.target.value);
           onChange(parseFloat(e.target.value));
         }}
-        className="w-full min-w-0 bg-transparent py-2 font-mono text-sm tabular-nums text-ink outline-none disabled:cursor-not-allowed"
+        className="w-full min-w-0 bg-transparent py-2 font-mono text-sm tabular-nums text-ink outline-none max-lg:text-base disabled:cursor-not-allowed"
       />
     </label>
   );

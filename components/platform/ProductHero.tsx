@@ -47,7 +47,7 @@ export default function ProductHero({
       />
 
       <Shell className="relative">
-        <div className="grid items-center gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14">
+        <div className="grid items-center gap-10 max-lg:grid-cols-1 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14">
           <div>
             <Breadcrumb
               items={[

@@ -62,7 +62,7 @@ export default function PageHero({
       />
 
       <Shell className="relative w-full">
-        <div className={`grid items-center gap-14 ${visual ? "lg:grid-cols-[1.02fr_0.98fr] lg:gap-16" : ""}`}>
+        <div className={`grid items-center gap-14 max-lg:grid-cols-1 ${visual ? "lg:grid-cols-[1.02fr_0.98fr] lg:gap-16" : ""}`}>
           <div>
             <Breadcrumb items={breadcrumb} />
 
