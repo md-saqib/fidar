@@ -26,7 +26,7 @@ export default function HighlightStatement({
       <Shell className="pb-4 pt-20 lg:pt-28">
         <h2
           ref={ref}
-          className="mx-auto max-w-5xl text-center font-display font-extrabold leading-[1.08] tracking-tighter"
+          className="mx-auto max-w-5xl text-center font-display font-medium leading-[1.08] tracking-tighter"
           style={{ fontSize: "clamp(2.25rem, 5.4vw, 5.25rem)" }}
         >
           <motion.span
