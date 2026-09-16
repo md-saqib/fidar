@@ -175,7 +175,7 @@ export default function Agenti5Page() {
         eyebrow="The Agentic Trust Center"
         line="Trust every AI agent. Verify every AI action."
         body="As AI agents become autonomous workers, Agenti5 ensures every identity is verified, every action is governed and every decision is accountable. Because AI without trust is just automation without control."
-        secondary={{ label: "See the platform", href: "/platform" }}
+        secondary={{ label: "Book a POC", href: "https://apply.poc.fidar.ai", target: "_blank" }}
         site="https://agenti5.ai/"
       >
         <AgentOrbit className="mx-auto w-full max-w-176" />

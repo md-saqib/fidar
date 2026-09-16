@@ -23,7 +23,7 @@ export default function ProductHero({
   eyebrow: string;
   line: string;
   body: string;
-  secondary: { label: string; href: string };
+  secondary: { label: string; href: string; target: string };
   /** the product's own website, opened in a new tab */
   site?: string;
   children: React.ReactNode;
@@ -87,7 +87,7 @@ export default function ProductHero({
             <Reveal delay={620} className="mt-8">
               <div className="flex flex-wrap items-center gap-3">
                 <Button href={DEMO_HREF}>Book a Demo</Button>
-                <Button href={secondary.href} variant="ghost">
+                <Button href={secondary.href} variant="ghost" target={secondary.target}>
                   {secondary.label}
                 </Button>
               </div>
