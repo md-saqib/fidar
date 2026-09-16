@@ -335,7 +335,7 @@ export default function Nav() {
         </nav>
       </motion.header>
 
-      {/* ---- the menu: one screen, never scrolls ---- */}
+      {/* ---- the menu: one screen on desktop, scrolls below the bar on mobile ---- */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -364,8 +364,8 @@ export default function Nav() {
               }}
             />
 
-            <div className="relative mx-auto flex h-full max-w-[88rem] flex-col px-6 pt-[72px] lg:px-10">
-              <div className="grid min-h-0 flex-1 items-center gap-6 py-6 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16 lg:py-8">
+            <div data-lenis-prevent className="relative mx-auto flex h-full max-w-[88rem] flex-col px-6 pt-[72px] lg:px-10 max-lg:mt-[72px] max-lg:h-[calc(100%-72px)] max-lg:overflow-y-auto max-lg:overscroll-contain max-lg:pt-0">
+              <div className="grid min-h-0 flex-1 items-center gap-6 py-6 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16 lg:py-8 max-lg:flex-auto max-lg:shrink-0">
                 {/* ---------- routes ---------- */}
                 <ul className="flex flex-col">
                   {groups.map((group, i) => {
