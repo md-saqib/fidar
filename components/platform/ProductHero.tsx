@@ -23,7 +23,7 @@ export default function ProductHero({
   eyebrow: string;
   line: string;
   body: string;
-  secondary: { label: string; href: string; target: string };
+  secondary: { label: string; href: string; target?: string };
   /** the product's own website, opened in a new tab */
   site?: string;
   children: React.ReactNode;
