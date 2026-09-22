@@ -62,15 +62,9 @@ export function resetToBenchmark(s: ModelState): ModelState {
   return setAllModes({ ...s, dataMode: "benchmark", customers: DEFAULTS.customers, enrollment: DEFAULTS.enrollment, fee: DEFAULTS.fee, customValues }, "avg");
 }
 
+// drivers start at the low end, not $0, so exposure isn't zero once customers are typed in
 export function resetToCompany(s: ModelState): ModelState {
-  const belowValues: Record<string, number> = {};
-  const customValues: Record<string, number> = {};
-  for (const key of CAT_KEYS) {
-    for (const item of costItems[key].items) {
-      if (key === "other") customValues[item.id] = 0;
-      else belowValues[item.id] = 0;
-    }
-  }
-  const categoryMode = Object.fromEntries(Object.keys(s.categoryMode).map((k) => [k, null]));
-  return { ...s, dataMode: "company", customers: "", enrollment: ENROL_MIN, fee: "", belowValues, customValues, allMode: null, categoryMode };
+  const customValues = { ...s.customValues };
+  for (const item of costItems.other.items) customValues[item.id] = 0;
+  return setAllModes({ ...s, dataMode: "company", customers: "", enrollment: ENROL_MIN, fee: "", customValues }, "min");
 }
