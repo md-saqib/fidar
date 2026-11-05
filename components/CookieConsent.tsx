@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   CONSENT,
@@ -54,7 +53,6 @@ const NONE: Choices = { analytics: false, experience: false };
 
 const BTN =
   "inline-flex items-center justify-center rounded-xl border border-line-2 px-4 py-2.5 text-sm font-medium text-ink transition-colors duration-300 hover:border-ink/50 hover:bg-panel-2";
-const LINK = "text-ink underline decoration-line-2 underline-offset-4 transition-colors hover:decoration-ink";
 
 export default function CookieConsent() {
   const lifted = useCurtainLifted();
@@ -113,10 +111,7 @@ export default function CookieConsent() {
           </h2>
           <p className="mt-3 text-[13px] leading-relaxed text-mute">
             With your consent, we use Google Analytics and Microsoft Clarity (including session recordings) to
-            improve this site. Both stay off unless you allow them.{" "}
-            <Link href={CONSENT.policyUrl} className={LINK}>
-              Cookie Policy
-            </Link>
+            improve this site. Both stay off unless you allow them.
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <button type="button" onClick={() => decide(NONE)} className={`${BTN} max-sm:flex-1`}>
@@ -218,15 +213,7 @@ function Panel({ onDecide, onClose }: { onDecide: (c: Choices) => void; onClose:
           </div>
           <p id="fc-p-desc" className="mt-3 text-[13px] leading-relaxed text-mute">
             Choose which optional technologies we may use. Optional categories are off unless you turn them on. Your
-            choices apply to this browser and device. See our{" "}
-            <Link href={CONSENT.policyUrl} className={LINK}>
-              Cookie Policy
-            </Link>{" "}
-            and{" "}
-            <Link href={CONSENT.privacyUrl} className={LINK}>
-              Privacy Policy
-            </Link>
-            . We do not sell or share your personal information.
+            choices apply to this browser and device. We do not sell or share your personal information.
           </p>
           {gpc && (
             <p role="status" className="mt-4 rounded-xl border border-line bg-panel-2 px-4 py-3 text-[13px] leading-relaxed text-ink">

@@ -1,8 +1,6 @@
 // Ported from the client's fidar-cookie-policy.js v1.1 (Cookie Policy dated 4 November 2026).
 export const CONSENT = {
   policyVersion: "2026-11-04",
-  policyUrl: "/cookie-policy/",
-  privacyUrl: "/privacy-policy/",
   cookieName: "fidar_consent",
   cookieDays: 180,
   cookieDomain: "",
