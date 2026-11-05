@@ -63,7 +63,7 @@ export const DEMO_HREF = "/book-a-demo";
 
 /** `tz` is an IANA zone, used to show each office's local time on /company. */
 export const OFFICES = [
-  { city: "Abu Dhabi", region: "Headquarters · UAE", tz: "Asia/Dubai", address: "Al Khatem Tower, ADGM Square" },
+  { city: "Abu Dhabi", region: "Headquarters · UAE", tz: "Asia/Dubai", address: "WeWork Hub71, 16th Floor, ADGM Square, Abu Dhabi, UAE" },
   { city: "Stockholm", region: "Sweden", tz: "Europe/Stockholm" },
   { city: "Toronto", region: "Canada", tz: "America/Toronto" },
   { city: "Bangalore", region: "India", tz: "Asia/Kolkata" },

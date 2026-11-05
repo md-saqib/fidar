@@ -84,9 +84,18 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col gap-5 py-8 sm:flex-row sm:items-center sm:justify-between">
-          <span className="font-mono text-[11px] text-faint">
-            © {new Date().getFullYear()} Fidar Limited. All rights reserved.
-          </span>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <span className="font-mono text-[11px] text-faint">
+              © {new Date().getFullYear()} Fidar Limited. All rights reserved.
+            </span>
+            <button
+              type="button"
+              data-cookie-settings
+              className="font-mono text-[11px] text-faint transition-colors hover:text-ink"
+            >
+              Cookie settings
+            </button>
+          </div>
           <div className="flex gap-7">
             {SOCIALS.map((s) => (
               <a
