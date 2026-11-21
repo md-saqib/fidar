@@ -17,7 +17,9 @@ export type PageKey =
   | "veri5"
   | "identi5"
   | "gatei5"
-  | "agenti5";
+  | "agenti5"
+  | "vaulti5-privacy"
+  | "vaulti5-extension-policy";
 
 const OG_KEYS = new Set<string>(["home", "platform", "solutions", "why-fidar", "trust-center", "company", "book-a-demo"]);
 

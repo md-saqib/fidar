@@ -15,6 +15,8 @@ const ROUTES = [
   "/trust-center/",
   "/company/",
   "/book-a-demo/",
+  "/vaulti5/privacy-policy/",
+  "/vaulti5/extension-policy/",
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
