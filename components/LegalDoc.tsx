@@ -26,7 +26,7 @@ function Index({ contents }: { contents: Contents }) {
             href={`#${c.id}`}
             className="-ml-px flex gap-3 border-l border-transparent py-1.5 pl-4 text-sm capitalize text-mute transition-colors hover:border-ink hover:text-ink"
           >
-            <span className="pt-[3px] font-mono text-[10px] tabular-nums text-faint">{pad(i)}</span>
+            <span className="pt-0.75 font-mono text-[10px] tabular-nums text-faint">{pad(i)}</span>
             <span>{c.title}</span>
           </a>
         </li>
@@ -84,13 +84,8 @@ export function Section({ id, n, title, children }: { id: string; n: string; tit
   );
 }
 
-export function H3({ children, note }: { children: React.ReactNode; note?: string }) {
-  return (
-    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 pt-5">
-      <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-ink lg:text-xl">{children}</h3>
-      {note && <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-faint">{note}</span>}
-    </div>
-  );
+export function H3({ children }: { children: React.ReactNode }) {
+  return <h3 className="pt-5 font-display text-lg font-semibold tracking-[-0.02em] text-ink lg:text-xl">{children}</h3>;
 }
 
 export function P({ children }: { children: React.ReactNode }) {
@@ -111,29 +106,6 @@ export function Li({ children }: { children: React.ReactNode }) {
       <span aria-hidden className="absolute left-0.5 top-[0.7em] h-1.5 w-1.5 rounded-full" style={DOT} />
       {children}
     </li>
-  );
-}
-
-export function Steps({ children }: { children: React.ReactNode }) {
-  return <ol className={`space-y-4 ${BODY}`}>{children}</ol>;
-}
-
-export function Step({ n, children }: { n: string; children: React.ReactNode }) {
-  return (
-    <li className="relative pl-10">
-      <span aria-hidden className="absolute left-0 top-[0.35em] font-mono text-[11px] tabular-nums text-faint">
-        {n}
-      </span>
-      {children}
-    </li>
-  );
-}
-
-export function Code({ children }: { children: React.ReactNode }) {
-  return (
-    <code className="rounded-md border border-line bg-panel px-1.5 py-0.5 font-mono text-[0.84em] text-ink [overflow-wrap:anywhere]">
-      {children}
-    </code>
   );
 }
 
@@ -180,20 +152,11 @@ export function Quote({ children }: { children: React.ReactNode }) {
     <blockquote className="relative rounded-2xl border border-line bg-canvas-2 py-5 pl-7 pr-6 text-base leading-[1.7] text-ink lg:text-lg">
       <span
         aria-hidden
-        className="absolute inset-y-5 left-0 w-[3px] rounded-full"
+        className="absolute inset-y-5 left-0 w-0.75 rounded-full"
         style={{ background: "linear-gradient(180deg, var(--human), var(--agent))" }}
       />
       {children}
     </blockquote>
-  );
-}
-
-export function Pre({ label, children }: { label: string; children: string }) {
-  return (
-    <figure className="overflow-hidden rounded-2xl border border-line bg-canvas-2">
-      <figcaption className="border-b border-line px-5 py-3 font-mono text-[10px] uppercase tracking-[0.2em] text-faint">{label}</figcaption>
-      <pre className="whitespace-pre-wrap px-5 py-5 font-mono text-[13px] leading-[1.75] text-ink [overflow-wrap:anywhere]">{children}</pre>
-    </figure>
   );
 }
 
