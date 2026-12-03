@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import CookieConsent from "@/components/CookieConsent";
 import Footer from "@/components/Footer";
 import Grain from "@/components/motion/Grain";
@@ -9,16 +9,17 @@ import { DEFAULT_THEME, THEME_COLOR, THEME_KEY } from "@/lib/theme";
 import Providers from "./providers";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+// self-hosted Google Fonts latin subsets so builds don't depend on fonts.googleapis.com
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
+  weight: "400 800",
   variable: "--font-inter",
   display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const jetbrains = localFont({
+  src: "./fonts/jetbrains-mono-latin.woff2",
+  weight: "400 700",
   variable: "--font-jetbrains",
   display: "swap",
 });
