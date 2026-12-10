@@ -19,7 +19,7 @@ export const metadata = pageMetadata({
   path: "/platform/",
   title: "Platform",
   description:
-    "One cryptographic core, four security planes. Veri5 authenticates customers, Identi5 governs workforce identity, Gatei5 enforces Zero Trust access and Agenti5 governs AI agents — all on the same algorithm-agile fabric.",
+    "One cryptographic core, four security planes. Veri5 authenticates customers, Identi5 governs workforce identity, Quanti5 enforces Zero Trust access and quantum-safe cryptography, and Agenti5 governs AI agents — all on the same algorithm-agile fabric.",
 });
 
 export default function PlatformPage() {

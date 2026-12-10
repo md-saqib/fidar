@@ -459,7 +459,7 @@ function Gatei5Figure({ active, reduced }: { active: number; reduced?: boolean |
         />
       ))}
 
-      {/* ---- the gate ---- */}
+      {/* the gate */}
       <motion.g
         initial={false}
         animate={reduced ? { scale: 1 } : { scale: active >= 0 ? 1 : 0.92 }}
@@ -526,6 +526,208 @@ function Gatei5Figure({ active, reduced }: { active: number; reduced?: boolean |
         fill={denied ? "var(--danger)" : "var(--verify)"}
       >
         {denied ? "POSTURE FAILED · SESSION DENIED" : "IDENTITY · DEVICE · POLICY · OK"}
+      </motion.text>
+    </Frame>
+  );
+}
+
+const Q_TOP = [
+  { x: 76, label: "USER + DEVICE" },
+  { x: 200, label: "VENDOR" },
+  { x: 324, label: "CONTRACTOR" },
+];
+const Q_BOTTOM = [
+  { x: 76, label: "SAAS" },
+  { x: 200, label: "LEGACY" },
+  { x: 324, label: "OT · RDP · SSH" },
+];
+const Q_HEX = Array.from({ length: 6 }, (_, k) => {
+  const a = Math.PI / 6 + (k * Math.PI) / 3;
+  return `${200 + Math.cos(a) * 40},${200 + Math.sin(a) * 40}`;
+}).join(" ");
+const Q_VERDICT = ["ONE DOOR · EVERY BACKEND HIDDEN", "VENDOR · TIME-BOUND · NO VPN", "HYBRID ML-KEM · APP UNCHANGED"];
+
+// lattice beads ride a leg once its connection is quantum-safe
+function Beads({ d, on, reduced }: { d: string; on: boolean; reduced?: boolean | null }) {
+  return (
+    <motion.path
+      d={d}
+      fill="none"
+      stroke="var(--brand)"
+      strokeWidth="3.2"
+      strokeLinecap="round"
+      strokeDasharray="0.1 8"
+      initial={false}
+      animate={{ opacity: on ? 1 : 0, strokeDashoffset: reduced ? 0 : [0, -8.1] }}
+      transition={{
+        opacity: { duration: 0.5, delay: on ? 0.55 : 0 },
+        strokeDashoffset: { duration: 0.85, repeat: Infinity, ease: "linear" },
+      }}
+    />
+  );
+}
+
+// stages follow the legacy cards: gateway, vendors, crypto
+function Quanti5Figure({ active, reduced }: { active: number; reduced?: boolean | null }) {
+  const id = "fig-quanti5";
+  const stage = Math.max(0, Math.min(2, active));
+  const vendor = active >= 1;
+  const safe = active >= 2;
+  return (
+    <Frame id={id}>
+      <defs>
+        <pattern id={`${id}-lattice`} width="12" height="20.785" patternUnits="userSpaceOnUse">
+          {[
+            [0, 0],
+            [12, 0],
+            [6, 10.392],
+            [0, 20.785],
+            [12, 20.785],
+          ].map(([x, y]) => (
+            <circle key={`${x}-${y}`} cx={x} cy={y} r="1.15" fill="var(--brand)" />
+          ))}
+        </pattern>
+      </defs>
+
+      <Halo cx={200} cy={200} r={118} id={id} />
+
+      {/* the network boundary: one lattice wall, one door through it */}
+      <rect x="24" y="178" width="134" height="44" rx="10" fill={`url(#${id}-lattice)`} opacity="0.45" />
+      <rect x="242" y="178" width="134" height="44" rx="10" fill={`url(#${id}-lattice)`} opacity="0.45" />
+      <text x="28" y="170" className="font-mono" fontSize="7" letterSpacing="1.2" fill="var(--faint)">
+        LATTICE · ML-KEM-768
+      </text>
+
+      {Q_TOP.map((t, i) => (
+        <Wire
+          key={t.label}
+          id={id}
+          reduced={reduced}
+          on={i === 0 ? active >= 0 : i === 1 ? vendor : false}
+          d={`M${t.x} 78 C${t.x} 128, 200 120, 200 158`}
+        />
+      ))}
+
+      {/* an unverified contractor reaches the door and finds nothing behind it */}
+      <motion.path
+        d="M324 78 C324 128, 200 120, 200 158"
+        fill="none"
+        stroke="var(--danger)"
+        strokeWidth="1.6"
+        strokeDasharray="4 5"
+        strokeLinecap="round"
+        initial={false}
+        animate={reduced ? { pathLength: 0.68, opacity: 1 } : { pathLength: active >= 0 ? 0.68 : 0, opacity: active >= 0 ? 1 : 0 }}
+        transition={{ duration: 0.8, delay: 0.4, ease: EASE }}
+      />
+      <motion.g initial={false} animate={{ opacity: active >= 0 ? 1 : 0, scale: active >= 0 ? 1 : 0.6 }} transition={{ duration: 0.4, delay: 1.1, ease: EASE }} style={{ transformOrigin: "233px 131px" }}>
+        <circle cx="233" cy="131" r="9" fill="var(--danger)" opacity="0.14" />
+        <path d="M229 127 L237 135 M237 127 L229 135" stroke="var(--danger)" strokeWidth="1.6" strokeLinecap="round" />
+      </motion.g>
+
+      {Q_BOTTOM.map((b, i) => {
+        const d = `M200 242 C200 282, ${b.x} 276, ${b.x} 322`;
+        return (
+          <g key={b.label}>
+            <Wire id={id} reduced={reduced} on={active >= i} delay={0.25} d={d} />
+            <Beads d={d} on={safe} reduced={reduced} />
+          </g>
+        );
+      })}
+
+      {Q_TOP.map((t, i) => (
+        <Chip key={t.label} x={t.x} y={62} label={t.label} on={i === 0 ? active >= 0 : i === 1 ? vendor : false} reduced={reduced} w={104} />
+      ))}
+      {Q_BOTTOM.map((b, i) => (
+        <Chip
+          key={b.label}
+          x={b.x}
+          y={338}
+          label={b.label}
+          sub={active < i ? "HIDDEN" : safe ? "HYBRID ML-KEM" : i === 0 ? "BROKERED" : "RSA BEHIND"}
+          on={active >= i}
+          reduced={reduced}
+          w={104}
+        />
+      ))}
+
+      {/* the vendor's grant runs down while it is open */}
+      <motion.g initial={false} animate={{ opacity: vendor ? 1 : 0 }} transition={{ duration: 0.4, ease: EASE }}>
+        <circle cx="200" cy="28" r="8" fill="none" stroke="var(--line-2)" strokeWidth="1.4" />
+        <motion.circle
+          cx="200"
+          cy="28"
+          r="8"
+          fill="none"
+          stroke="var(--brand)"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          transform="rotate(-90 200 28)"
+          initial={false}
+          animate={reduced ? { pathLength: 0.6 } : { pathLength: vendor ? [1, 0.05] : 1 }}
+          transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
+        />
+        <text x="214" y="31" className="font-mono" fontSize="7" letterSpacing="1" fill="var(--faint)">
+          4H GRANT
+        </text>
+      </motion.g>
+
+      {/* identity, posture and context, weighed around the door */}
+      {Array.from({ length: 7 }, (_, k) => {
+        const a = -Math.PI / 2 + (k * 2 * Math.PI) / 7;
+        return (
+          <motion.circle
+            key={k}
+            cx={200 + Math.cos(a) * 62}
+            cy={200 + Math.sin(a) * 62}
+            r="3"
+            fill="var(--brand)"
+            initial={false}
+            animate={{ opacity: active >= 0 ? 1 : 0.15, scale: active >= 0 ? 1 : 0.6 }}
+            transition={{ duration: 0.45, delay: active >= 0 ? k * 0.06 : 0, ease: EASE }}
+            style={{ transformOrigin: `${200 + Math.cos(a) * 62}px ${200 + Math.sin(a) * 62}px` }}
+          />
+        );
+      })}
+
+      {/* the door: a lattice hexagon with its key ring turning */}
+      <motion.g
+        initial={false}
+        animate={reduced ? { scale: 1 } : { scale: active >= 0 ? 1 : 0.92 }}
+        transition={{ duration: 0.6, ease: EASE }}
+        style={{ transformOrigin: "200px 200px" }}
+      >
+        <polygon points={Q_HEX} fill={`url(#${id}-ramp)`} opacity="0.92" />
+        <polygon points={Q_HEX} fill={`url(#${id}-lattice)`} opacity="0.5" />
+        <text x="200" y="203" textAnchor="middle" className="font-mono" fontSize="8.5" letterSpacing="1.2" fill="#fff">
+          QUANTI5
+        </text>
+        <motion.g
+          animate={reduced ? undefined : { rotate: 360 }}
+          transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
+          style={{ transformOrigin: "200px 200px" }}
+        >
+          {Array.from({ length: 12 }, (_, k) => {
+            const a = (k * Math.PI) / 6;
+            return <circle key={k} cx={200 + Math.cos(a) * 49} cy={200 + Math.sin(a) * 49} r="1.6" fill="var(--brand)" opacity="0.7" />;
+          })}
+        </motion.g>
+      </motion.g>
+
+      <motion.text
+        key={stage}
+        x="200"
+        y="386"
+        textAnchor="middle"
+        className="font-mono"
+        fontSize="8.5"
+        letterSpacing="2"
+        initial={reduced ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.4 }}
+        fill="var(--verify)"
+      >
+        {Q_VERDICT[stage]}
       </motion.text>
     </Frame>
   );
@@ -685,12 +887,11 @@ function Agenti5Figure({ active, reduced }: { active: number; reduced?: boolean 
   );
 }
 
-/* ---------------------------------------------------------- */
-
 const FIGURES = {
   veri5: Veri5Figure,
   identi5: Identi5Figure,
   gatei5: Gatei5Figure,
+  quanti5: Quanti5Figure,
   agenti5: Agenti5Figure,
 } as const;
 

@@ -1,33 +1,42 @@
 export const CONTACT_EMAIL = "connect@fidar.ai";
 
+// `audience` groups the planes; menus show the one-line `note`, plane cards `summary` and `reach`
 export const PRODUCTS = [
   {
     label: "Veri5",
     href: "/platform/veri5",
     audience: "Your customers",
+    reach: "Your customers",
     plane: "Authentication",
     note: "High-assurance customer authentication",
+    summary: "High-assurance customer authentication",
   },
   {
     label: "Identi5",
     href: "/platform/identi5",
     audience: "Your workforce",
+    reach: "Your workforce",
     plane: "Identity",
     note: "Human identity, IAM and governance",
+    summary: "Human identity, IAM and governance",
   },
   {
-    label: "Gatei5",
-    href: "/platform/gatei5",
+    label: "Quanti5",
+    href: "/platform/quanti5",
     audience: "Your workforce",
-    plane: "Access",
-    note: "Zero Trust access for every application",
+    reach: "Your workforce · your network",
+    plane: "Access · Crypto",
+    note: "SSO, Zero Trust access and quantum-safe crypto",
+    summary: "Single sign-on and Zero Trust access for every application, and quantum-safe cryptography across the estate",
   },
   {
     label: "Agenti5",
     href: "/platform/agenti5",
     audience: "Your AI",
+    reach: "Your AI",
     plane: "Autonomy",
     note: "Agentic identity and runtime governance",
+    summary: "Agentic identity and runtime governance",
   },
 ] as const;
 

@@ -185,8 +185,8 @@ export default function Hero() {
                 className="mt-6 max-w-xl text-sm leading-relaxed text-mute lg:text-base"
               >
                 Fidar connects human identity, high-assurance customer authentication,
-                Zero Trust application access and AI agent governance through one
-                cryptographic trust fabric.
+                Zero Trust and quantum-safe application access, and AI agent governance
+                through one cryptographic trust fabric.
               </motion.p>
 
               <motion.div

@@ -1,6 +1,7 @@
 import Hero from "@/components/home/Hero";
 import Planes from "@/components/home/Planes";
 import PlanesIntro from "@/components/home/PlanesIntro";
+import QuantumReadiness from "@/components/home/QuantumReadiness";
 import ProofChain from "@/components/home/ProofChain";
 import TrustGap from "@/components/home/TrustGap";
 import PageClosing from "@/components/PageClosing";
@@ -31,7 +32,7 @@ export const metadata = pageMetadata({
   key: "home",
   path: "/",
   description:
-    "Fidar connects human identity, high-assurance customer authentication, Zero Trust application access and AI agent governance through one cryptographic trust fabric.",
+    "Fidar connects human identity, high-assurance customer authentication, Zero Trust and quantum-safe application access, and AI agent governance through one cryptographic trust fabric.",
 });
 
 export default function HomePage() {
@@ -44,6 +45,8 @@ export default function HomePage() {
       <PlanesIntro />
 
       <Planes />
+
+      <QuantumReadiness />
 
       <FlowRail {...LIFECYCLE} />
 

@@ -17,7 +17,6 @@ import PlatformFigure, { type FigureId } from "./figures";
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 export type Stage = {
-  /** the mono marker beside the row — the client's own capability shorthand */
   tag: string;
   title: string;
   body: string;
@@ -26,11 +25,13 @@ export type Stage = {
 export default function ProductShowcase({
   eyebrow,
   headline,
+  lead,
   figure,
   stages,
 }: {
   eyebrow: string;
   headline: string;
+  lead?: string;
   figure: FigureId;
   stages: readonly Stage[];
 }) {
@@ -44,6 +45,7 @@ export default function ProductShowcase({
           progress={progress}
           eyebrow={eyebrow}
           headline={headline}
+          lead={lead}
           figure={figure}
           stages={stages}
           pinned={pinned}
@@ -58,6 +60,7 @@ function Body({
   progress,
   eyebrow,
   headline,
+  lead,
   figure,
   stages,
   pinned,
@@ -66,6 +69,7 @@ function Body({
   progress: MotionValue<number>;
   eyebrow: string;
   headline: string;
+  lead?: string;
   figure: FigureId;
   stages: readonly Stage[];
   pinned: boolean;
@@ -78,7 +82,6 @@ function Body({
   return (
     <Shell className={pinned ? "" : "py-20 lg:py-28"}>
       <div className="grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
-        {/* ---------- the words ---------- */}
         <div>
           <Reveal mode="fade">
             <Eyebrow>{eyebrow}</Eyebrow>
@@ -86,6 +89,7 @@ function Body({
           <h2 className="mt-5 max-w-xl font-display type-head">
             <SplitText text={headline} />
           </h2>
+          {lead && <p className="mt-4 max-w-md text-[15px] leading-relaxed text-mute">{lead}</p>}
 
           <ol className="mt-10 space-y-1">
             {stages.map((stage, i) => {
@@ -159,7 +163,6 @@ function Body({
           </ol>
         </div>
 
-        {/* ---------- the figure ---------- */}
         <motion.div
           initial={reduced ? false : { opacity: 0, scale: 0.94 }}
           whileInView={{ opacity: 1, scale: 1 }}

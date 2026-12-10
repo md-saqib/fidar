@@ -8,7 +8,7 @@ const ROUTES = [
   "/platform/",
   "/platform/veri5/",
   "/platform/identi5/",
-  "/platform/gatei5/",
+  "/platform/quanti5/",
   "/platform/agenti5/",
   "/solutions/",
   "/why-fidar/",

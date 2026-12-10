@@ -35,7 +35,7 @@ const INDUSTRIES: readonly {
       "Central bank, PSD2 / SCA and FIDO2 authentication mandates",
       "AI agents entering underwriting, servicing and operations",
     ],
-    planes: ["Veri5", "Identi5", "Gatei5", "Agenti5"],
+    planes: ["Veri5", "Identi5", "Quanti5", "Agenti5"],
   },
   {
     id: "payments",
@@ -57,7 +57,7 @@ const INDUSTRIES: readonly {
       "Post-quantum requirements arriving ahead of the market",
       "Accountability for every privileged and automated action",
     ],
-    planes: ["Veri5", "Identi5", "Gatei5"],
+    planes: ["Veri5", "Identi5", "Quanti5"],
   },
   {
     id: "infrastructure",
@@ -68,7 +68,7 @@ const INDUSTRIES: readonly {
       "Vendors and contractors who need time-bound remote access",
       "Harvest-now, decrypt-later risk on data that must stay secret for decades",
     ],
-    planes: ["Gatei5", "Identi5", "Agenti5"],
+    planes: ["Quanti5", "Identi5", "Agenti5"],
   },
   {
     id: "healthcare",
@@ -79,7 +79,7 @@ const INDUSTRIES: readonly {
       "Clinical AI agents reaching into patient records",
       "A large, fast-changing workforce and contractor base",
     ],
-    planes: ["Identi5", "Gatei5", "Agenti5"],
+    planes: ["Identi5", "Quanti5", "Agenti5"],
   },
   {
     id: "enterprise",
@@ -90,7 +90,7 @@ const INDUSTRIES: readonly {
       "Sprawling SaaS and API access across teams",
       "Shadow AI services touching enterprise data",
     ],
-    planes: ["Identi5", "Gatei5", "Agenti5"],
+    planes: ["Identi5", "Quanti5", "Agenti5"],
   },
 ];
 

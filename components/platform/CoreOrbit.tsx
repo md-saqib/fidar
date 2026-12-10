@@ -20,7 +20,7 @@ import { Eyebrow, Shell } from "../ui";
 const CORE = {
   eyebrow: "The Core",
   headline: "Algorithm-agile by design.",
-  body: "Cryptographic standards evolve. Fidar's core was built to evolve with them — so as post-quantum and next-generation algorithms mature, your trust fabric updates rather than requiring a rebuild.",
+  body: "Cryptographic standards evolve. Fidar's core was built to evolve with them — so as post-quantum and next-generation algorithms mature, your trust fabric updates rather than requiring a rebuild. Quanti5 makes that agility measurable: it shows which services already negotiate post-quantum key exchange and which still need to move.",
   cards: [
     {
       title: "Cryptographic identity",

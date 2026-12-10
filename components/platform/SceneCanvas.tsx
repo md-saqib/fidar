@@ -1,24 +1,26 @@
 "use client";
 
 import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import ShaderCanvas from "../motion/ShaderCanvas";
 
 export type Scene = {
   tag: string;
   readout: string;
-  /** a fixed readout, or a number that counts up while the scene is on */
+  // a fixed readout, or a number that counts up while the scene is on
   value: string | number;
-  frag: string;
+  frag?: string;
 };
 
 export default function SceneCanvas({
   scenes,
   active,
+  render,
   className = "",
 }: {
   scenes: readonly Scene[];
   active: number;
+  render?: (index: number) => ReactNode;
   className?: string;
 }) {
   const reduced = useReducedMotion();
@@ -60,7 +62,7 @@ export default function SceneCanvas({
         <span className="col-start-1 row-start-1 block aspect-square w-[38%] rounded-full border border-line" />
       </div>
 
-      <ShaderCanvas frag={scene.frag} className="absolute inset-0 h-full w-full" />
+      {render ? render(index) : scene.frag && <ShaderCanvas frag={scene.frag} className="absolute inset-0 h-full w-full" />}
 
       <motion.span
         key={flash}

@@ -764,252 +764,178 @@ function LedgerRow({
   );
 }
 
-/* 03 Gatei5 — identity, posture and policy at the door; posture that fails ends the session */
+/* 03 Quanti5 — one door to seven services; a quantum sweep finds the classical ones, and each is moved onto the lattice */
 
-function Gatei5({ color, phase, dark, live }: FigureProps) {
-  const id = "gatei5";
-  const lanes = [78, 120, 162];
-  const gateX = 118;
-  const backX = 176;
+const WARN = "var(--warn)";
+const Q_DOOR = { x: 120, y: 112 };
+const Q_KIND = ["safe", "safe", "safe", "classical", "classical", "classical", "held"] as const;
+const Q_NODES = Q_KIND.map((kind, k) => {
+  const a = -Math.PI / 2 + (k * 2 * Math.PI) / 7;
+  return {
+    kind,
+    x: Q_DOOR.x + Math.cos(a) * 70,
+    y: Q_DOOR.y + Math.sin(a) * 70,
+    vx: Q_DOOR.x + Math.cos(a) * 88,
+    vy: Q_DOOR.y + Math.sin(a) * 88,
+  };
+});
+const Q_HEX = (r: number) =>
+  Array.from({ length: 6 }, (_, k) => {
+    const a = Math.PI / 6 + (k * Math.PI) / 3;
+    return `${Q_DOOR.x + Math.cos(a) * r},${Q_DOOR.y + Math.sin(a) * r}`;
+  }).join(" ");
+
+/** three points of a lattice: what a quantum-safe service carries */
+function LatticeGlyph({ x, y, color }: { x: number; y: number; color: string }) {
+  return (
+    <g fill={color}>
+      <circle cx={x - 2.6} cy={y + 1.6} r={1.3} />
+      <circle cx={x + 2.6} cy={y + 1.6} r={1.3} />
+      <circle cx={x} cy={y - 2.9} r={1.3} />
+    </g>
+  );
+}
+
+function Quanti5({ color, phase, dark, live }: FigureProps) {
+  const id = "quanti5";
+  const sweep = useTransform(phase, [0.46, 0.62], [0.18, 1]);
+  const sweepOpacity = useTransform(phase, [0.45, 0.48, 0.58, 0.63], [0, 0.75, 0.35, 0]);
+  const upgrades = [3, 4, 5];
 
   return (
     <>
       <Panel id={id} color={color} dark={dark} />
 
-      {/* the backend, never reached directly */}
-      <Arrive at={0.08} ox={backX + 20} oy={120} dx={12} dy={0} phase={phase}>
-        <rect
-          x={backX}
-          y={62}
-          width={44}
-          height={116}
-          rx={9}
-          fill={`url(#${id}-dots)`}
-          stroke={color}
+      {Q_NODES.map((n, k) => (
+        <line
+          key={k}
+          x1={Q_DOOR.x}
+          y1={Q_DOOR.y}
+          x2={n.x}
+          y2={n.y}
+          stroke={n.kind === "held" ? FAIL : color}
           strokeWidth={S.hair}
-          opacity={0.85}
-        />
-        {lanes.map((y, i) => (
-          <rect
-            key={i}
-            x={backX + 10}
-            y={y - 5}
-            width={24}
-            height={10}
-            rx={3}
-            fill={color}
-            opacity={0.22}
-          />
-        ))}
-      </Arrive>
-
-      {/* the gate itself */}
-      <Arrive at={0.04} ox={gateX + 9} oy={120} dy={-14} phase={phase}>
-        <rect
-          x={gateX}
-          y={48}
-          width={18}
-          height={144}
-          rx={9}
-          fill="var(--canvas-2)"
-          stroke={`url(#${id}-ramp)`}
-          strokeWidth={S.light}
-        />
-      </Arrive>
-
-      {lanes.map((y, i) => (
-        <AccessLane
-          key={i}
-          y={y}
-          index={i}
-          phase={phase}
-          color={color}
-          gateX={gateX}
-          backX={backX}
+          opacity={0.24}
+          strokeDasharray="2 5"
         />
       ))}
 
-      {live && (
-        <motion.rect
-          x={gateX + 3}
-          y={52}
-          width={12}
-          height={26}
-          rx={6}
-          fill={color}
-          opacity={0.18}
-          animate={{ y: [52, 162, 52] }}
-          transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
-        />
-      )}
-    </>
-  );
-}
-
-function AccessLane({
-  y,
-  index,
-  phase,
-  color,
-  gateX,
-  backX,
-}: {
-  y: number;
-  index: number;
-  phase: MotionValue<number>;
-  color: string;
-  gateX: number;
-  backX: number;
-}) {
-  const start = 0.24 + index * 0.09;
-  const denied = index === 1;
-  // lane 0 is the established session whose posture later fails
-  const cut = index === 0;
-
-  const route: Pt[] = denied
-    ? [
-        { x: 34, y },
-        { x: gateX - 12, y },
-      ]
-    : [
-        { x: 34, y },
-        { x: gateX - 12, y },
-        { x: backX + 20, y },
-      ];
-
-  return (
-    <>
-      <line
-        x1={30}
-        y1={y}
-        x2={gateX}
-        y2={y}
+      {/* the harvest-now sweep */}
+      <motion.circle
+        cx={Q_DOOR.x}
+        cy={Q_DOOR.y}
+        r={100}
+        fill="none"
         stroke={color}
-        strokeWidth={S.hair}
-        opacity={0.22}
-        strokeDasharray="2 6"
+        strokeWidth={S.light}
+        vectorEffect="non-scaling-stroke"
+        style={{ scale: sweep, opacity: sweepOpacity, transformOrigin: `${Q_DOOR.x}px ${Q_DOOR.y}px` }}
       />
 
-      <Arrive
-        at={0.12 + index * 0.04}
-        ox={24}
-        oy={y}
-        dx={-8}
-        dy={0}
-        phase={phase}
-      >
-        <rect
-          x={16}
-          y={y - 8}
-          width={16}
-          height={16}
-          rx={5}
-          fill="var(--canvas-2)"
-          stroke={color}
-          strokeWidth={S.hair}
-        />
-        <circle cx={24} cy={y - 2} r={2.6} fill={color} />
-        <path
-          d={`M${20},${y + 4.5} a4,3.4 0 0 1 8,0`}
-          fill="none"
-          stroke={color}
-          strokeWidth={S.hair}
-        />
-      </Arrive>
-
-      {/* the three signals read at the door */}
-      {[0, 1, 2].map((k) => (
-        <Meter
-          key={k}
-          x={44}
-          y={y - 11 + k * 5}
-          w={26}
-          h={2.6}
-          at={start + 0.03 + k * 0.02}
-          span={0.06}
-          phase={phase}
-          color={denied && k === 1 ? FAIL : color}
-        />
+      {Q_NODES.map((n, k) => (
+        <Arrive key={k} at={0.1 + k * 0.02} ox={n.x} oy={n.y} dy={0} phase={phase}>
+          <circle
+            cx={n.x}
+            cy={n.y}
+            r={8}
+            fill="var(--canvas-2)"
+            stroke={n.kind === "safe" ? color : n.kind === "classical" ? WARN : FAIL}
+            strokeWidth={S.light}
+          />
+          {n.kind === "safe" && <LatticeGlyph x={n.x} y={n.y} color={color} />}
+          {n.kind === "classical" && (
+            <path d={`M${n.x - 3.5},${n.y + 1.5} a3.5,3.5 0 0 1 7,0`} fill="none" stroke={WARN} strokeWidth={S.light} strokeLinecap="round" />
+          )}
+          {n.kind === "held" && (
+            <line x1={n.x - 3.5} y1={n.y} x2={n.x + 3.5} y2={n.y} stroke={FAIL} strokeWidth={S.heavy} strokeLinecap="round" />
+          )}
+        </Arrive>
       ))}
 
-      <Traveller
-        pts={route}
-        from={start}
-        to={start + 0.2}
-        phase={phase}
-        keep={!denied}
-      >
-        <circle r={4.4} fill={color} />
-        <circle
-          r={8}
-          fill="none"
-          stroke={color}
-          strokeWidth={S.hair}
-          opacity={0.45}
-        />
-      </Traveller>
-
-      {denied && (
-        <>
-          <Verdict
-            x={gateX + 9}
-            y={y}
-            at={start + 0.2}
-            phase={phase}
-            ok={false}
-            size={5}
-          />
+      {/* sessions out of the door: ML-KEM ones ride in a shell, the held one never leaves */}
+      {Q_NODES.map((n, k) =>
+        n.kind === "held" ? (
           <Traveller
-            pts={[
-              { x: gateX - 12, y },
-              { x: 60, y: y + 44 },
-            ]}
-            from={start + 0.21}
-            to={start + 0.32}
+            key={k}
+            pts={[Q_DOOR, { x: (Q_DOOR.x + n.x) / 2, y: (Q_DOOR.y + n.y) / 2 }]}
+            from={0.28}
+            to={0.38}
             phase={phase}
           >
-            <circle r={3.6} fill={FAIL} opacity={0.75} />
+            <circle r={3} fill={FAIL} />
           </Traveller>
-        </>
+        ) : (
+          <Traveller key={k} pts={[Q_DOOR, { x: n.x, y: n.y }]} from={0.24 + k * 0.025} to={0.36 + k * 0.025} phase={phase}>
+            <circle r={3} fill={n.kind === "safe" ? color : WARN} />
+            {n.kind === "safe" && <circle r={6} fill="none" stroke={color} strokeWidth={S.hair} />}
+          </Traveller>
+        ),
+      )}
+      <Verdict x={(Q_DOOR.x + Q_NODES[6].x) / 2} y={(Q_DOOR.y + Q_NODES[6].y) / 2} at={0.39} phase={phase} ok={false} size={4.5} />
+
+      {/* the sweep catches what is still classical */}
+      {upgrades.map((k) => (
+        <Withdraw key={k} at={0.6} ox={Q_NODES[k].x} oy={Q_NODES[k].y} phase={phase}>
+          <Arrive at={0.5} span={0.04} ox={Q_NODES[k].x} oy={Q_NODES[k].y} dy={0} phase={phase}>
+            <circle cx={Q_NODES[k].x} cy={Q_NODES[k].y} r={13} fill={WARN} opacity={0.16} />
+            <circle cx={Q_NODES[k].x} cy={Q_NODES[k].y} r={13} fill="none" stroke={WARN} strokeWidth={S.hair} />
+          </Arrive>
+        </Withdraw>
+      ))}
+
+      {/* then each is moved onto the lattice, one at a time */}
+      {upgrades.map((k, j) => (
+        <g key={k}>
+          <Arrive at={0.66 + j * 0.06} ox={Q_NODES[k].x} oy={Q_NODES[k].y} dy={0} phase={phase}>
+            <circle cx={Q_NODES[k].x} cy={Q_NODES[k].y} r={8} fill="var(--canvas-2)" stroke={color} strokeWidth={S.light} />
+            <LatticeGlyph x={Q_NODES[k].x} y={Q_NODES[k].y} color={color} />
+          </Arrive>
+          <Verdict x={Q_NODES[k].vx} y={Q_NODES[k].vy} at={0.69 + j * 0.06} phase={phase} ok size={4.5} />
+        </g>
+      ))}
+
+      {/* the door */}
+      <Arrive at={0.04} ox={Q_DOOR.x} oy={Q_DOOR.y} dy={-10} phase={phase}>
+        <polygon points={Q_HEX(18)} fill="var(--canvas-2)" stroke={`url(#${id}-ramp)`} strokeWidth={S.light} />
+        <LatticeGlyph x={Q_DOOR.x} y={Q_DOOR.y} color={color} />
+      </Arrive>
+      {live && (
+        <motion.g
+          animate={{ rotate: 360 }}
+          transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+          style={{ transformOrigin: `${Q_DOOR.x}px ${Q_DOOR.y}px` }}
+        >
+          {Array.from({ length: 6 }, (_, k) => (
+            <circle
+              key={k}
+              cx={Q_DOOR.x + Math.cos((k * Math.PI) / 3) * 26}
+              cy={Q_DOOR.y + Math.sin((k * Math.PI) / 3) * 26}
+              r={1.4}
+              fill={color}
+              opacity={0.6}
+            />
+          ))}
+        </motion.g>
       )}
 
-      {cut && (
-        <>
-          {/* posture decays mid-session, so the session is ended */}
-          <Meter
-            x={44}
-            y={y + 12}
-            w={26}
-            h={2.6}
-            at={0.62}
-            span={0.08}
-            phase={phase}
-            color={FAIL}
-          />
-          <Withdraw at={0.74} ox={backX + 20} oy={y} dx={-40} phase={phase}>
-            <circle cx={backX + 20} cy={y} r={4.4} fill={color} />
-          </Withdraw>
-          <Verdict
-            x={backX + 20}
-            y={y}
-            at={0.8}
-            phase={phase}
-            ok={false}
-            size={5}
-          />
-        </>
-      )}
-
-      {!denied && !cut && (
-        <Verdict
-          x={backX + 38}
-          y={y}
-          at={start + 0.22}
-          phase={phase}
-          ok
-          size={5}
-        />
-      )}
+      {/* readiness, one segment per service */}
+      {Q_NODES.map((n, k) => {
+        const x = 65 + k * 16;
+        const tone = n.kind === "safe" ? color : n.kind === "classical" ? WARN : FAIL;
+        const j = upgrades.indexOf(k);
+        return (
+          <g key={k}>
+            <Arrive at={0.18 + k * 0.015} ox={x + 7} oy={205} dy={0} phase={phase}>
+              <rect x={x} y={203} width={14} height={3.4} rx={1.7} fill={tone} opacity={n.kind === "safe" ? 0.9 : 0.45} />
+            </Arrive>
+            {j >= 0 && (
+              <Arrive at={0.69 + j * 0.06} span={0.04} ox={x + 7} oy={205} dy={0} phase={phase}>
+                <rect x={x} y={203} width={14} height={3.4} rx={1.7} fill={color} />
+              </Arrive>
+            )}
+          </g>
+        );
+      })}
     </>
   );
 }
@@ -1236,12 +1162,10 @@ function ProofRow({
   );
 }
 
-/* ================= the set ================= */
-
 const FIGURES: Record<string, (p: FigureProps) => React.JSX.Element> = {
   veri5: Veri5,
   identi5: Identi5,
-  gatei5: Gatei5,
+  quanti5: Quanti5,
   agenti5: Agenti5,
 };
 

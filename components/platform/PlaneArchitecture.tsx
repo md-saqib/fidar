@@ -92,7 +92,7 @@ export default function PlaneArchitecture({
                           />
                         </div>
                         <p className="mt-2.5 max-w-sm text-sm leading-relaxed text-mute">
-                          {plane.note}.
+                          {plane.summary}.
                         </p>
                         <span className="mt-3 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-faint transition-colors duration-300 group-hover:text-ink">
                           {plane.plane}

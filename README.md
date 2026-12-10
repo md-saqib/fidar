@@ -52,7 +52,7 @@ Platform dropdown inside the menu.
 |---|---|
 | `/` | hero only — sections land one at a time |
 | `/platform` | built |
-| `/platform/veri5` · `/identi5` · `/gatei5` · `/agenti5` | hero, plane rail and CTA; body sections pending |
+| `/platform/veri5` · `/identi5` · `/quanti5` · `/agenti5` | hero, plane rail and CTA; body sections pending |
 | `/solutions` · `/why-fidar` · `/trust-center` · `/company` | built against the client's mock and decks |
 | `/book-a-demo` | built against the *previous* content source, pending rework |
 

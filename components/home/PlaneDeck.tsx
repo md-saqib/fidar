@@ -178,9 +178,9 @@ function DeckCard({
           />
         </motion.span>
 
-        <span className="relative flex items-center justify-between font-mono text-[10px] tracking-[0.2em] text-faint">
+        <span className="relative flex items-center justify-between gap-3 font-mono text-[10px] tracking-[0.2em] text-faint">
           {String(index + 1).padStart(2, "0")}
-          <span className="uppercase" style={{ color: accent }}>
+          <span className="text-right uppercase" style={{ color: accent }}>
             {plane.audience}
           </span>
         </span>

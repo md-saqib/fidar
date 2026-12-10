@@ -10,7 +10,7 @@ const PROBLEMS = [
   { label: "Account takeover", product: "Veri5" },
   { label: "Digital banking authentication", product: "Veri5" },
   { label: "Identity governance", product: "Identi5" },
-  { label: "Legacy application Zero Trust", product: "Gatei5" },
+  { label: "Legacy application Zero Trust", product: "Quanti5" },
   { label: "Shadow AI discovery", product: "Agenti5" },
   { label: "AI action governance", product: "Agenti5" },
 ];

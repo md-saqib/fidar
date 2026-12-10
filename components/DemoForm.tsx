@@ -7,7 +7,7 @@ import { useState } from "react";
 const INTERESTS = [
   "Veri5 — Phishing-resistant customer Authentication",
   "Identi5 — Enterprise Identity & Governance",
-  "Gatei5 — Zero Trust Access",
+  "Quanti5 — SSO, Zero Trust Access & Quantum-Safe Crypto",
   "Agenti5 — Agentic Identity & Governance",
   "The full trust fabric",
 ] as const;

@@ -69,7 +69,7 @@ export default function PlatformHero() {
           <div className="lg:pb-2">
             <Reveal delay={420}>
               <p className="max-w-xl text-sm leading-relaxed text-mute lg:text-base">
-                Veri5, Identi5, Gatei5 and Agenti5 each guard a different front: your
+                Veri5, Identi5, Quanti5 and Agenti5 each guard a different front: your
                 customers, your workforce, your applications and your AI agents. Fidar runs
                 all four on one cryptographic core, so identity, policy and proof are shared
                 rather than stitched together.

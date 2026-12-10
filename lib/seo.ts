@@ -17,6 +17,7 @@ export type PageKey =
   | "veri5"
   | "identi5"
   | "gatei5"
+  | "quanti5"
   | "agenti5"
   | "vaulti5-privacy"
   | "vaulti5-extension-policy";

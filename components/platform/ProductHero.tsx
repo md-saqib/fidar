@@ -16,6 +16,7 @@ export default function ProductHero({
   line,
   body,
   secondary,
+  chips,
   site,
   children,
 }: {
@@ -24,6 +25,8 @@ export default function ProductHero({
   line: string;
   body: string;
   secondary: { label: string; href: string; target?: string };
+  /** short capability labels under the buttons */
+  chips?: readonly string[];
   /** the product's own website, opened in a new tab */
   site?: string;
   children: React.ReactNode;
@@ -92,6 +95,22 @@ export default function ProductHero({
                 </Button>
               </div>
             </Reveal>
+
+            {chips && (
+              <ul className="mt-6 flex max-w-xl flex-wrap gap-2">
+                {chips.map((chip, i) => (
+                  <motion.li
+                    key={chip}
+                    initial={reduced ? false : { opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.6, delay: 0.72 + i * 0.08, ease: EASE }}
+                    className="rounded-full border border-line px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-mute"
+                  >
+                    {chip}
+                  </motion.li>
+                ))}
+              </ul>
+            )}
 
             {site && (
               <Reveal delay={720} className="mt-6">

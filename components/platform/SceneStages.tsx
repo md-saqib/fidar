@@ -3,7 +3,7 @@
 import { usePinnedMotion } from "@/lib/useMediaQuery";
 import useStageIndex from "@/lib/useStageIndex";
 import { motion, type MotionValue } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Pinned, { useStageSeek } from "../motion/Pinned";
 import Reveal from "../motion/Reveal";
 import SplitText from "../motion/SplitText";
@@ -14,7 +14,14 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 export type SceneStage = Scene & { title: string; body: string };
 
-type Props = { eyebrow: string; headline: string; lead: string; stages: readonly SceneStage[] };
+export type SceneStagesProps = {
+  eyebrow: string;
+  headline: string;
+  lead?: string;
+  stages: readonly SceneStage[];
+  render?: (index: number) => ReactNode;
+};
+type Props = SceneStagesProps;
 
 const rampVar = (i: number) => `var(--brand-${Math.min(5, i + 1)})`;
 
@@ -32,7 +39,7 @@ export default function SceneStages(props: Props) {
   );
 }
 
-function Stage({ progress, eyebrow, headline, lead, stages }: Props & { progress: MotionValue<number> }) {
+function Stage({ progress, eyebrow, headline, lead, stages, render }: Props & { progress: MotionValue<number> }) {
   const active = useStageIndex(progress, stages.length);
   const seek = useStageSeek(stages.length);
 
@@ -43,7 +50,7 @@ function Stage({ progress, eyebrow, headline, lead, stages }: Props & { progress
         <h2 className="mt-4 font-display leading-[1.06] tracking-[-0.04em]" style={{ fontSize: "clamp(1.5rem, min(2.7vw, 5svh), 2.4rem)" }}>
           <SplitText text={headline} />
         </h2>
-        <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-mute">{lead}</p>
+        {lead && <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-mute">{lead}</p>}
 
         <div className="mt-[clamp(2rem,5.5svh,3.5rem)]">
           <span className="flex items-center gap-4 font-mono text-[11px] tracking-[0.24em] text-faint">
@@ -98,12 +105,12 @@ function Stage({ progress, eyebrow, headline, lead, stages }: Props & { progress
         </div>
       </div>
 
-      <SceneCanvas scenes={stages} active={active} className="mx-auto w-full max-w-[min(30rem,62svh)]" />
+      <SceneCanvas scenes={stages} active={active} render={render} className="mx-auto w-full max-w-[min(30rem,62svh)]" />
     </Shell>
   );
 }
 
-function Stack({ eyebrow, headline, lead, stages }: Props) {
+function Stack({ eyebrow, headline, lead, stages, render }: Props) {
   const [scene, setScene] = useState(0);
 
   useEffect(() => {
@@ -118,10 +125,10 @@ function Stack({ eyebrow, headline, lead, stages }: Props) {
         <h2 className="mt-5 font-display type-head">
           <SplitText text={headline} />
         </h2>
-        <p className="mt-5 text-base leading-relaxed text-mute">{lead}</p>
+        {lead && <p className="mt-5 text-base leading-relaxed text-mute">{lead}</p>}
       </Reveal>
 
-      <SceneCanvas scenes={stages} active={scene} className="mx-auto mt-10 w-full max-w-[21rem]" />
+      <SceneCanvas scenes={stages} active={scene} render={render} className="mx-auto mt-10 w-full max-w-[21rem]" />
 
       <div className="mt-10">
         {stages.map((stage, i) => (

@@ -23,7 +23,7 @@ const PAGES = [
       eyebrow: "The cryptographic trust fabric",
       title: "Trust every identity.",
       accent: "Govern every action.",
-      sub: "Human identity, customer authentication, Zero Trust access and AI agent governance on one cryptographic core.",
+      sub: "Human identity, customer authentication, Zero Trust and quantum-safe access, and AI agent governance on one cryptographic core.",
     },
   },
   { key: "platform", route: "/platform/" },
@@ -37,7 +37,7 @@ const PAGES = [
       eyebrow: "Book a demo",
       title: "See the trust fabric",
       accent: "in action.",
-      sub: "A walkthrough of Veri5, Identi5, Gatei5 and Agenti5, tailored to your industry and stack.",
+      sub: "A walkthrough of Veri5, Identi5, Quanti5 and Agenti5, tailored to your industry and stack.",
     },
   },
 ];
@@ -173,7 +173,7 @@ p{margin:24px 0 0;max-width:760px;font-size:24px;line-height:1.45;color:#56526e}
   <h1>${title}<br><span class="accent">${accent}</span></h1>
   <p>${sub}</p>
 </div>
-<div class="foot"><span>Veri5 · Identi5 · Gatei5 · Agenti5</span><span>fidar.ai</span></div>
+<div class="foot"><span>Veri5 · Identi5 · Quanti5 · Agenti5</span><span>fidar.ai</span></div>
 </div></body></html>`;
 
 async function siteHead() {

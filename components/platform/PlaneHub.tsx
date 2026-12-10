@@ -375,7 +375,7 @@ function PlaneCard({
       ? { text: "Receiving proof", tone: color, live: true }
       : beat === "synced"
         ? { text: "Proof received", tone: "var(--verify)", live: false }
-        : { text: p.audience, tone: "var(--faint)", live: false };
+        : { text: p.reach, tone: "var(--faint)", live: false };
 
   return (
     <Link
@@ -412,9 +412,20 @@ function PlaneCard({
       <h3 className="relative mt-2.5 font-display text-[1.625rem] font-bold leading-none tracking-[-0.035em] lg:text-[1.75rem]">
         <span className={on ? "brand-text" : "text-ink"}>{p.label}</span>
       </h3>
-      <p className="relative mt-2 text-[12.5px] leading-snug text-mute">{p.note}</p>
+      {/* every summary shares one cell, so side-by-side cards all take the tallest one's height */}
+      <p className="relative mt-2 grid text-[12.5px] leading-snug text-mute">
+        {PRODUCTS.map((q, j) => (
+          <span
+            key={q.label}
+            aria-hidden={j === index ? undefined : true}
+            className={`[grid-area:1/1] ${j === index ? "" : "invisible hidden sm:block"}`}
+          >
+            {q.summary}
+          </span>
+        ))}
+      </p>
 
-      <div className="relative mt-3.5 flex items-center gap-2 border-t border-line pt-3 font-mono text-[9.5px] uppercase tracking-[0.14em]">
+      <div className="relative mt-3.5 flex items-center gap-1.5 border-t border-line pt-3 font-mono text-[9.5px] uppercase tracking-[0.14em]">
         <span aria-hidden className="relative h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: status.tone }}>
           {status.live && (
             <span className="animate-ping-soft absolute inset-0 rounded-full" style={{ background: status.tone }} />
