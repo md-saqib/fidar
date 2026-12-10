@@ -41,7 +41,7 @@ export const metadata = pageMetadata({
   path: "/platform/quanti5/",
   title: "Quanti5",
   description:
-    "Quanti5 (formerly Gatei5): single sign-on and Zero Trust access for modern, cloud, legacy and OT applications, and quantum-safe cryptography across the estate, without changing application code.",
+    "Quanti5: single sign-on and Zero Trust access for modern, cloud, legacy and OT applications, and quantum-safe cryptography across the estate, without changing application code.",
 });
 
 const VERIFY = {
