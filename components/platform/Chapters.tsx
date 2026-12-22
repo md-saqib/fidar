@@ -63,11 +63,11 @@ const CHAPTERS = [
   },
   {
     id: "identi5",
-    tag: "Workforce identity",
+    tag: "Workforce identity · Zero Trust access",
     ramp: 1,
     name: "Identi5",
-    tagline: "Human identity and governance — IAM, IGA, lifecycle and access policy.",
-    lede: "Know who has access, why they have it, and whether they should still have it — with approvals, entitlements and certifications in one operating model.",
+    tagline: "Human identity, governance and Zero Trust access — IAM, IGA, lifecycle and access policy, enforced at the door.",
+    lede: "Know who has access, why they have it, and whether they should still have it — then make every access request earn trust continuously, with identity, device posture and policy checked before any application is reached.",
     href: "/platform/identi5",
     modules: [
       {
@@ -94,10 +94,28 @@ const CHAPTERS = [
           "Audit-ready evidence",
         ],
       },
+      {
+        num: "Module 04",
+        title: "Zero Trust Access Gateway",
+        body: "A secure reverse-proxy entry point that hides backends and evaluates identity and policy before connection.",
+        items: ["Unified SSO & strong authentication", "Context-aware policy", "Session visibility & audit"],
+      },
+      {
+        num: "Module 05",
+        title: "Access without implicit trust",
+        body: "From network access to application-level least privilege, decided per request.",
+        items: ["Continuous device trust", "Identity, role, posture, network, location and time", "Third-party and contractor access, time-bound"],
+      },
+      {
+        num: "Module 06",
+        title: "Legacy modernization",
+        body: "Put old applications behind modern trust controls without touching their code.",
+        items: ["Web and SaaS", "Legacy client-server", "RDP and SSH", "OT access paths"],
+      },
     ],
-    differenceTitle: "From “who has access?” to “why do they have it?”",
+    differenceTitle: "From “who has access?” to “why do they have it?” — enforced at every door.",
     differenceBody:
-      "Bring approvals, entitlements, certifications and continuous review into the same identity operating model — because a review that cannot take an entitlement away is a report, not a control.",
+      "Bring approvals, entitlements, certifications and continuous review into the same identity operating model — because a review that cannot take an entitlement away is a report, not a control. Then enforce it at the door: posture that fails mid-session ends the session.",
     points: [
       {
         title: "Access arrives with the role",
@@ -110,6 +128,18 @@ const CHAPTERS = [
       {
         title: "Revocation that actually revokes",
         body: "Certification revalidates against role, risk, usage and ownership — and removes what fails.",
+      },
+      {
+        title: "The backend is never exposed",
+        body: "A reverse proxy answers instead, so there is no route to the application to find.",
+      },
+      {
+        title: "Whoever is asking",
+        body: "Employee, partner or contractor, evaluated against the same policy plane.",
+      },
+      {
+        title: "Continuous posture",
+        body: "Re-checked while the session runs, not only when it opens.",
       },
     ],
   },

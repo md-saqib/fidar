@@ -16,9 +16,9 @@ export const PRODUCTS = [
     href: "/platform/identi5",
     audience: "Your workforce",
     reach: "Your workforce",
-    plane: "Identity",
-    note: "Human identity, IAM and governance",
-    summary: "Human identity, IAM and governance",
+    plane: "Identity · Access",
+    note: "Identity, governance and Zero Trust access",
+    summary: "Human identity, IAM and governance, and Zero Trust access to every application",
   },
   {
     label: "Quanti5",

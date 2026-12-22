@@ -33,9 +33,14 @@ const USE_CASES = [
     body: "Control workforce lifecycle, entitlements, access reviews and compliance.",
   },
   {
-    product: "Quanti5",
+    product: "Identi5",
     title: "Legacy application Zero Trust",
     body: "Put old applications behind strong identity, device and policy controls without rewriting them.",
+  },
+  {
+    product: "Quanti5",
+    title: "Post-quantum readiness",
+    body: "Inventory every algorithm, certificate and key, rank quantum exposure, and enforce the move to post-quantum cryptography.",
   },
   {
     product: "Agenti5",

@@ -29,7 +29,7 @@ export const metadata = pageMetadata({
   path: "/solutions/",
   title: "Solutions",
   description:
-    "Account takeover, digital banking, 3DS payments, cardless ATMs, contact centers, workforce governance, legacy Zero Trust and AI agents — different entry points into one cryptographic trust fabric.",
+    "Account takeover, digital banking, 3DS payments, cardless ATMs, contact centers, workforce governance, legacy Zero Trust, post-quantum readiness and AI agents — different entry points into one cryptographic trust fabric.",
 });
 
 export default function SolutionsPage() {

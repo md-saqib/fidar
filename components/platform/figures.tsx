@@ -414,8 +414,8 @@ const G_RIGHT = [
   { y: 308, label: "OT · RDP · SSH" },
 ];
 
-function Gatei5Figure({ active, reduced }: { active: number; reduced?: boolean | null }) {
-  const id = "fig-gatei5";
+function GatewayFigure({ active, reduced }: { active: number; reduced?: boolean | null }) {
+  const id = "fig-gateway";
   const denied = active >= 3;
   return (
     <Frame id={id}>
@@ -484,7 +484,7 @@ function Gatei5Figure({ active, reduced }: { active: number; reduced?: boolean |
           letterSpacing="1.4"
           fill="#fff"
         >
-          GATE
+          IDENT
         </text>
         <text
           x="200"
@@ -890,7 +890,7 @@ function Agenti5Figure({ active, reduced }: { active: number; reduced?: boolean 
 const FIGURES = {
   veri5: Veri5Figure,
   identi5: Identi5Figure,
-  gatei5: Gatei5Figure,
+  gateway: GatewayFigure,
   quanti5: Quanti5Figure,
   agenti5: Agenti5Figure,
 } as const;

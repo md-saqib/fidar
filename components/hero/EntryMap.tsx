@@ -10,10 +10,13 @@ const PROBLEMS = [
   { label: "Account takeover", product: "Veri5" },
   { label: "Digital banking authentication", product: "Veri5" },
   { label: "Identity governance", product: "Identi5" },
-  { label: "Legacy application Zero Trust", product: "Quanti5" },
+  { label: "Legacy application Zero Trust", product: "Identi5" },
+  { label: "Post-quantum readiness", product: "Quanti5" },
   { label: "Shadow AI discovery", product: "Agenti5" },
   { label: "AI action governance", product: "Agenti5" },
 ];
+
+const ROWS = PROBLEMS.length;
 
 const rampOf = (product: string) => `var(--brand-${PRODUCTS.findIndex((p) => p.label === product) + 1})`;
 
@@ -25,10 +28,10 @@ export default function EntryMap() {
     <div
       ref={ref}
       role="img"
-      aria-label="Six trust problems, each routed to the Fidar product that answers it, all on one architecture"
+      aria-label="Seven trust problems, each routed to the Fidar product that answers it, all on one architecture"
       className="relative mx-auto grid h-[26rem] w-full max-w-[36rem] grid-cols-[minmax(0,1.15fr)_3.5rem_minmax(0,0.85fr)] items-stretch sm:h-[28rem] sm:grid-cols-[minmax(0,1.15fr)_5rem_minmax(0,0.85fr)]"
     >
-      <ul className="grid grid-rows-6 items-center">
+      <ul className="grid items-center" style={{ gridTemplateRows: `repeat(${ROWS}, minmax(0, 1fr))` }}>
         {PROBLEMS.map((p, i) => {
           const on = i === active;
           const color = rampOf(p.product);
@@ -59,10 +62,10 @@ export default function EntryMap() {
         })}
       </ul>
 
-      <svg aria-hidden viewBox="0 0 100 600" preserveAspectRatio="none" className="h-full w-full" fill="none">
+      <svg aria-hidden viewBox={`0 0 100 ${ROWS * 100}`} preserveAspectRatio="none" className="h-full w-full" fill="none">
         {PROBLEMS.map((p, i) => {
           const y = (i + 0.5) * 100;
-          const d = `M 0 ${y} C 55 ${y}, 45 300, 100 300`;
+          const d = `M 0 ${y} C 55 ${y}, 45 ${ROWS * 50}, 100 ${ROWS * 50}`;
           const on = i === active;
           return (
             <g key={p.label}>

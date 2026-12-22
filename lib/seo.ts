@@ -16,7 +16,6 @@ export type PageKey =
   | "book-a-demo"
   | "veri5"
   | "identi5"
-  | "gatei5"
   | "quanti5"
   | "agenti5"
   | "vaulti5-privacy"

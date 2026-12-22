@@ -1,9 +1,9 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import ShaderCanvas from "../motion/ShaderCanvas";
-import { GATE } from "./shaders";
+import { GATE } from "./gateShaders";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const DWELL = 4.5;
@@ -42,6 +42,8 @@ type Decision = { id: number; source: string; lane: string; ok: boolean; reason:
 
 export default function GateStage({ className = "" }: { className?: string }) {
   const reduced = useReducedMotion();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(rootRef, { margin: "160px" });
   const [step, setStep] = useState(0);
   const [manual, setManual] = useState<boolean[] | null>(null);
   const [held, setHeld] = useState(false);
@@ -59,7 +61,7 @@ export default function GateStage({ className = "" }: { className?: string }) {
   signalsRef.current = signals;
 
   useEffect(() => {
-    if (reduced) return;
+    if (reduced || !inView) return;
     let n = 0;
     const id = window.setInterval(() => {
       const lane = Math.floor(Math.random() * LANES.length);
@@ -72,7 +74,7 @@ export default function GateStage({ className = "" }: { className?: string }) {
       setTally((t) => (ok ? { ...t, allowed: t.allowed + 1 } : { ...t, denied: t.denied + 1 }));
     }, 1300);
     return () => window.clearInterval(id);
-  }, [reduced]);
+  }, [reduced, inView]);
 
   const toggle = (i: number) =>
     setManual((m) => {
@@ -87,6 +89,7 @@ export default function GateStage({ className = "" }: { className?: string }) {
 
   return (
     <div
+      ref={rootRef}
       className={`@container relative ${className}`}
       style={{ width: "min(100%, calc(var(--hero-room) - 6.75rem))" }}
       onPointerEnter={() => setHeld(true)}
@@ -96,7 +99,7 @@ export default function GateStage({ className = "" }: { className?: string }) {
         <ShaderCanvas frag={GATE} modeRef={modeRef} className="absolute inset-0 h-full w-full" />
 
         <span className="pointer-events-none absolute left-1/2 top-[11.5%] -translate-x-1/2 font-mono text-[9px] uppercase tracking-[0.24em] text-ink">
-          Gate<span className="brand-text">i5</span>
+          Ident<span className="brand-text">i5</span>
         </span>
 
         {/* the decision the gate just made */}
@@ -229,7 +232,7 @@ export default function GateStage({ className = "" }: { className?: string }) {
                   {
                     background: "var(--brand-gradient)",
                     "--fill-duration": `${DWELL}s`,
-                    animationPlayState: held ? "paused" : "running",
+                    animationPlayState: held || !inView ? "paused" : "running",
                   } as React.CSSProperties
                 }
                 onAnimationEnd={() => setStep((s) => (s + 1) % SCENARIO.length)}
