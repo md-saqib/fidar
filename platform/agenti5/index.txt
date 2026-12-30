@@ -1,0 +1,411 @@
+1:"$Sreact.fragment"
+2:I[3045,["301","static/chunks/301-97f20864d824f64c.js","706","static/chunks/706-fbe71738acf8831e.js","890","static/chunks/890-fda96bab7d147e70.js","396","static/chunks/396-53518035208b48b9.js","842","static/chunks/842-1d0f1c9c2109f0fd.js","177","static/chunks/app/layout-56e3e23d2da73da6.js"],"default"]
+3:I[5717,["301","static/chunks/301-97f20864d824f64c.js","706","static/chunks/706-fbe71738acf8831e.js","890","static/chunks/890-fda96bab7d147e70.js","396","static/chunks/396-53518035208b48b9.js","842","static/chunks/842-1d0f1c9c2109f0fd.js","177","static/chunks/app/layout-56e3e23d2da73da6.js"],"default"]
+4:I[9940,[],""]
+5:I[8002,[],""]
+6:I[3183,["301","static/chunks/301-97f20864d824f64c.js","706","static/chunks/706-fbe71738acf8831e.js","345","static/chunks/app/not-found-e6cc36ecf64d9e98.js"],"default"]
+10:I[2672,[],""]
+:HL["/fidar/_next/static/css/a0f02162d897b031.css","style"]
+:HL["/fidar/_next/static/css/b3efa5f6d1a671f7.css","style"]
+0:{"P":null,"b":"_xsnkjzLWe8JPaKhSuwch","p":"/fidar","c":["","platform","agenti5",""],"i":false,"f":[[["",{"children":["platform",{"children":["agenti5",{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/fidar/_next/static/css/a0f02162d897b031.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/fidar/_next/static/css/b3efa5f6d1a671f7.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"__variable_732a88 __variable_003379","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){var t='light';try{var s=localStorage.getItem('fidar-theme');if(s==='dark'||s==='light')t=s}catch(e){}document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name=\"theme-color\"]');if(m)m.setAttribute('content',t==='light'?'#fbfafd':'#100a1c')})()"}}],["$","link",null,{"rel":"preload","as":"video","type":"video/mp4","href":"/fidar/hero.mp4"}]]}],["$","body",null,{"className":"bg-canvas font-sans text-ink antialiased","children":[["$","a",null,{"href":"#main","className":"sr-only focus:not-sr-only focus:fixed focus:left-6 focus:top-6 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:text-canvas","children":"Skip to content"}],[["$","div",null,{"aria-hidden":true,"className":"grain-layer pointer-events-none fixed inset-0 z-[65]"}],["$","div",null,{"aria-hidden":true,"className":"pointer-events-none fixed inset-0 z-[55]","style":{"background":"radial-gradient(125% 85% at 50% 42%, transparent 45%, var(--vignette) 100%)"}}]],["$","$L2",null,{"children":[["$","$L3",null,{}],["$","main",null,{"id":"main","children":["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","section",null,{"className":"relative flex min-h-svh flex-col justify-center overflow-hidden py-24","children":[["$","div",null,{"aria-hidden":true,"className":"pointer-events-none absolute inset-0","style":{"background":"radial-gradient(52rem 30rem at 70% 0%, var(--human-soft), transparent 62%), radial-gradient(40rem 26rem at 6% 90%, var(--agent-soft), transparent 60%)"}}],["$","$L6",null,{}],["$","div",null,{"className":"mx-auto w-full max-w-[88rem] px-6 lg:px-10 relative","children":["$","div",null,{"className":"max-w-2xl","children":[["$","span",null,{"className":"inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-mute ","children":[["$","span",null,{"aria-hidden":true,"className":"h-[6px] w-[6px] shrink-0 rounded-full","style":{"background":"linear-gradient(90deg, var(--human), var(--agent))"}}],"Error 404"]}],["$","h1",null,{"className":"mt-5 font-display type-display","children":["This route could not be ",["$","span",null,{"className":"thread-text","children":"verified."}]]}],["$","p",null,{"className":"mt-6 max-w-lg text-sm leading-relaxed text-mute lg:text-base","children":"The address you followed does not resolve to anything we can attest to. It may have moved, or it may never have existed — either way, nothing here is going to prove otherwise."}],["$","dl",null,{"className":"mt-9 max-w-md overflow-hidden rounded-2xl border border-line bg-canvas-2 font-mono text-[11px]","children":[["$","div",null,{"className":"flex items-center justify-between border-b border-line px-5 py-3","children":[["$","dt",null,{"className":"uppercase tracking-[0.18em] text-faint","children":"Resolve"}],["$","dd",null,{"className":"text-mute","children":"no matching route"}]]}],["$","div",null,{"className":"flex items-center justify-between border-b border-line px-5 py-3","children":[["$","dt",null,{"className":"uppercase tracking-[0.18em] text-faint","children":"Attestation"}],["$","dd",null,{"className":"text-mute","children":"absent"}]]}],["$","div",null,{"className":"flex items-center justify-between px-5 py-3","children":[["$","dt",null,{"className":"uppercase tracking-[0.18em] text-faint","children":"Decision"}],"$L7"]}]]}],"$L8","$L9"]}]}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],"$La","$Lb"]}]]}]]}]]}],{"children":["platform","$Lc",{"children":["agenti5","$Ld",{"children":["__PAGE__","$Le",{},null,false]},null,false]},null,false]},null,false],"$Lf",false]],"m":"$undefined","G":["$10",[]],"s":false,"S":true}
+11:I[4897,["301","static/chunks/301-97f20864d824f64c.js","706","static/chunks/706-fbe71738acf8831e.js","345","static/chunks/app/not-found-e6cc36ecf64d9e98.js"],"default"]
+12:I[2885,["301","static/chunks/301-97f20864d824f64c.js","706","static/chunks/706-fbe71738acf8831e.js","890","static/chunks/890-fda96bab7d147e70.js","396","static/chunks/396-53518035208b48b9.js","842","static/chunks/842-1d0f1c9c2109f0fd.js","177","static/chunks/app/layout-56e3e23d2da73da6.js"],""]
+13:I[6628,["301","static/chunks/301-97f20864d824f64c.js","706","static/chunks/706-fbe71738acf8831e.js","890","static/chunks/890-fda96bab7d147e70.js","396","static/chunks/396-53518035208b48b9.js","842","static/chunks/842-1d0f1c9c2109f0fd.js","177","static/chunks/app/layout-56e3e23d2da73da6.js"],"default"]
+14:I[4813,["301","static/chunks/301-97f20864d824f64c.js","706","static/chunks/706-fbe71738acf8831e.js","890","static/chunks/890-fda96bab7d147e70.js","396","static/chunks/396-53518035208b48b9.js","842","static/chunks/842-1d0f1c9c2109f0fd.js","177","static/chunks/app/layout-56e3e23d2da73da6.js"],"default"]
+18:I[2287,["301","static/chunks/301-97f20864d824f64c.js","706","static/chunks/706-fbe71738acf8831e.js","890","static/chunks/890-fda96bab7d147e70.js","396","static/chunks/396-53518035208b48b9.js","842","static/chunks/842-1d0f1c9c2109f0fd.js","177","static/chunks/app/layout-56e3e23d2da73da6.js"],"default"]
+19:I[6459,["301","static/chunks/301-97f20864d824f64c.js","706","static/chunks/706-fbe71738acf8831e.js","890","static/chunks/890-fda96bab7d147e70.js","396","static/chunks/396-53518035208b48b9.js","474","static/chunks/474-4cc5a2f9666c3783.js","715","static/chunks/715-8c49e1c7581e29fb.js","856","static/chunks/856-88fec4a3ad04a35a.js","554","static/chunks/554-b3d49ed408d3c5c2.js","154","static/chunks/154-2dc24cc2c0bd6c4a.js","294","static/chunks/294-dd40e3c0ffc01f99.js","348","static/chunks/app/platform/agenti5/page-8a6b822799c9eca9.js"],"default"]
+1a:I[4246,["301","static/chunks/301-97f20864d824f64c.js","706","static/chunks/706-fbe71738acf8831e.js","890","static/chunks/890-fda96bab7d147e70.js","396","static/chunks/396-53518035208b48b9.js","474","static/chunks/474-4cc5a2f9666c3783.js","715","static/chunks/715-8c49e1c7581e29fb.js","856","static/chunks/856-88fec4a3ad04a35a.js","554","static/chunks/554-b3d49ed408d3c5c2.js","154","static/chunks/154-2dc24cc2c0bd6c4a.js","294","static/chunks/294-dd40e3c0ffc01f99.js","348","static/chunks/app/platform/agenti5/page-8a6b822799c9eca9.js"],"default"]
+1b:I[9683,["301","static/chunks/301-97f20864d824f64c.js","706","static/chunks/706-fbe71738acf8831e.js","890","static/chunks/890-fda96bab7d147e70.js","396","static/chunks/396-53518035208b48b9.js","474","static/chunks/474-4cc5a2f9666c3783.js","715","static/chunks/715-8c49e1c7581e29fb.js","856","static/chunks/856-88fec4a3ad04a35a.js","554","static/chunks/554-b3d49ed408d3c5c2.js","154","static/chunks/154-2dc24cc2c0bd6c4a.js","294","static/chunks/294-dd40e3c0ffc01f99.js","348","static/chunks/app/platform/agenti5/page-8a6b822799c9eca9.js"],"default"]
+1c:I[6213,["301","static/chunks/301-97f20864d824f64c.js","706","static/chunks/706-fbe71738acf8831e.js","890","static/chunks/890-fda96bab7d147e70.js","396","static/chunks/396-53518035208b48b9.js","474","static/chunks/474-4cc5a2f9666c3783.js","715","static/chunks/715-8c49e1c7581e29fb.js","856","static/chunks/856-88fec4a3ad04a35a.js","554","static/chunks/554-b3d49ed408d3c5c2.js","154","static/chunks/154-2dc24cc2c0bd6c4a.js","294","static/chunks/294-dd40e3c0ffc01f99.js","348","static/chunks/app/platform/agenti5/page-8a6b822799c9eca9.js"],"default"]
+1d:I[9074,["301","static/chunks/301-97f20864d824f64c.js","706","static/chunks/706-fbe71738acf8831e.js","890","static/chunks/890-fda96bab7d147e70.js","396","static/chunks/396-53518035208b48b9.js","474","static/chunks/474-4cc5a2f9666c3783.js","715","static/chunks/715-8c49e1c7581e29fb.js","856","static/chunks/856-88fec4a3ad04a35a.js","554","static/chunks/554-b3d49ed408d3c5c2.js","154","static/chunks/154-2dc24cc2c0bd6c4a.js","294","static/chunks/294-dd40e3c0ffc01f99.js","348","static/chunks/app/platform/agenti5/page-8a6b822799c9eca9.js"],"default"]
+1e:I[8060,["301","static/chunks/301-97f20864d824f64c.js","706","static/chunks/706-fbe71738acf8831e.js","890","static/chunks/890-fda96bab7d147e70.js","396","static/chunks/396-53518035208b48b9.js","474","static/chunks/474-4cc5a2f9666c3783.js","715","static/chunks/715-8c49e1c7581e29fb.js","856","static/chunks/856-88fec4a3ad04a35a.js","554","static/chunks/554-b3d49ed408d3c5c2.js","154","static/chunks/154-2dc24cc2c0bd6c4a.js","294","static/chunks/294-dd40e3c0ffc01f99.js","348","static/chunks/app/platform/agenti5/page-8a6b822799c9eca9.js"],"default"]
+29:I[1377,[],"ViewportBoundary"]
+2b:I[1377,[],"MetadataBoundary"]
+2c:"$Sreact.suspense"
+7:["$","dd",null,{"className":"uppercase tracking-[0.18em] text-danger","children":"Denied"}]
+8:["$","div",null,{"className":"mt-9 flex flex-wrap items-center gap-3","children":[["$","$L11",null,{"strength":0.25,"children":["$","$L12",null,{"href":"/","target":"$undefined","rel":"$undefined","className":"group relative inline-flex items-center gap-2.5 overflow-hidden rounded-xl px-7 py-3.5 text-sm font-medium transition-colors duration-300 btn-brand ","children":[["$","span",null,{"className":"relative z-10","children":"Back to home"}],["$","span",null,{"aria-hidden":true,"className":"relative z-10 transition-transform duration-300 group-hover:translate-x-1","children":"→"}],false]}]}],["$","$L11",null,{"strength":0.25,"children":["$","$L12",null,{"href":"/book-a-demo","target":"$undefined","rel":"$undefined","className":"group relative inline-flex items-center gap-2.5 overflow-hidden rounded-xl px-7 py-3.5 text-sm font-medium transition-colors duration-300 border border-line-2 text-ink hover:border-ink/50 ","children":[["$","span",null,{"className":"relative z-10","children":"Book a Demo"}],["$","span",null,{"aria-hidden":true,"className":"relative z-10 transition-transform duration-300 group-hover:translate-x-1","children":"→"}],["$","span",null,{"aria-hidden":true,"className":"absolute inset-0 origin-bottom scale-y-0 opacity-20 transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100","style":{"background":"var(--brand-gradient)"}}]]}]}]]}]
+9:["$","nav",null,{"aria-label":"Site","className":"mt-12 border-t border-line pt-6","children":[["$","h2",null,{"className":"font-mono text-[10px] uppercase tracking-[0.2em] text-faint","children":"Or try one of these"}],["$","ul",null,{"className":"mt-4 flex flex-wrap gap-x-7 gap-y-3","children":[["$","li","Platform",{"children":["$","$L12",null,{"href":"/platform","className":"group inline-flex items-center gap-1.5 text-sm text-mute transition-colors hover:text-ink","children":["$","span",null,{"className":"relative","children":["Platform",["$","span",null,{"className":"absolute -bottom-0.5 left-0 h-px w-0 bg-ink transition-all duration-300 group-hover:w-full"}]]}]}]}],["$","li","Solutions",{"children":["$","$L12",null,{"href":"/solutions","className":"group inline-flex items-center gap-1.5 text-sm text-mute transition-colors hover:text-ink","children":["$","span",null,{"className":"relative","children":["Solutions",["$","span",null,{"className":"absolute -bottom-0.5 left-0 h-px w-0 bg-ink transition-all duration-300 group-hover:w-full"}]]}]}]}],["$","li","Why Fidar",{"children":["$","$L12",null,{"href":"/why-fidar","className":"group inline-flex items-center gap-1.5 text-sm text-mute transition-colors hover:text-ink","children":["$","span",null,{"className":"relative","children":["Why Fidar",["$","span",null,{"className":"absolute -bottom-0.5 left-0 h-px w-0 bg-ink transition-all duration-300 group-hover:w-full"}]]}]}]}],["$","li","Trust Center",{"children":["$","$L12",null,{"href":"/trust-center","className":"group inline-flex items-center gap-1.5 text-sm text-mute transition-colors hover:text-ink","children":["$","span",null,{"className":"relative","children":["Trust Center",["$","span",null,{"className":"absolute -bottom-0.5 left-0 h-px w-0 bg-ink transition-all duration-300 group-hover:w-full"}]]}]}]}],["$","li","Company",{"children":["$","$L12",null,{"href":"/company","className":"group inline-flex items-center gap-1.5 text-sm text-mute transition-colors hover:text-ink","children":["$","span",null,{"className":"relative","children":["Company",["$","span",null,{"className":"absolute -bottom-0.5 left-0 h-px w-0 bg-ink transition-all duration-300 group-hover:w-full"}]]}]}]}]]}]]}]
+a:["$","footer",null,{"className":"relative overflow-hidden border-t border-line bg-canvas-2","children":[["$","div",null,{"className":"mx-auto w-full max-w-[88rem] px-6 pt-20 lg:px-10 lg:pt-28","children":[["$","div",null,{"className":"grid gap-12 lg:grid-cols-[1.4fr_repeat(3,1fr)_1.1fr]","children":[["$","div",null,{"children":[["$","$L13",null,{}],["$","p",null,{"className":"mt-7 max-w-[19rem] text-sm leading-relaxed text-mute","children":"The cryptographic trust fabric for the agentic enterprise. Identity. Trust. Governance. Built for humans and AI."}]]}],[["$","div","Platform",{"children":[["$","h2",null,{"className":"font-mono text-[11px] uppercase tracking-[0.2em] text-faint","children":"Platform"}],["$","ul",null,{"className":"mt-5 space-y-3","children":[["$","li","Overview",{"children":["$","$L12",null,{"href":"/platform","className":"text-sm text-mute transition-colors hover:text-ink","children":"Overview"}]}],["$","li","Veri5",{"children":["$","$L12",null,{"href":"/platform/veri5","className":"text-sm text-mute transition-colors hover:text-ink","children":"Veri5"}]}],["$","li","Identi5",{"children":["$","$L12",null,{"href":"/platform/identi5","className":"text-sm text-mute transition-colors hover:text-ink","children":"Identi5"}]}],["$","li","Quanti5",{"children":["$","$L12",null,{"href":"/platform/quanti5","className":"text-sm text-mute transition-colors hover:text-ink","children":"Quanti5"}]}],["$","li","Agenti5",{"children":["$","$L12",null,{"href":"/platform/agenti5","className":"text-sm text-mute transition-colors hover:text-ink","children":"Agenti5"}]}]]}]]}],["$","div","Explore",{"children":[["$","h2",null,{"className":"font-mono text-[11px] uppercase tracking-[0.2em] text-faint","children":"Explore"}],["$","ul",null,{"className":"mt-5 space-y-3","children":[["$","li","Solutions",{"children":["$","$L12",null,{"href":"/solutions","className":"text-sm text-mute transition-colors hover:text-ink","children":"Solutions"}]}],["$","li","Why Fidar",{"children":["$","$L12",null,{"href":"/why-fidar","className":"text-sm text-mute transition-colors hover:text-ink","children":"Why Fidar"}]}],["$","li","Trust Center",{"children":["$","$L12",null,{"href":"/trust-center","className":"text-sm text-mute transition-colors hover:text-ink","children":"Trust Center"}]}]]}]]}],["$","div","Company",{"children":[["$","h2",null,{"className":"font-mono text-[11px] uppercase tracking-[0.2em] text-faint","children":"Company"}],["$","ul",null,{"className":"mt-5 space-y-3","children":[["$","li","About Fidar",{"children":["$","$L12",null,{"href":"/company","className":"text-sm text-mute transition-colors hover:text-ink","children":"About Fidar"}]}],["$","li","The Team",{"children":["$","$L12",null,{"href":"/company#team","className":"text-sm text-mute transition-colors hover:text-ink","children":"The Team"}]}]]}]]}]],["$","div",null,{"children":[["$","h2",null,{"className":"font-mono text-[11px] uppercase tracking-[0.2em] text-faint","children":"Contact"}],["$","ul",null,{"className":"mt-5 space-y-3","children":[["$","li",null,{"children":["$","a",null,{"href":"mailto:connect@fidar.ai","className":"text-sm text-mute transition-colors hover:text-ink","children":"connect@fidar.ai"}]}],["$","li",null,{"children":["$","$L12",null,{"href":"/book-a-demo","className":"text-sm text-mute transition-colors hover:text-ink","children":"Book a Demo"}]}]]}]]}]]}],["$","div",null,{"className":"mt-20 border-y border-line py-5","children":["$","$L14",null,{"baseVelocity":2,"className":"font-mono text-[11px] uppercase tracking-[0.28em] text-faint","children":[["$","span","Abu Dhabi",{"className":"flex items-center gap-[3vw] max-lg:gap-6 max-lg:whitespace-nowrap","children":["Abu Dhabi",["$","span",null,{"aria-hidden":true,"className":"h-1 w-1 rounded-full","style":{"background":"linear-gradient(90deg, var(--human), var(--agent))"}}]]}],["$","span","Stockholm",{"className":"flex items-center gap-[3vw] max-lg:gap-6 max-lg:whitespace-nowrap","children":["Stockholm",["$","span",null,{"aria-hidden":true,"className":"h-1 w-1 rounded-full","style":{"background":"linear-gradient(90deg, var(--human), var(--agent))"}}]]}],["$","span","Toronto",{"className":"flex items-center gap-[3vw] max-lg:gap-6 max-lg:whitespace-nowrap","children":["Toronto",["$","span",null,{"aria-hidden":true,"className":"h-1 w-1 rounded-full","style":{"background":"linear-gradient(90deg, var(--human), var(--agent))"}}]]}],"$L15"]}]}],"$L16"]}],"$L17"]}]
+b:["$","$L18",null,{}]
+c:["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+d:["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+1f:Ta60,
+  mat2 rot(float a) {
+    float c = cos(a), s = sin(a);
+    return mat2(c, -s, s, c);
+  }
+
+  // x: distance in from the cell edge, yz: the cell's own id
+  vec3 hexInfo(vec2 p) {
+    vec2 s = vec2(1.0, 1.7320508);
+    vec2 h = s * 0.5;
+    vec2 a = mod(p, s) - h;
+    vec2 b = mod(p - h, s) - h;
+    float useA = step(dot(a, a), dot(b, b));
+    vec2 g = mix(b, a, useA);
+    vec2 id = mix(floor((p - h) / s) + 0.5, floor(p / s), useA);
+    vec2 q = abs(g);
+    return vec3(0.5 - max(dot(q, normalize(s)), q.x), id);
+  }
+
+  float segDist(vec2 p, vec2 a, vec2 b) {
+    vec2 pa = p - a;
+    vec2 ba = b - a;
+    float h = clamp(dot(pa, ba) / max(dot(ba, ba), 0.00001), 0.0, 1.0);
+    return length(pa - ba * h);
+  }
+
+  float glow(float d, float w) {
+    return exp(-d * d / (w * w));
+  }
+
+  // col is emitted light: alpha is lifted to carry it, so dim ink is not dimmed twice by the blend
+  vec4 finish(vec3 col, float a, float r) {
+    float v = 1.0 - smoothstep(0.88, 1.35, r);
+    col *= v;
+    float alpha = clamp(max(a * v, max(max(col.r, col.g), col.b)), 0.0, 1.0);
+    vec3 c = clamp(col / max(alpha, 0.001), 0.0, 1.0);
+    c = mix(c, c * 0.82, uPaper);
+    return vec4(c, alpha * mix(1.0, 0.9, uPaper));
+  }
+
+  const vec3 DANGER = vec3(0.95, 0.22, 0.36);
+  const vec3 VERIFY = vec3(0.12, 0.78, 0.55);
+
+  void main() {
+    
+  float aspect = uRes.x / max(uRes.y, 1.0);
+  vec2 uv = vec2(vUv.x * aspect, vUv.y);
+  float r = length(uv);
+
+    float p = fract(uTime * 0.3);
+    float ringR = p * 1.25;
+    float ping = glow(r - ringR, 0.02) * (1.0 - p) * smoothstep(0.95, 0.6, r);
+
+    vec2 g = rot(0.3) * uv * 6.0;
+    vec2 id = floor(g);
+    vec2 off = (vec2(hash21(id + 1.3), hash21(id + 5.9)) - 0.5) * 0.55;
+    float seed = hash21(id);
+    vec2 cc = rot(-0.3) * ((id + 0.5 + off) / 6.0);
+    float cd = length(cc);
+    float present = step(0.55, seed) * smoothstep(0.9, 0.75, cd);
+    float shadow = step(0.87, seed);
+    float since = ringR - cd;
+    float seen = step(0.0, since) * (0.45 + exp(-since * 7.0) * 1.3);
+    float blip = glow(length(fract(g) - 0.5 - off), 0.12) * present * seen;
+    float box = glow(max(abs(fract(g).x - 0.5 - off.x), abs(fract(g).y - 0.5 - off.y)) - 0.2, 0.02) * present * seen * shadow;
+
+    float rings = glow(r - 0.3, 0.004) + glow(r - 0.6, 0.004) + glow(r - 0.88, 0.004);
+    float cross = (glow(uv.x, 0.003) + glow(uv.y, 0.003)) * smoothstep(0.9, 0.2, r) * 0.5;
+
+    vec3 col = mix(ramp(0.3 + seed * 0.5), DANGER, shadow) * blip * 1.2 + DANGER * box;
+    col += ramp(0.75) * ping + ramp(0.4) * (rings * 0.8 + cross * 0.7);
+    gl_FragColor = finish(col, blip + box + ping * 0.8 + rings * 0.2 + cross * 0.3, r);
+  }
+20:T893,
+  mat2 rot(float a) {
+    float c = cos(a), s = sin(a);
+    return mat2(c, -s, s, c);
+  }
+
+  // x: distance in from the cell edge, yz: the cell's own id
+  vec3 hexInfo(vec2 p) {
+    vec2 s = vec2(1.0, 1.7320508);
+    vec2 h = s * 0.5;
+    vec2 a = mod(p, s) - h;
+    vec2 b = mod(p - h, s) - h;
+    float useA = step(dot(a, a), dot(b, b));
+    vec2 g = mix(b, a, useA);
+    vec2 id = mix(floor((p - h) / s) + 0.5, floor(p / s), useA);
+    vec2 q = abs(g);
+    return vec3(0.5 - max(dot(q, normalize(s)), q.x), id);
+  }
+
+  float segDist(vec2 p, vec2 a, vec2 b) {
+    vec2 pa = p - a;
+    vec2 ba = b - a;
+    float h = clamp(dot(pa, ba) / max(dot(ba, ba), 0.00001), 0.0, 1.0);
+    return length(pa - ba * h);
+  }
+
+  float glow(float d, float w) {
+    return exp(-d * d / (w * w));
+  }
+
+  // col is emitted light: alpha is lifted to carry it, so dim ink is not dimmed twice by the blend
+  vec4 finish(vec3 col, float a, float r) {
+    float v = 1.0 - smoothstep(0.88, 1.35, r);
+    col *= v;
+    float alpha = clamp(max(a * v, max(max(col.r, col.g), col.b)), 0.0, 1.0);
+    vec3 c = clamp(col / max(alpha, 0.001), 0.0, 1.0);
+    c = mix(c, c * 0.82, uPaper);
+    return vec4(c, alpha * mix(1.0, 0.9, uPaper));
+  }
+
+  const vec3 DANGER = vec3(0.95, 0.22, 0.36);
+  const vec3 VERIFY = vec3(0.12, 0.78, 0.55);
+
+  void main() {
+    
+  float aspect = uRes.x / max(uRes.y, 1.0);
+  vec2 uv = vec2(vUv.x * aspect, vUv.y);
+  float r = length(uv);
+
+    vec3 cell = hexInfo(rot(uTime * 0.03 + uPointer.x * 0.2) * uv * 4.6);
+    float seed = hash21(cell.yz);
+    float cycle = fract(uTime * 0.1) * 1.2;
+    float lit = step(seed, cycle);
+    float flash = exp(-(cycle - seed) * 22.0) * lit;
+    float disc = smoothstep(0.92, 0.6, r);
+
+    float edge = smoothstep(0.05, 0.0, cell.x) * disc;
+    float badge = glow(cell.x - 0.3, 0.018) * lit * disc;
+    float core = smoothstep(0.42, 0.47, cell.x) * lit * disc;
+    float fill = smoothstep(0.05, 0.3, cell.x) * lit * disc * (0.08 + flash * 0.9);
+
+    vec3 c = ramp(seed);
+    vec3 col = ramp(0.4) * edge * (0.25 + lit * 0.5) + c * (badge * 0.9 + core * 1.2 + fill);
+    gl_FragColor = finish(col, edge * (0.25 + lit * 0.4) + badge * 0.8 + core + fill, r);
+  }
+21:Ta17,
+  mat2 rot(float a) {
+    float c = cos(a), s = sin(a);
+    return mat2(c, -s, s, c);
+  }
+
+  // x: distance in from the cell edge, yz: the cell's own id
+  vec3 hexInfo(vec2 p) {
+    vec2 s = vec2(1.0, 1.7320508);
+    vec2 h = s * 0.5;
+    vec2 a = mod(p, s) - h;
+    vec2 b = mod(p - h, s) - h;
+    float useA = step(dot(a, a), dot(b, b));
+    vec2 g = mix(b, a, useA);
+    vec2 id = mix(floor((p - h) / s) + 0.5, floor(p / s), useA);
+    vec2 q = abs(g);
+    return vec3(0.5 - max(dot(q, normalize(s)), q.x), id);
+  }
+
+  float segDist(vec2 p, vec2 a, vec2 b) {
+    vec2 pa = p - a;
+    vec2 ba = b - a;
+    float h = clamp(dot(pa, ba) / max(dot(ba, ba), 0.00001), 0.0, 1.0);
+    return length(pa - ba * h);
+  }
+
+  float glow(float d, float w) {
+    return exp(-d * d / (w * w));
+  }
+
+  // col is emitted light: alpha is lifted to carry it, so dim ink is not dimmed twice by the blend
+  vec4 finish(vec3 col, float a, float r) {
+    float v = 1.0 - smoothstep(0.88, 1.35, r);
+    col *= v;
+    float alpha = clamp(max(a * v, max(max(col.r, col.g), col.b)), 0.0, 1.0);
+    vec3 c = clamp(col / max(alpha, 0.001), 0.0, 1.0);
+    c = mix(c, c * 0.82, uPaper);
+    return vec4(c, alpha * mix(1.0, 0.9, uPaper));
+  }
+
+  const vec3 DANGER = vec3(0.95, 0.22, 0.36);
+  const vec3 VERIFY = vec3(0.12, 0.78, 0.55);
+
+  void main() {
+    
+  float aspect = uRes.x / max(uRes.y, 1.0);
+  vec2 uv = vec2(vUv.x * aspect, vUv.y);
+  float r = length(uv);
+
+    float a = atan(uv.y, uv.x);
+    float p = fract(uTime * 0.12);
+    float align = smoothstep(0.25, 0.6, p) * (1.0 - smoothstep(0.88, 1.0, p));
+    float held = smoothstep(0.58, 0.62, p) * (1.0 - smoothstep(0.84, 0.9, p));
+
+    float ink = 0.0;
+    for (int i = 0; i < 4; i++) {
+      float fi = float(i);
+      float R = 0.24 + fi * 0.15;
+      float dir = mod(fi, 2.0) * 2.0 - 1.0;
+      float off = (1.0 - align) * (hash21(vec2(fi, 3.0)) * 6.2831853 + uTime * (0.4 + fi * 0.2) * dir);
+      float rel = fract((a - off) / 6.2831853);
+      float gap = step(0.04, rel) * step(rel, 0.96);
+      ink += glow(r - R, 0.007) * gap;
+      ink += step(0.85, fract(rel * 40.0)) * glow(r - R - 0.03, 0.005) * 0.3;
+    }
+
+    float key = glow(uv.y, 0.012) * step(0.0, uv.x) * step(uv.x, 0.8) * held;
+    float core = exp(-r * r * 50.0);
+    vec3 tint = mix(ramp(0.35), VERIFY, held * 0.7);
+    vec3 col = tint * ink + mix(ramp(0.9), VERIFY, 0.5) * key * 1.5 + ramp(0.05) * core * (1.4 + held);
+    col += VERIFY * glow(r - 0.8, 0.02) * held * 0.6;
+    gl_FragColor = finish(col, ink * 0.8 + key + core * 0.7 + glow(r - 0.8, 0.02) * held * 0.5, r);
+  }
+22:Tb3b,
+  mat2 rot(float a) {
+    float c = cos(a), s = sin(a);
+    return mat2(c, -s, s, c);
+  }
+
+  // x: distance in from the cell edge, yz: the cell's own id
+  vec3 hexInfo(vec2 p) {
+    vec2 s = vec2(1.0, 1.7320508);
+    vec2 h = s * 0.5;
+    vec2 a = mod(p, s) - h;
+    vec2 b = mod(p - h, s) - h;
+    float useA = step(dot(a, a), dot(b, b));
+    vec2 g = mix(b, a, useA);
+    vec2 id = mix(floor((p - h) / s) + 0.5, floor(p / s), useA);
+    vec2 q = abs(g);
+    return vec3(0.5 - max(dot(q, normalize(s)), q.x), id);
+  }
+
+  float segDist(vec2 p, vec2 a, vec2 b) {
+    vec2 pa = p - a;
+    vec2 ba = b - a;
+    float h = clamp(dot(pa, ba) / max(dot(ba, ba), 0.00001), 0.0, 1.0);
+    return length(pa - ba * h);
+  }
+
+  float glow(float d, float w) {
+    return exp(-d * d / (w * w));
+  }
+
+  // col is emitted light: alpha is lifted to carry it, so dim ink is not dimmed twice by the blend
+  vec4 finish(vec3 col, float a, float r) {
+    float v = 1.0 - smoothstep(0.88, 1.35, r);
+    col *= v;
+    float alpha = clamp(max(a * v, max(max(col.r, col.g), col.b)), 0.0, 1.0);
+    vec3 c = clamp(col / max(alpha, 0.001), 0.0, 1.0);
+    c = mix(c, c * 0.82, uPaper);
+    return vec4(c, alpha * mix(1.0, 0.9, uPaper));
+  }
+
+  const vec3 DANGER = vec3(0.95, 0.22, 0.36);
+  const vec3 VERIFY = vec3(0.12, 0.78, 0.55);
+
+  void main() {
+    
+  float aspect = uRes.x / max(uRes.y, 1.0);
+  vec2 uv = vec2(vUv.x * aspect, vUv.y);
+  float r = length(uv);
+
+    float victim = floor(hash21(vec2(floor(uTime * 0.25), 2.0)) * 8.0);
+    vec3 col = vec3(0.0);
+    float a = 0.0;
+
+    for (int i = 0; i < 8; i++) {
+      float fi = float(i);
+      float th = 6.2831853 * fi / 8.0 + uTime * 0.03;
+      vec2 dir = vec2(cos(th), sin(th));
+      float blocked = step(abs(fi - victim), 0.1);
+      float spoke = glow(segDist(uv, dir * 0.16, dir * mix(0.84, 0.5, blocked)), 0.006);
+      float h = fract(uTime * 0.4 + hash21(vec2(fi, 7.0)));
+      float reach = mix(0.84, 0.48, blocked);
+      vec2 pk = dir * mix(0.16, reach, h);
+      float packet = glow(length(uv - pk), 0.018) * (1.0 - blocked * smoothstep(0.85, 1.0, h));
+
+      vec2 perp = vec2(-dir.y, dir.x);
+      float bar = glow(segDist(uv, dir * 0.5 - perp * 0.07, dir * 0.5 + perp * 0.07), 0.006) * blocked;
+      float seal = glow(length(uv - dir * 0.88) - 0.035 * fract(uTime * 0.4 + hash21(vec2(fi, 7.0))), 0.005) * (1.0 - blocked);
+
+      vec3 sc = mix(ramp(0.2 + fi * 0.09), DANGER, blocked);
+      col += sc * (spoke * 0.6 + packet * 1.3) + DANGER * bar * 1.4 + ramp(0.9) * seal;
+      a += spoke * 0.5 + packet + bar + seal * 0.8;
+    }
+
+    float hx = max(abs(uv.x) * 0.866 + abs(uv.y) * 0.5, abs(uv.y));
+    float gov = glow(hx - 0.13, 0.006) + smoothstep(0.13, 0.1, hx) * 0.25;
+    float ring = glow(r - 0.5, 0.003) * 0.4;
+    col += ramp(0.05) * gov * 1.4 + ramp(0.6) * ring;
+    gl_FragColor = finish(col, a + gov + ring, r);
+  }
+23:T9d1,
+  mat2 rot(float a) {
+    float c = cos(a), s = sin(a);
+    return mat2(c, -s, s, c);
+  }
+
+  // x: distance in from the cell edge, yz: the cell's own id
+  vec3 hexInfo(vec2 p) {
+    vec2 s = vec2(1.0, 1.7320508);
+    vec2 h = s * 0.5;
+    vec2 a = mod(p, s) - h;
+    vec2 b = mod(p - h, s) - h;
+    float useA = step(dot(a, a), dot(b, b));
+    vec2 g = mix(b, a, useA);
+    vec2 id = mix(floor((p - h) / s) + 0.5, floor(p / s), useA);
+    vec2 q = abs(g);
+    return vec3(0.5 - max(dot(q, normalize(s)), q.x), id);
+  }
+
+  float segDist(vec2 p, vec2 a, vec2 b) {
+    vec2 pa = p - a;
+    vec2 ba = b - a;
+    float h = clamp(dot(pa, ba) / max(dot(ba, ba), 0.00001), 0.0, 1.0);
+    return length(pa - ba * h);
+  }
+
+  float glow(float d, float w) {
+    return exp(-d * d / (w * w));
+  }
+
+  // col is emitted light: alpha is lifted to carry it, so dim ink is not dimmed twice by the blend
+  vec4 finish(vec3 col, float a, float r) {
+    float v = 1.0 - smoothstep(0.88, 1.35, r);
+    col *= v;
+    float alpha = clamp(max(a * v, max(max(col.r, col.g), col.b)), 0.0, 1.0);
+    vec3 c = clamp(col / max(alpha, 0.001), 0.0, 1.0);
+    c = mix(c, c * 0.82, uPaper);
+    return vec4(c, alpha * mix(1.0, 0.9, uPaper));
+  }
+
+  const vec3 DANGER = vec3(0.95, 0.22, 0.36);
+  const vec3 VERIFY = vec3(0.12, 0.78, 0.55);
+
+  void main() {
+    
+  float aspect = uRes.x / max(uRes.y, 1.0);
+  vec2 uv = vec2(vUv.x * aspect, vUv.y);
+  float r = length(uv);
+
+    float n = 46.0;
+    float x = uv.x - uTime * 0.12;
+    float id = floor((x + 2.0) * n / 1.7);
+    float f = fract((x + 2.0) * n / 1.7);
+    float seed = hash21(vec2(id, 3.0));
+    float after = smoothstep(-0.02, 0.02, uv.x);
+    float h = mix(0.18 + 0.5 * seed * (0.7 + 0.3 * sin(uTime * 3.0 + id)), 0.08 + 0.1 * seed, after);
+    float bar = step(abs(uv.y), h) * step(0.2, f) * step(f, 0.72) * step(abs(uv.x), 0.84);
+    float cap = glow(abs(uv.y) - h, 0.006) * step(0.2, f) * step(f, 0.72) * step(abs(uv.x), 0.84);
+
+    vec3 hot = mix(ramp(0.7), ramp(1.0), seed);
+    vec3 lean = mix(ramp(0.05), VERIFY, 0.25);
+    vec3 c = mix(hot, lean, after);
+    float press = glow(uv.x, 0.012) * smoothstep(0.8, 0.6, abs(uv.y));
+    float pulse = 0.7 + 0.3 * sin(uTime * 5.0);
+
+    vec3 col = c * (bar * mix(0.32, 0.5, after) + cap * 0.9) + ramp(0.9) * press * pulse * 1.3;
+    float guide = glow(abs(uv.y) - 0.26, 0.003) * after * step(uv.x, 0.84) * 0.5;
+    col += ramp(0.3) * guide;
+    gl_FragColor = finish(col, bar * 0.45 + cap * 0.8 + press * pulse + guide, r * 0.85);
+  }
+e:["$","$1","c",{"children":[[["$","$L19",null,{"name":"Agenti5","eyebrow":"The Agentic Trust Center","line":"Trust every AI agent. Verify every AI action.","body":"As AI agents become autonomous workers, Agenti5 ensures every identity is verified, every action is governed and every decision is accountable. Because AI without trust is just automation without control.","secondary":{"label":"Book a POC","href":"https://apply.poc.fidar.ai","target":"_blank"},"site":"https://agenti5.ai/","children":["$","$L1a",null,{"className":"mx-auto w-full max-w-176"}]}],["$","$L1b",null,{"eyebrow":"The AI workforce is here","stats":[{"value":"109:1","caption":"Machine-to-human identity ratio.","ramp":0},{"value":"1.3B","caption":"AI agents expected by 2028","ramp":2,"source":"Palo Alto Networks, \n2026 Identity Security Landscape"},{"value":"$$670,000+","caption":"Average additional breach cost associated with Shadow AI.","ramp":4,"source":"IBM, 2025 Cost of a Data Breach Report"}]}],["$","$L1c",null,{"eyebrow":"The agentic stack","headline":"AI changed. The security model didn’t.","lead":"Employees don’t act alone anymore — they collaborate with AI. AI acts, decides, retrieves, connects and executes. Yet almost every AI interaction today happens without identity.","beats":[{"label":"Human","note":"Employees and operators — the only layer most security was ever designed around."},{"label":"AI agent","note":"Autonomous execution, acting on someone’s behalf and very often with their access."},{"label":"Runtime","note":"Execution and orchestration, where one request quietly becomes many steps."},{"label":"LLM","note":"Model reasoning that decides what happens next — and can be talked out of its own guardrails."},{"label":"Tools & APIs","note":"Integrations and connectors: the point where a decision becomes a capability."},{"label":"Systems","note":"Internal data and enterprise systems, reached through every layer above."},{"label":"Action","note":"Executed and logged. With Agenti5, attributable to an identity, an authority and a policy."}]}],["$","$L1d",null,{"eyebrow":"The new attack surface","headline":"Your infrastructure has Zero Trust. Your AI doesn’t.","items":[{"num":"01","title":"Jailbreaks","body":"Models talked out of their own guardrails, one clever prompt at a time."},{"num":"02","title":"Prompt injection","body":"Instructions smuggled inside content an agent was only supposed to read."},{"num":"03","title":"Browser data leakage","body":"Copilots with tabs open to everything, and no boundary on what leaves."},{"num":"04","title":"Shadow agents","body":"Agents nobody registered, running with access nobody reviewed."}],"columns":4}],["$","$L1e",null,{"eyebrow":"Meet Agenti5","headline":"From shadow AI to governed autonomy.","lead":"Five controls that turn autonomous AI from an unmanaged surface into governed infrastructure.","stages":[{"tag":"DISCOVER","readout":"agents discovered","value":184,"frag":"$1f","title":"Find every agent.","body":"Discover authorized and shadow agents across the enterprise — with their MCP connections, tools, owners, access, capabilities and risk."},{"tag":"IDENTIFY","readout":"identity","value":"CRYPTOGRAPHIC","frag":"$20","title":"Give every agent an identity.","body":"Issue a unique, cryptographic identity tied to each agent’s owner, purpose, permissions, environment and trust context."},{"tag":"AUTHENTICATE","readout":"verification","value":"CONTINUOUS","frag":"$21","title":"Verify before they act.","body":"Cryptographically authenticate and continuously verify every agent — credential, provenance and authority — before granting access or allowing actions."},{"tag":"GOVERN","readout":"every outcome","value":"SIGNED","frag":"$22","title":"Control every decision. Prove every action.","body":"Enforce least privilege, human approval, DLP, kill controls and runtime policy — with an immutable record of every action, decision and outcome."},{"tag":"OPTIMIZE","readout":"token reduction","value":"UP TO 85%","frag":"$23","title":"Make every token count.","body":"Optimize structured data and prompts in real time, reducing unnecessary token consumption and AI cost by up to 60–85%."}]}],"$L24","$L25","$L26","$L27"],null,"$L28"]}]
+f:["$","$1","h",{"children":[null,[["$","$L29",null,{"children":"$L2a"}],null],["$","$L2b",null,{"children":["$","div",null,{"hidden":true,"children":["$","$2c",null,{"fallback":null,"children":"$L2d"}]}]}]]}]
+2e:I[9156,["301","static/chunks/301-97f20864d824f64c.js","706","static/chunks/706-fbe71738acf8831e.js","890","static/chunks/890-fda96bab7d147e70.js","396","static/chunks/396-53518035208b48b9.js","474","static/chunks/474-4cc5a2f9666c3783.js","715","static/chunks/715-8c49e1c7581e29fb.js","856","static/chunks/856-88fec4a3ad04a35a.js","554","static/chunks/554-b3d49ed408d3c5c2.js","154","static/chunks/154-2dc24cc2c0bd6c4a.js","294","static/chunks/294-dd40e3c0ffc01f99.js","348","static/chunks/app/platform/agenti5/page-8a6b822799c9eca9.js"],"default"]
+2f:I[9695,["301","static/chunks/301-97f20864d824f64c.js","706","static/chunks/706-fbe71738acf8831e.js","890","static/chunks/890-fda96bab7d147e70.js","396","static/chunks/396-53518035208b48b9.js","474","static/chunks/474-4cc5a2f9666c3783.js","715","static/chunks/715-8c49e1c7581e29fb.js","856","static/chunks/856-88fec4a3ad04a35a.js","554","static/chunks/554-b3d49ed408d3c5c2.js","154","static/chunks/154-2dc24cc2c0bd6c4a.js","294","static/chunks/294-dd40e3c0ffc01f99.js","348","static/chunks/app/platform/agenti5/page-8a6b822799c9eca9.js"],"default"]
+30:I[3904,["301","static/chunks/301-97f20864d824f64c.js","706","static/chunks/706-fbe71738acf8831e.js","890","static/chunks/890-fda96bab7d147e70.js","396","static/chunks/396-53518035208b48b9.js","474","static/chunks/474-4cc5a2f9666c3783.js","715","static/chunks/715-8c49e1c7581e29fb.js","856","static/chunks/856-88fec4a3ad04a35a.js","554","static/chunks/554-b3d49ed408d3c5c2.js","154","static/chunks/154-2dc24cc2c0bd6c4a.js","294","static/chunks/294-dd40e3c0ffc01f99.js","348","static/chunks/app/platform/agenti5/page-8a6b822799c9eca9.js"],"default"]
+31:I[1377,[],"OutletBoundary"]
+33:I[4732,[],"AsyncMetadataOutlet"]
+15:["$","span","Bangalore",{"className":"flex items-center gap-[3vw] max-lg:gap-6 max-lg:whitespace-nowrap","children":["Bangalore",["$","span",null,{"aria-hidden":true,"className":"h-1 w-1 rounded-full","style":{"background":"linear-gradient(90deg, var(--human), var(--agent))"}}]]}]
+16:["$","div",null,{"className":"flex flex-col gap-5 py-8 sm:flex-row sm:items-center sm:justify-between","children":[["$","div",null,{"className":"flex flex-wrap items-center gap-x-6 gap-y-2","children":[["$","span",null,{"className":"font-mono text-[11px] text-faint","children":["© ",2026," Fidar Limited. All rights reserved."]}],["$","button",null,{"type":"button","data-cookie-settings":true,"className":"font-mono text-[11px] text-faint transition-colors hover:text-ink","children":"Cookie settings"}]]}],["$","div",null,{"className":"flex gap-7","children":[["$","a","LinkedIn",{"href":"https://www.linkedin.com/company/fidar.io","target":"_blank","rel":"noreferrer noopener","className":"text-sm text-mute transition-colors hover:text-ink","children":"LinkedIn"}],["$","a","Instagram",{"href":"https://www.instagram.com/fidar.ai","target":"_blank","rel":"noreferrer noopener","className":"text-sm text-mute transition-colors hover:text-ink","children":"Instagram"}],["$","a","YouTube",{"href":"https://www.youtube.com/@Fidar-ai","target":"_blank","rel":"noreferrer noopener","className":"text-sm text-mute transition-colors hover:text-ink","children":"YouTube"}]]}]]}]
+17:["$","div",null,{"aria-hidden":true,"className":"select-none px-6 pb-6 lg:px-10","children":["$","div",null,{"className":"font-display font-bold leading-[0.78] tracking-[-0.05em] text-transparent","style":{"fontSize":"clamp(4rem, 21vw, 20rem)","backgroundImage":"linear-gradient(180deg, color-mix(in srgb, var(--ink) 20%, transparent) 0%, color-mix(in srgb, var(--ink) 5%, transparent) 100%)","WebkitBackgroundClip":"text","backgroundClip":"text"},"children":"FIDAR"}]}]
+24:["$","$L2e",null,{"figure":"agenti5","eyebrow":"At the moment of action","headline":"Identity moves to where the consequence is.","stages":[{"tag":"IDENTITY","title":"An identity for every agent","body":"Each agent carries a unique identity with an owner, a purpose, an environment and a lifecycle — not a shared service account that four workflows happen to use."},{"tag":"AUTHORITY","title":"Authority, verified before the tool call","body":"Credential, provenance and authority checked before the agent reaches a system or a tool. Knowing which model is running is not the same as knowing what it is allowed to do."},{"tag":"POLICY","title":"Policy at runtime","body":"Least privilege, human approval, DLP and kill controls applied to the call being made — so an exfiltration attempt is refused rather than reported the next morning."},{"tag":"PROOF","title":"Signed, attributable proof","body":"Which agent acted, under whose authority, against which policy and with what result — recorded as a cryptographic proof rather than reconstructed from logs."}]}]
+25:["$","$L1d",null,{"eyebrow":"Runtime governance","headline":"Built for agent behavior, \nnot just human behavior.","items":[{"num":"Prompts","title":"Injection Shield","body":"Detect and control prompt injection, jailbreak and malicious instruction patterns before they become consequential action."},{"num":"Data","title":"DLP & tokenization","body":"Protect sensitive data as agents interact with models, APIs, tools and enterprise systems."},{"num":"Discovery","title":"Shadow AI sensor","body":"Discover unsanctioned AI services and agent activity touching the enterprise network."},{"num":"Detection","title":"Deception canaries","body":"Use controlled signals to detect unauthorized access patterns and suspicious autonomous behavior."},{"num":"Cost","title":"Token budgets","body":"Control model usage by agent, workflow or team and eliminate unnecessary consumption."},{"num":"Routing","title":"Provider optimization","body":"Route workloads based on policy, cost, performance and business requirements."}],"columns":3,"className":"bg-canvas-2"}]
+26:["$","$L2f",null,{"eyebrow":"A different layer of the stack","headline":"Traditional security protects applications. Agenti5 protects decisions.","body":"Agenti5 moves identity to the moment of action — so the enterprise can prove which agent acted, under whose authority, against which policy and with what result.","cta":{"label":"Run an Agenti5 PoC","href":"https://agenti5.ai/","target":"_blank"}}]
+27:["$","$L30",null,{"eyebrow":"Book a Demo","headline":"Build trust into what acts next."}]
+28:["$","$L31",null,{"children":["$L32",["$","$L33",null,{"promise":"$@34"}]]}]
+2a:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#fbfafd"}],["$","meta","3",{"name":"color-scheme","content":"light dark"}]]
+32:null
+35:I[4532,[],"IconMark"]
+34:{"metadata":[["$","title","0",{"children":"Agenti5 | Fidar"}],["$","meta","1",{"name":"description","content":"The Agentic Trust Center — discover, identify, authenticate, govern and optimize AI agents across the enterprise, with Zero Trust policy and attributable proof at the moment of action."}],["$","meta","2",{"name":"application-name","content":"Fidar"}],["$","link","3",{"rel":"author","href":"https://fidar.ai"}],["$","meta","4",{"name":"author","content":"Fidar Limited"}],["$","meta","5",{"name":"keywords","content":"cryptographic identity,AI agent governance,phishing-resistant authentication,identity governance,passwordless authentication,non-human identity,post-quantum cryptography,agentic AI security"}],["$","meta","6",{"name":"creator","content":"Fidar Limited"}],["$","meta","7",{"name":"publisher","content":"Fidar Limited"}],["$","meta","8",{"name":"robots","content":"index, follow"}],["$","meta","9",{"name":"googlebot","content":"index, follow, max-image-preview:large"}],["$","link","10",{"rel":"canonical","href":"https://fidar.ai/platform/agenti5/"}],["$","meta","11",{"name":"format-detection","content":"telephone=no, email=no"}],["$","meta","12",{"property":"og:title","content":"Agenti5 | Fidar"}],["$","meta","13",{"property":"og:description","content":"The Agentic Trust Center — discover, identify, authenticate, govern and optimize AI agents across the enterprise, with Zero Trust policy and attributable proof at the moment of action."}],["$","meta","14",{"property":"og:url","content":"https://fidar.ai/platform/agenti5/"}],["$","meta","15",{"property":"og:site_name","content":"Fidar"}],["$","meta","16",{"property":"og:image","content":"https://fidar.ai/og/platform.png"}],["$","meta","17",{"property":"og:image:width","content":"1200"}],["$","meta","18",{"property":"og:image:height","content":"630"}],["$","meta","19",{"property":"og:image:alt","content":"Agenti5 | Fidar"}],["$","meta","20",{"property":"og:type","content":"website"}],["$","meta","21",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","22",{"name":"twitter:title","content":"Agenti5 | Fidar"}],["$","meta","23",{"name":"twitter:description","content":"The Agentic Trust Center — discover, identify, authenticate, govern and optimize AI agents across the enterprise, with Zero Trust policy and attributable proof at the moment of action."}],["$","meta","24",{"name":"twitter:image","content":"https://fidar.ai/og/platform.png"}],["$","link","25",{"rel":"icon","href":"/fidar/icon.png?7714ed6528be81b5","type":"image/png","sizes":"1500x1500"}],["$","link","26",{"rel":"apple-touch-icon","href":"/fidar/apple-icon.png?7eeda7eb4e9eff5a","type":"image/png","sizes":"180x180"}],["$","$L35","27",{}]],"error":null,"digest":"$undefined"}
+2d:"$34:metadata"
