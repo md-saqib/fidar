@@ -20,6 +20,7 @@ export default function PageHero({
   ctas = [],
   visual,
   compact = false,
+  exactCase = false,
 }: {
   breadcrumb: readonly Crumb[];
   eyebrow?: string;
@@ -31,6 +32,8 @@ export default function PageHero({
   visual?: React.ReactNode;
   /** a hero that hands straight over to content, so it never fills the screen */
   compact?: boolean;
+  /** keeps the headline as typed, for names like iPhone that headings would capitalize */
+  exactCase?: boolean;
 }) {
   const reduced = useReducedMotion();
   const dark = useTheme() === "dark";
@@ -77,7 +80,7 @@ export default function PageHero({
               </motion.div>
             )}
 
-            <h1 className="mt-5 max-w-4xl font-display type-display">
+            <h1 className={`mt-5 max-w-4xl font-display type-display ${exactCase ? "normal-case" : ""}`}>
               <span className="block">
                 <SplitText text={headline} trigger="mount" delay={0.15} />
               </span>

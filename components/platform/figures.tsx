@@ -887,12 +887,115 @@ function Agenti5Figure({ active, reduced }: { active: number; reduced?: boolean 
   );
 }
 
+const VA_STORED = [
+  { x: 84, label: "CIPHERTEXT", from: 0 },
+  { x: 200, label: "BACKUPS", from: 2 },
+  { x: 316, label: "AUDIT LOG", from: 2 },
+];
+const VA_GOVERNED = [
+  { x: 84, label: "ACCESS REVIEWS" },
+  { x: 200, label: "EVIDENCE PACKS" },
+  { x: 316, label: "AD RESET" },
+];
+const VA_VERDICT = ["DECRYPTED ON THE DEVICE ONLY", "HYBRID FROM THE FIRST KEY", "NEVER LEAVES ITS REGION", "REVIEWED · REVOKED · EVIDENCED"];
+
+// stages follow the difference cards: custody, crypto, region, governance
+function Vaulti5Figure({ active, reduced }: { active: number; reduced?: boolean | null }) {
+  const id = "fig-vaulti5";
+  const stage = Math.max(0, Math.min(3, active));
+  const hybrid = stage >= 1;
+  const regional = stage >= 2;
+  const governed = stage >= 3;
+  return (
+    <Frame id={id}>
+      <Halo cx={200} cy={180} r={120} id={id} />
+
+      <motion.g initial={false} animate={{ opacity: regional ? 1 : 0 }} transition={{ duration: 0.6, ease: EASE }}>
+        <rect x="28" y="92" width="344" height="212" rx="20" stroke="var(--brand)" strokeOpacity="0.55" strokeWidth="1.2" strokeDasharray="4 6" />
+        <text x="44" y="112" className="font-mono" fontSize="7" letterSpacing="1.2" fill="var(--faint)">
+          ONE REGION
+        </text>
+      </motion.g>
+
+      <Wire id={id} reduced={reduced} on d="M200 61 L200 122" />
+      <Chip x={200} y={40} label="USER DEVICE" sub="KEYS · PLAINTEXT" on reduced={reduced} w={136} />
+
+      {VA_STORED.map((s, i) => (
+        <Wire key={s.label} id={id} reduced={reduced} on={stage >= s.from} delay={i * 0.08} d={`M200 236 C200 250, ${s.x} 240, ${s.x} 257`} />
+      ))}
+      {VA_GOVERNED.map((g, i) => (
+        <Wire key={g.label} id={id} reduced={reduced} on={governed} delay={i * 0.08} d={`M${g.x} 287 L${g.x} 323`} />
+      ))}
+      {VA_STORED.map((s) => (
+        <Chip key={s.label} x={s.x} y={272} label={s.label} on={stage >= s.from} reduced={reduced} w={100} />
+      ))}
+      {VA_GOVERNED.map((g) => (
+        <Chip key={g.label} x={g.x} y={338} label={g.label} on={governed} reduced={reduced} w={108} />
+      ))}
+
+      {/* the two halves of the hybrid seal, one classical and one post-quantum */}
+      {["M200 238 A58 58 0 0 1 200 122", "M200 122 A58 58 0 0 1 200 238"].map((d, i) => (
+        <motion.path
+          key={d}
+          d={d}
+          stroke={i === 0 ? "var(--brand-1)" : "var(--brand-5)"}
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          initial={false}
+          animate={reduced ? { pathLength: 1, opacity: 1 } : { pathLength: hybrid ? 1 : 0, opacity: hybrid ? 1 : 0 }}
+          transition={{ duration: 0.8, delay: hybrid ? i * 0.15 : 0, ease: EASE }}
+        />
+      ))}
+      <motion.g initial={false} animate={{ opacity: hybrid ? 1 : 0 }} transition={{ duration: 0.5, ease: EASE }}>
+        <text x="132" y="183" textAnchor="end" className="font-mono" fontSize="8" letterSpacing="1" fill="var(--ink)">
+          P-256
+        </text>
+        <text x="268" y="183" className="font-mono" fontSize="8" letterSpacing="1" fill="var(--ink)">
+          ML-KEM-768
+        </text>
+      </motion.g>
+
+      <circle cx="200" cy="180" r="44" fill={`url(#${id}-ramp)`} opacity="0.92" />
+      <motion.g
+        animate={reduced ? undefined : { rotate: 360 }}
+        transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
+        style={{ transformOrigin: "200px 180px" }}
+      >
+        <circle cx="200" cy="180" r="38" stroke="#fff" strokeOpacity="0.5" strokeWidth="3" strokeDasharray="1 8.95" />
+      </motion.g>
+      <text x="200" y="178" textAnchor="middle" className="font-mono" fontSize="8.5" letterSpacing="1.2" fill="#fff">
+        VAULTI5
+      </text>
+      <text x="200" y="191" textAnchor="middle" className="font-mono" fontSize="7" letterSpacing="1.4" fill="#fff" opacity="0.8">
+        SEALED
+      </text>
+
+      <motion.text
+        key={stage}
+        x="200"
+        y="386"
+        textAnchor="middle"
+        className="font-mono"
+        fontSize="8.5"
+        letterSpacing="2"
+        initial={reduced ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.4 }}
+        fill="var(--verify)"
+      >
+        {VA_VERDICT[stage]}
+      </motion.text>
+    </Frame>
+  );
+}
+
 const FIGURES = {
   veri5: Veri5Figure,
   identi5: Identi5Figure,
   gateway: GatewayFigure,
   quanti5: Quanti5Figure,
   agenti5: Agenti5Figure,
+  vaulti5: Vaulti5Figure,
 } as const;
 
 export type FigureId = keyof typeof FIGURES;

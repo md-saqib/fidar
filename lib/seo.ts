@@ -18,7 +18,9 @@ export type PageKey =
   | "identi5"
   | "quanti5"
   | "agenti5"
+  | "vaulti5"
   | "vaulti5-privacy"
+  | "vaulti5-iphone-privacy"
   | "vaulti5-extension-policy";
 
 const OG_KEYS = new Set<string>(["home", "platform", "solutions", "why-fidar", "trust-center", "company", "book-a-demo"]);
